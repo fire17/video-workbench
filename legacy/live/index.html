@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0c10"><title>Genie Live · קול בעברית</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand" dir="ltr"><svg width="30" height="30" viewBox="0 0 40 40" fill="none"><defs><linearGradient id="t"><stop stop-color="#8ff9e2"/><stop offset="1" stop-color="#bca4ff"/></linearGradient></defs><g stroke="url(#t)" stroke-width="2.6" stroke-linecap="round"><path d="M3 17v7m6-14v18m6-24v29m6-22v24m6-29v23m6-15v12m5-8v4"/></g></svg>Genie <em>Live</em></div>
+<div id="badge"></div></header>
+<main>
+<section id="stage">
+<nav id="tabs"><button id="studio" aria-pressed="true">אולפן</button><button id="live">שיחה</button></nav>
+<button id="orb" aria-label="השמעה והשהיה"><canvas id="art"></canvas></button>
+<div id="now" role="status"></div>
+<h1 id="line" dir="auto"></h1>
+<div id="track"></div>
+<div id="listen"><div class="transport"><button id="restart" aria-label="התחלה מחדש"></button><button id="go" class="primary" aria-label="נגינה"></button><button id="skip" aria-label="המשפט הבא"></button></div>
+<div id="cases"><button data-case="story" aria-pressed="true">הדפיקות בדלת</button><button data-case="test">געגוע</button><button data-case="cast">כל הקולות</button></div></div>
+<div id="call" hidden><div class="transport"><button id="mute" aria-label="השתקת המיקרופון" disabled></button><button class="primary" id="connect">התחלת שיחה</button><button id="stop" aria-label="עצירת תשובה"></button></div><div id="recordings" hidden></div><p id="micnote"></p></div>
+</section>
+<aside>
+<div class="top"><strong id="heading">בימוי קולי</strong><button id="switch">תמלול</button></div>
+<div id="cues" hidden></div><div id="settings">
+<div class="row"><label for="level">עוצמת הבעה</label><output id="value" dir="ltr"></output></div>
+<div id="intensity" dir="ltr"><input type="range" id="level" min="0" max="100" value="86" step="1" aria-label="עוצמת הבעה"><div class="ticks"><span>מאופק</span><span>מלא הבעה</span></div></div>
+<div class="row auto"><div><b>הבעה דינמית</b><small id="autohelp">העוצמה משתנה לאורך הסיפור</small></div><button role="switch" id="auto" aria-checked="true" aria-label="הבעה דינמית"></button></div>
+<div id="curve" dir="ltr" aria-label="מפת ההבעה לאורך הסיפור"></div>
+<div id="styles"><div class="row"><b>בחירת קול</b><small id="chosen"></small></div><div id="cast"></div></div>
+<div id="more" hidden>
+<label>מנוע שיחה<select id="engine"><option value="local">Genie · מקומי</option><option id="cloud" value="cloud">GPT-Live-1.1 · OpenAI</option></select></label>
+<div id="local">
+<label>מצב שיחה<select id="operation"><option value="talk">שיחה דו־כיוונית</option><option value="listen">תמלול בלבד</option></select></label>
+<label>סגנון<select id="style"><option value="chat">שיחה</option><option value="story">סיפור</option><option value="calm">רגוע</option><option value="read">קריאה</option></select></label>
+<label>פנייה<select id="address"><option value="auto">לפי ההקשר</option><option value="m">לגבר</option><option value="f">לאישה</option><option value="model">לפי המודל</option></select></label>
+<label>זיהוי דיבור<select id="language"><option value="he">עברית · רציף</option><option value="en">English</option><option value="auto">זיהוי אוטומטי</option></select></label>
+</div><div id="native" hidden>
+<label>קול בענן<select id="apiVoice" dir="ltr"></select></label>
+<label>מתי לענות<select id="timing"><option value="low">לחכות יותר</option><option value="medium" selected>רגיל</option><option value="high">להקדים לענות</option></select></label>
+הדיבור נשלח ל־OpenAI והחיוב הוא בחשבון ה־API שלך. הזמינות תלויה בדגם ובהרשאות. עוצמת ההבעה נשלחת כהנחיה למודל.</div>
+</div>
+<p id="tip"></p>
+</div>
+<div id="transcript" hidden><div id="captions" aria-live="polite"></div><div class="row"><button id="export">שמירת תמלול</button><button id="clear">ניקוי</button></div></div>
+</aside>
+<section id="compose" hidden>
+<textarea rows="2" maxlength="1600" placeholder="אפשר גם להקליד שאלה או להדביק טקסט להקראה…" id="draft" aria-label="טקסט לשיחה או להקראה"></textarea><button id="say">הקראה</button><button id="ask">שליחה</button>
+</section>
+</main>
+<div id="toast" role="alert" hidden></div>
+<footer><span>קולות סינתטיים · עברית ישראלית</span><button id="help">איך זה עובד?</button></footer>
+<dialog id="info"><button id="close" aria-label="סגירה">×</button><h2>האזנה ושיחה</h2><p>באולפן יש 315 הקלטות שנוצרו מראש. בכל קול יש שלוש קריאות לכל משפט. המחוון משנה מיד את קצב ההשמעה ואת גוון הצליל בעדינות. בתחילת המשפט הבא נבחר גם הביצוע הקרוב לעוצמה הרצויה. במצב דינמי המחוון קובע את התקרה. בשיחה חיה המערכת נעזרת גם במשמעות של כל קטע ובפיסוק שלו. במצב ידני הוא קובע את העוצמה.</p><p>כדי לנהל שיחה או להקריא טקסט חדש, מפעילים את השרת שבערכה ופותחים את הכתובת המקומית. בשיחה מקומית המיקרופון נשאר פעיל בזמן התשובה. לבחירה בתמלול בלי מענה בחרו במצב ״תמלול בלבד״. ההנמכה זמנית עד שאפשר להבחין בין אישור קצר לקטיעה. עוצמת ההבעה משפיעה על כל מקטע חדש שנוצר. משפט שכבר הוכן עשוי להישמע לפני שינוי הקול.</p><p>השיחה המקומית משתמשת במודל קטן. ייתכנו עיכובים, טעויות בתמלול ובתוכן, וזיהוי שגוי של רעש. התמלול כולל גם טקסט שנוצר וייתכן שעוד לא הושמע. הוא נשאר בזיכרון העמוד עד לניקוי או לסגירה. אין הקלטה קבועה של המיקרופון.</p><p dir="ltr">BlueV3 by Maxim Melichov · RenikudPlus · Supertonic 3. Original synthetic readings with modified prosody and timing using styles derived from LibriTTS-R (Koizumi et al., 2023) and LibriTTS (Zen et al., 2019), CC BY 4.0. Hebrew ASR by Yakov Kolani, CC BY 4.0. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">License</a></p></dialog>
+<script>const EMBED=/*BANK*/null;</script>
+<script src="duplex.js"></script><script src="sound.js"></script><script src="replay.js"></script><script src="app.js"></script></body></html>

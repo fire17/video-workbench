@@ -1,0 +1,7 @@
+blue-onnx==3.1.0
+renikud-plus==0.6.0
+polyg2p==0.1.0
+onnxruntime==1.29.0
+soundfile==0.14.0
+hebrew-num2words==0.1.0
+numpy==2.5.5

@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'live.genie.studio'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'live.genie.studio'
+        minSdk 26
+        targetSdk 35
+        versionCode 1
+        versionName '0.1.0'
+    }
+    sourceSets.main.assets.srcDirs = ['../../NativeAssets']
+    androidResources { noCompress += ['mp3'] }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+tasks.named('preBuild').configure {
+    doFirst {
+        if (!file('../../NativeAssets/voices.tsv').isFile()) throw new GradleException('Run python3 clients/prepare.py before building')
+    }
+}

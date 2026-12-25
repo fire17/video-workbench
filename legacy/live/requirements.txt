@@ -1,0 +1,7 @@
+-r ../speech/requirements.txt
+-r brain-requirements.txt
+pywhispercpp==1.5.1
+sherpa-onnx==2.0.4
+praat-parselmouth==0.4.7
+aiohttp==3.14.5
+tokenizers==0.22.2

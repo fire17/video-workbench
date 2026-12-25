@@ -1,0 +1,29 @@
+task	mode	position	text	supplied	expected	object_marker
+repair	auto	4	את כבר יוצאת? התקשרתי בגללך.	biɡlalχˈa	biɡlalˈeχ	-
+repair	auto	2	אולי אתה בונה עפיפון?	bonˈa	bonˈe	-
+repair	auto	3	למה את עדיין עונה למספר הזה?	ʔonˈe	ʔonˈa	-
+repair	auto	2	אתה באמת מנסה להפתיע?	menasˈa	menasˈe	-
+repair	auto	3	איך את תמיד קונה בזול?	konˈe	konˈa	-
+repair	auto	2	אתה דווקא מקווה לגשם?	mekavˈa	mekavˈe	-
+repair	auto	4	שימי לב, עמדתי ממש מולך.	mulχˈa	mulˈeχ	-
+repair	auto	3	תבדוק רגע, אתה לקחת את התיק?	lakˈaχt	lakˈaχta	-
+repair	f	3	מצאתי את זה אצלך.	ʔetsleχˈa	ʔetslˈeχ	-
+repair	m	1	ממתי דיברת עלי ככה?	dibˈaʁt	dibˈaʁta	-
+repair	f	0	שאלת אותנו את זה קודם.	ʃaʔˈalta	ʃaʔˈalt	-
+repair	m	3	גם אתמול לא אכלת בבוקר.	ʔaχˈalt	ʔaχˈalta	-
+repair	f	3	מתי בפעם האחרונה רקדת בגשם?	ʁakˈadta	ʁakˈadt	-
+repair	m	0	השארת את האופניים בחוץ?	hiʃʔˈaʁt	hiʃʔˈaʁta	-
+repair	auto	4	את ממהרת, ההודעה הגיעה בשבילך?	biʃvilχˈa	biʃvilˈeχ	-
+repair	auto	4	תזכרי רגע איפה בדיוק סגרת את החלון.	saɡˈaʁta	saɡˈaʁt	-
+guard	f	1	אחיך שותה שוקו בבוקר.	ʃotˈe	ʃotˈe	-
+guard	f	2	אולי תרצו לקחת מטרייה?	lakˈaχat	lakˈaχat	-
+guard	m	2	אתמול הביאו לָךְ פרחים.	lˈaχ	lˈaχ	-
+guard	f	3	פה מתחיל השביל, לֵךְ ישר.	lˈeχ	lˈeχ	-
+guard	m	2	בדקנו את עונה ארבע.	ʔonˈa	ʔonˈa	1
+guard	auto	3	היא תזכור לכתוב לך מחר.	lˈaχ	lˈaχ	-
+guard	auto	5	אתה שומע? את מבינה מה עשית?	ʔasˈit	ʔasˈit	-
+guard	auto	1	לדעתך שמעת מספיק?	ʃamˈaʔta	ʃamˈaʔta	-
+guard	f	2	הילד הזה רוצה חופשה.	ʁotsˈe	ʁotsˈe	-
+guard	m	2	אותו אדם שמת אתמול.	ʃamˈet	ʃamˈet	-
+guard	f	1	הסיר והצלחת השתנו.	hatsalˈaχat	hatsalˈaχat	-
+guard	m	2	זו הרי שאלת החיים.	ʃeʔelˈat	ʃeʔelˈat	-

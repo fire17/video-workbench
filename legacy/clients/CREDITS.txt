@@ -1,0 +1,11 @@
+Genie Live • Native previews
+
+These are synthetic performances with modified phrasing, timing, speaker conditioning and pitch. Generated using BlueV3 by Maxim Melichov, RenikudPlus and a Supertonic 3 derived vocoder.
+https://huggingface.co/notmax123/BlueV3-onnx
+
+Speaker styles derived from Y. Koizumi et al., LibriTTS-R (2023), based on H. Zen et al., LibriTTS (2019) and LibriVox.
+https://www.openslr.org/141/
+Creative Commons Attribution 4.0
+https://creativecommons.org/licenses/by/4.0/
+
+Noa 1088, Adam 8088, Shira 6548, David 708, Tamar 3513, Ariel 6954, Emma 1050, Ethan 340, Maya 6135, Daniel 6209, Lily 6147, Jonathan 8419, Sara 6388, Michael 7228, Yael 6104.

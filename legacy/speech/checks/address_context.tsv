@@ -1,0 +1,41 @@
+task	mode	position	text	supplied	expected	object_marker
+repair	auto	2	קחי אוויר, חזרת מהחוג?	χazˈaʁta	χazˈaʁt	-
+repair	auto	4	אתה בטוח שאתמול כבר שילמת?	ʃilˈamt	ʃilˈamta	-
+repair	auto	2	קח רגע, בדקת במסדרון?	badˈakt	badˈakta	-
+repair	auto	2	תחזרי רגע, שלחת לכולם?	ʃalˈaχta	ʃalˈaχt	-
+repair	auto	2	תבחרי מסלול, הזמנת מונית?	hizmˈanta	hizmˈant	-
+repair	auto	3	למה אתה שוב שותה משם?	ʃotˈa	ʃotˈe	-
+repair	auto	3	את מכירה, את רואה אותנו מפה?	ʁoʔˈe	ʁoʔˈa	-
+repair	auto	1	את מנסה להירדם?	menasˈe	menasˈa	-
+repair	auto	1	אתה קונה לפי משקל?	konˈa	konˈe	-
+repair	auto	1	אתה עולה עכשיו?	ʔolˈa	ʔolˈe	-
+repair	auto	1	את מחכה לאור ירוק?	meχakˈe	meχakˈa	-
+repair	auto	4	את פנויה, מה את עושה מחר?	ʔosˈe	ʔosˈa	-
+repair	m	2	עצים צמחו לידך.	lejadˈeχ	lejadχˈa	-
+repair	f	3	יש עוד אנשים כמוך?	kamˈoχa	kamˈoχ	-
+repair	m	3	אשמח גם לשמוע ממך.	mimˈeχ	mimχˈa	-
+repair	f	1	במיוחד עבורך בחרתי שיר.	ʔavuʁχˈa	ʔavuʁˈeχ	-
+repair	m	3	הוא היה בא במקומך.	bimkomˈeχ	bimkomχˈa	-
+repair	f	2	כל זה בגללך.	biɡlalχˈa	biɡlalˈeχ	-
+repair	m	1	איפה למדת לבשל?	lamˈadt	lamˈadta	-
+repair	f	1	כמה ישנת בטיסה?	jaʃˈanta	jaʃˈant	-
+repair	m	2	איך בדיוק הגעת לכאן?	hiɡˈat	hiɡˈata	-
+repair	f	2	אני מאמינה לך לגמרי.	leχˈa	lˈaχ	-
+repair	auto	4	תקשיב, איפה הכי נעים לך?	lˈaχ	leχˈa	-
+repair	auto	5	תגידי, את כבר מרגישה בבית שלך?	ʃelχˈa	ʃelˈaχ	-
+guard	f	0	לך הביתה מהר.	lˈeχ	lˈeχ	-
+guard	f	1	אפשר לקחת תור?	lakˈaχat	lakˈaχat	-
+guard	f	1	אני שותה מים.	ʃotˈe	ʃotˈe	-
+guard	m	1	היא מנסה להקשיב.	menasˈa	menasˈa	-
+guard	f	0	הצלחת על המדף.	hatsalˈaχat	hatsalˈaχat	-
+guard	m	1	למה לָךְ כל זה?	lˈaχ	lˈaχ	-
+guard	f	2	זה באמת שֶׁלְּךָ.	ʃelχˈa	ʃelχˈa	-
+guard	auto	2	צריך לשלוח לך את זה?	leχˈa	leχˈa	-
+guard	auto	3	היא תראה שיש לך זמן.	lˈaχ	lˈaχ	-
+guard	auto	2	היא תגיד לך בסוף.	lˈaχ	lˈaχ	-
+guard	auto	5	אתה תראה אבל בואי נדבר איתך.	ʔitχˈa	ʔitχˈa	-
+guard	auto	3	אתה ואני, בואי חזרת ברגל?	χazˈaʁt	χazˈaʁt	-
+guard	m	2	תמיד אקבל ממך.	mˈema	mˈema	-
+guard	m	2	שמעתי אֶת עונה שלוש.	ʔonˈa	ʔonˈa	-
+guard	f	1	אולי קראת מה כתוב שם?	kaʁˈat	kaʁˈat	-
+guard	model	1	אתה רוצה לעצור?	ʁotsˈa	ʁotsˈa	-

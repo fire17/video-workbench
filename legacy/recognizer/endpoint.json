@@ -1,0 +1,46 @@
+{
+  "clean": {
+    "n": 105,
+    "auto": 105,
+    "early": 0,
+    "preview": 105,
+    "badPreview": 0,
+    "correct": 105,
+    "falseAccept": 0,
+    "afterSpeechMedian": 462.875,
+    "afterSpeechP95": 612.0833333333334
+  },
+  "room": {
+    "n": 105,
+    "auto": 82,
+    "early": 0,
+    "preview": 103,
+    "badPreview": 0,
+    "correct": 102,
+    "falseAccept": 0,
+    "afterSpeechMedian": 443.875,
+    "afterSpeechP95": 606.4583333333334
+  },
+  "unrelated": {
+    "n": 49,
+    "auto": 0,
+    "early": 0,
+    "preview": 0,
+    "badPreview": 0,
+    "correct": 49,
+    "falseAccept": 0,
+    "afterSpeechMedian": null,
+    "afterSpeechP95": null
+  },
+  "prefix": {
+    "n": 105,
+    "auto": 0,
+    "early": 0,
+    "preview": 0,
+    "badPreview": 0,
+    "correct": 105,
+    "falseAccept": 0,
+    "afterSpeechMedian": null,
+    "afterSpeechP95": null
+  }
+}

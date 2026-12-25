@@ -1,0 +1,31 @@
+id	split	feature	he_input	he_spoken	he_cue	en_input	en_spoken	en_cue
+01	dev	homograph	איפה הספר שקראנו אתמול?	איפה הספר שקראנו אתמול?	הַסֵּפֶר | ha-SE-fer | book	Where's the book we read yesterday?	Where's the book we read yesterday?	read = red, past tense
+02	dev	homograph	הספר קיצר לי את השיער.	הספר קיצר לי את השיער.	הַסַּפָּר | ha-sa-PAR | barber	The barber trimmed my hair.	The barber trimmed my hair.	barber, first syllable
+03	dev	stress	האוכל כבר על השולחן.	האוכל כבר על השולחן.	הָאֹכֶל | ha-O-khel | food	The food is already on the table.	The food is already on the table.	food, noun
+04	dev	stress	הוא אוכל ליד החלון.	הוא אוכל ליד החלון.	אוֹכֵל | o-KHEL | eats	He eats by the window.	He eats by the window.	eats, verb
+05	dev	function	את שמעת את זה?	את שמעת את זה?	אַתְּ שָׁמַעְתְּ אֶת זֶה | at shamat et ze	Did you hear that?	Did you hear that?	short surprised question
+06	dev	number	הזמנתי 3 כרטיסים.	הזמנתי שלושה כרטיסים.	שְׁלֹשָׁה | shlo-SHA | masculine	I ordered 3 tickets.	I ordered three tickets.	three
+07	dev	number	נשארו 3 דקות.	נשארו שלוש דקות.	שָׁלֹשׁ | sha-LOSH | feminine	There are 3 minutes left.	There are three minutes left.	three
+08	dev	currency	זה עולה ₪12.50.	זה עולה שנים עשר שקלים וחמישים אגורות.	שְׁנֵים עָשָׂר | shneim a-SAR | shekels and agorot	It costs $12.50.	It costs twelve dollars and fifty cents.	dollars and cents
+09	dev	time	ניפגש ב־08:15 בדיוק.	ניפגש בשמונה ורבע בדיוק.	שְׁמוֹנֶה וָרֶבַע | shmone va-RE-va | quarter past eight	Let's meet at 8:15 sharp.	Let's meet at eight fifteen sharp.	eight fifteen
+10	dev	decimal	התוצאה היא 0.4.	התוצאה היא אפס נקודה ארבע.	decimal | אֶפֶס נְקֻדָּה אַרְבַּע	The result is 0.4.	The result is zero point four.	zero point four
+11	dev	abbrev	ד״ר לוי כבר הגיעה.	דוקטור לוי כבר הגיעה.	דּוֹקְטוֹר לֵוִי | DOK-tor LE-vi | feminine verb	Dr. Levi has arrived.	Doctor Levi has arrived.	doctor
+12	dev	mixed	שלח לי קישור ל־Zoom בבקשה.	שלח לי קישור לזום בבקשה.	שְׁלַח | shLAKH | male addressee, le-ZOOM	Please send me a Zoom link.	Please send me a Zoom link.	Zoom
+13	dev	mixed	יש עדכון ל־API שלנו.	יש עדכון לאיי פי איי שלנו.	le-AY PEE EYE | three letters	There's an update to our API.	There's an update to our A P I.	three letters
+14	dev	focus	אמרתי היום, לא מחר.	אמרתי היום, לא מחר.	הַיּוֹם | ha-YOM | contrast with מָחָר	I said today, not tomorrow.	I said today, not tomorrow.	contrast today and tomorrow
+15	dev	pause	רגע... שמעת את זה עכשיו?	רגע... שמעת את זה עכשיו?	brief suspense, then a question | either gender	Wait... did you hear that just now?	Wait... did you hear that just now?	brief suspense, then a question
+16	dev	place	ירדנו בירושלים ועלינו על הרכבת הקלה.	ירדנו בירושלים ועלינו על הרכבת הקלה.	יְרוּשָׁלַיִם | ye-ru-sha-LA-yim	We got off in Jerusalem and caught the light rail.	We got off in Jerusalem and caught the light rail.	Jerusalem
+17	dev	story	הגשם הפסיק. פתחתי את החלון, ופתאום שמעתי מישהו צוחק ברחוב.	הגשם הפסיק. פתחתי את החלון, ופתאום שמעתי מישהו צוחק ברחוב.	quiet onset, then discovery, no missing words	The rain stopped. I opened the window and suddenly heard someone laughing in the street.	The rain stopped. I opened the window and suddenly heard someone laughing in the street.	quiet onset, then discovery
+18	dev	cluster	שישה שחפים שטו בשקט.	שישה שחפים שטו בשקט.	שִׁשָּׁה שְׁחָפִים | shi-SHA sh-kha-FIM | preserve consonants	Six seagulls floated silently.	Six seagulls floated silently.	preserve sibilants
+19	reserve	homograph	המלח נמס בכוס המים.	המלח נמס בכוס המים.	הַמֶּלַח | ha-ME-lakh | salt	The salt dissolved in the water.	The salt dissolved in the water.	salt
+20	reserve	homograph	המלח עלה לסיפון.	המלח עלה לסיפון.	הַמַּלָּח | ha-ma-LAKH | sailor	The sailor climbed on deck.	The sailor climbed on deck.	sailor
+21	reserve	stress	פריז היא הבירה של צרפת.	פריז היא הבירה של צרפת.	הַבִּירָה | ha-bi-RA | capital	Paris is the capital of France.	Paris is the capital of France.	capital city
+22	reserve	stress	הבירה במקרר כבר קרה.	הבירה במקרר כבר קרה.	הַבִּירָה | ha-BI-ra | beer	The beer in the fridge is cold now.	The beer in the fridge is cold now.	beer
+23	reserve	number	יש כאן 2 מפתחות ורק 2 דלתות.	יש כאן שני מפתחות ורק שתי דלתות.	שְׁנֵי | shnei | שְׁתֵּי | shtei	There are 2 keys here and only 2 doors.	There are two keys here and only two doors.	two occurrences
+24	reserve	date	נחזור ב־17 ביולי.	נחזור בשבעה עשר ביולי.	שִׁבְעָה עָשָׂר | shiv-A a-SAR | date	We'll be back on July 17.	We'll be back on July seventeenth.	ordinal
+25	reserve	digits	הקוד הוא 0047.	הקוד הוא אפס אפס ארבע שבע.	preserve both leading zeros	The code is 0047.	The code is zero zero four seven.	both zeros
+26	reserve	mixed	פתחתי את GitHub וסגרתי את Slack.	פתחתי את גיטהאב וסגרתי את סלאק.	GIT-hub, Slack | no extra pause	I opened GitHub and closed Slack.	I opened GitHub and closed Slack.	GIT-hub, Slack
+27	reserve	abbrev	היא גרה בת״א ועובדת בחיפה.	היא גרה בתל אביב ועובדת בחיפה.	תֵּל אָבִיב | tel a-VIV | חֵיפָה | kheifa	She lives in Tel Aviv and works in Haifa.	She lives in Tel Aviv and works in Haifa.	both place names
+28	reserve	pause	לא, רגע. זאת הרכבת שלנו!	לא, רגע. זאת הרכבת שלנו!	interruption, then urgency	No, wait. That's our train!	No, wait. That's our train!	interruption, then urgency
+29	reserve	story	כשכבר חשבתי שאיבדתי את המפתח, שמעתי צלצול קטן. הוא היה בכיס שלי כל הזמן.	כשכבר חשבתי שאיבדתי את המפתח, שמעתי צלצול קטן. הוא היה בכיס שלי כל הזמן.	tension then relief, stable voice	Just when I thought I'd lost the key, I heard a small jingle. It had been in my pocket all along.	Just when I thought I'd lost the key, I heard a small jingle. It had been in my pocket all along.	tension then relief, stable voice
+30	reserve	focus	לא ביקשתי יותר מהר. ביקשתי יותר ברור.	לא ביקשתי יותר מהר. ביקשתי יותר ברור.	contrast מַהֵר and בָּרוּר	I didn't ask for faster. I asked for clearer.	I didn't ask for faster. I asked for clearer.	contrast faster and clearer
