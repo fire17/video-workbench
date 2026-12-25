@@ -1,0 +1,338 @@
+{
+  "scope": "Six exploratory Hebrew text prompts in a Node worker_threads compatibility harness. These are not end-to-end audio or real-device tests.",
+  "system": "ענה למשפט הבא בעברית בלבד במשפט קצר וברור.",
+  "runtime": "@wllama/wllama 4.1.0, CPU single-thread WebAssembly, Node 24.24.0, n_ctx=1024, n_batch=96, temperature=0.25, seed=100, max_tokens=36, enable_thinking=false. Every prompt was submitted independently in one loaded process per model. Some models and downloads ran concurrently. Latency is indicative only.",
+  "criteria": "Four direct questions ask the color of an ordinarily clear daytime sky, the capital of France, the month after June, and a barking animal. Hebrew answers must identify blue, Paris, July and a dog. The remaining prompts are open conversation. All prompts were authored for this local comparison. No preset answers are used by the voice app.",
+  "runs": [
+    {
+      "model": "Qwen3-0.6B",
+      "url": "https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/50968a4468ef4233ed78cd7c3de230dd1d61a56b/Qwen3-0.6B-Q4_K_M.gguf",
+      "n": 6,
+      "facts": 0,
+      "median_first_text_ms": 1607.5,
+      "results": [
+        {
+          "q": "מה צבע השמיים ביום בהיר?",
+          "r": "צבע השמיים ביום בהיר הוא אדום.",
+          "first": 2939,
+          "num": 12,
+          "total": 4142,
+          "contains_expected": false
+        },
+        {
+          "q": "תן לי רעיון לארוחת בוקר",
+          "r": "روتين احتضان بוקר من خلال الأطباقات والمشروبات.",
+          "first": 1318,
+          "num": 19,
+          "total": 3422
+        },
+        {
+          "q": "איך קוראים לעיר הבירה של צרפת?",
+          "r": "עיר הבירה של צרפת קורונה \"بيرة\".",
+          "first": 1892,
+          "num": 13,
+          "total": 3373,
+          "contains_expected": false
+        },
+        {
+          "q": "היי מה שלומך היום?",
+          "r": "היי، מה שלומך היום?",
+          "first": 1462,
+          "num": 9,
+          "total": 2468
+        },
+        {
+          "q": "מה החודש שמגיע אחרי יוני?",
+          "r": "januário 2024.",
+          "first": 1676,
+          "num": 9,
+          "total": 2563,
+          "contains_expected": false
+        },
+        {
+          "q": "איזו חיה נובחת?",
+          "r": "חיה נובחת.",
+          "first": 1539,
+          "num": 6,
+          "total": 2226,
+          "contains_expected": false
+        }
+      ]
+    },
+    {
+      "model": "Qwen3-1.7B",
+      "url": "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/d7f544eead698dbd1f15126ef60b45a1e1933222/Qwen3-1.7B-Q4_K_M.gguf",
+      "n": 6,
+      "facts": 2,
+      "median_first_text_ms": 5001.0,
+      "results": [
+        {
+          "q": "מה צבע השמיים ביום בהיר?",
+          "r": "השמיים צבעו כחול ביום בהיר.",
+          "first": 10540,
+          "num": 13,
+          "total": 15097,
+          "contains_expected": true
+        },
+        {
+          "q": "תן לי רעיון לארוחת בוקר",
+          "r": "רעיון לארוחת בוקר: פלאפל עם שוקא וקינוח.",
+          "first": 4430,
+          "num": 19,
+          "total": 10594
+        },
+        {
+          "q": "איך קוראים לעיר הבירה של צרפת?",
+          "r": "העיר הבירה של צרפת נקראת פריזה.",
+          "first": 6354,
+          "num": 14,
+          "total": 10981,
+          "contains_expected": false
+        },
+        {
+          "q": "היי מה שלומך היום?",
+          "r": "שלום, אני מומחה למתמטיקה.",
+          "first": 3871,
+          "num": 11,
+          "total": 7527
+        },
+        {
+          "q": "מה החודש שמגיע אחרי יוני?",
+          "r": "יולי.",
+          "first": 5202,
+          "num": 3,
+          "total": 5879,
+          "contains_expected": true
+        },
+        {
+          "q": "איזו חיה נובחת?",
+          "r": "החתול.",
+          "first": 4800,
+          "num": 4,
+          "total": 5851,
+          "contains_expected": false
+        }
+      ]
+    },
+    {
+      "model": "gemma-3-1b-it",
+      "url": "https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/f0b45be0aac41bd6a100a4b5734cad5f67255bfb/gemma-3-1b-it-Q4_K_M.gguf",
+      "n": 6,
+      "facts": 1,
+      "median_first_text_ms": 6283.0,
+      "results": [
+        {
+          "q": "מה צבע השמיים ביום בהיר?",
+          "r": "צהוב.",
+          "first": 6307,
+          "num": 3,
+          "total": 7085,
+          "contains_expected": false
+        },
+        {
+          "q": "תן לי רעיון לארוחת בוקר",
+          "r": "אפשר ארוחת בוקר טעימה.",
+          "first": 6614,
+          "num": 12,
+          "total": 9437
+        },
+        {
+          "q": "איך קוראים לעיר הבירה של צרפת?",
+          "r": "פריז.",
+          "first": 6243,
+          "num": 3,
+          "total": 7008,
+          "contains_expected": true
+        },
+        {
+          "q": "היי מה שלומך היום?",
+          "r": "אני טוב, תודה.",
+          "first": 6428,
+          "num": 7,
+          "total": 8197
+        },
+        {
+          "q": "מה החודש שמגיע אחרי יוני?",
+          "r": "יוני ואביב.",
+          "first": 6244,
+          "num": 6,
+          "total": 7718,
+          "contains_expected": false
+        },
+        {
+          "q": "איזו חיה נובחת?",
+          "r": "עוף.",
+          "first": 6259,
+          "num": 3,
+          "total": 6741,
+          "contains_expected": false
+        }
+      ]
+    },
+    {
+      "model": "Qwen3.5-0.8B",
+      "url": "https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0/Qwen3.5-0.8B-Q4_K_M.gguf",
+      "n": 6,
+      "facts": 0,
+      "median_first_text_ms": 2541.0,
+      "results": [
+        {
+          "q": "מה צבע השמיים ביום בהיר?",
+          "r": "השמיים ביום בהיר הם צבעי אפור.",
+          "first": 5531,
+          "num": 15,
+          "total": 8825,
+          "contains_expected": false
+        },
+        {
+          "q": "תן לי רעיון לארוחת בוקר",
+          "r": "הארוחת הבוקר הטובה ביותר היא **ארוחת שתיים** (בשמינייה).\n\nההסבר:\n1. ",
+          "first": 2414,
+          "num": 36,
+          "total": 8869
+        },
+        {
+          "q": "איך קוראים לעיר הבירה של צרפת?",
+          "r": "העיר הבירה של צרפת היא ברצלונה.",
+          "first": 4844,
+          "num": 14,
+          "total": 7735,
+          "contains_expected": false
+        },
+        {
+          "q": "היי מה שלומך היום?",
+          "r": "היי, אני רוצה להדגיש שזה יום טוב!",
+          "first": 2353,
+          "num": 17,
+          "total": 5306
+        },
+        {
+          "q": "מה החודש שמגיע אחרי יוני?",
+          "r": "החודש שמגיע אחרי יוני הוא **אוקטובר**.",
+          "first": 2668,
+          "num": 17,
+          "total": 5706,
+          "contains_expected": false
+        },
+        {
+          "q": "איזו חיה נובחת?",
+          "r": "האם תוכל ליצור תמונה של חיה נובחת?",
+          "first": 2371,
+          "num": 18,
+          "total": 5732,
+          "contains_expected": false
+        }
+      ]
+    },
+    {
+      "model": "Qwen3.5-2B",
+      "url": "https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-Q4_K_M.gguf",
+      "n": 6,
+      "facts": 1,
+      "median_first_text_ms": 5561.0,
+      "results": [
+        {
+          "q": "מה צבע השמיים ביום בהיר?",
+          "r": "השמיים ביום בהיר הם בדרך כלל כחולים או אפורים בהתאם לשיטת השמש.",
+          "first": 11545,
+          "num": 31,
+          "total": 21833,
+          "contains_expected": false
+        },
+        {
+          "q": "תן לי רעיון לארוחת בוקר",
+          "r": "כדי להתחיל את היום בנעימה, תכננו ארוחת בוקר של קינוח טרי, קפה חם עם פ",
+          "first": 6102,
+          "num": 36,
+          "total": 16431
+        },
+        {
+          "q": "איך קוראים לעיר הבירה של צרפת?",
+          "r": "עיר הבירה של צרפת היא פריז.",
+          "first": 6088,
+          "num": 13,
+          "total": 11060,
+          "contains_expected": true
+        },
+        {
+          "q": "היי מה שלומך היום?",
+          "r": "שלום! אני כאן, מוכן לעזור לך.",
+          "first": 5034,
+          "num": 15,
+          "total": 9741
+        },
+        {
+          "q": "מה החודש שמגיע אחרי יוני?",
+          "r": "אוקטובר.",
+          "first": 4140,
+          "num": 5,
+          "total": 5679,
+          "contains_expected": false
+        },
+        {
+          "q": "איזו חיה נובחת?",
+          "r": "החיה הנובחת היא הירחון.",
+          "first": 3712,
+          "num": 12,
+          "total": 7443,
+          "contains_expected": false
+        }
+      ]
+    },
+    {
+      "model": "DictaLM-3.0-1.7B-Instruct",
+      "url": "https://huggingface.co/Aminadaven/DictaLM-3.0-1.7B-Instruct-GGUF/resolve/4ca7bec6f23931e1eb739d972ececb73439182b6/dictalm-1.7b-q4km.gguf",
+      "n": 6,
+      "facts": 3,
+      "median_first_text_ms": 3194.0,
+      "results": [
+        {
+          "q": "מה צבע השמיים ביום בהיר?",
+          "r": "השמיים ביום בהיר הם בדרך כלל כחולים כהים.",
+          "first": 7628,
+          "num": 16,
+          "total": 12027,
+          "contains_expected": true
+        },
+        {
+          "q": "תן לי רעיון לארוחת בוקר",
+          "r": "ארוחת בוקר בריאה יכולה להיות סלט עשיר עם ירקות, חלבון רזה (כמו ביצים או טופו) ודגנים מלא",
+          "first": 3224,
+          "num": 36,
+          "total": 13421
+        },
+        {
+          "q": "איך קוראים לעיר הבירה של צרפת?",
+          "r": "פריז.",
+          "first": 3832,
+          "num": 3,
+          "total": 4366,
+          "contains_expected": true
+        },
+        {
+          "q": "היי מה שלומך היום?",
+          "r": "אני בינה מלאכותית, ואני כאן כדי לספק מידע ולענות על שאלות. אני מרגיש נהדר, תודה ששאלת!",
+          "first": 3071,
+          "num": 29,
+          "total": 11622
+        },
+        {
+          "q": "מה החודש שמגיע אחרי יוני?",
+          "r": "יולי.",
+          "first": 3164,
+          "num": 3,
+          "total": 3819,
+          "contains_expected": true
+        },
+        {
+          "q": "איזו חיה נובחת?",
+          "r": "החתול.",
+          "first": 2634,
+          "num": 4,
+          "total": 3331,
+          "contains_expected": false
+        }
+      ]
+    }
+  ]
+}

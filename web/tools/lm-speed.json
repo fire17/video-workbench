@@ -1,0 +1,1182 @@
+{
+  "model": "DictaLM 3.0 1.7B Instruct Q3_K_M",
+  "sha256": "73a2f3aca00ea6a2e09569f411331dc0d393e256d39c4c084a0b08eb3907e224",
+  "scope": "Synthetic Hebrew text prompts. Node 24.24.0 worker_threads load the shipped WASM using local model bytes. JSPI with three threads and the same 1024-token context as the web adapter. Shared host, fluctuating CPU and memory load. No TTS, audio, microphone, network, phone or OpenAI measurements.",
+  "method": [
+    "Each of four final questions is repeated under four scheduling conditions. Prior local user and assistant histories vary between all trials to prevent full-answer reuse. A single sample per cell, so do not extrapolate to real-device latency.",
+    "none does all inference after the final transcript. prior warms only the earlier user and assistant turns. partial also warms the transcript without its last word. exact includes the whole transcript during warm-up. The warm-up consumes compute and is fully awaited before the timed answer.",
+    "first is time to first text delta after the final user turn, total includes the last delta, preMs is the extra background warm-up time and combined adds it back to total. All times in milliseconds. Deltas are text with timestamps from the start of foreground computation.",
+    "breaks is a lossless replay of those same model deltas. beforeMs uses the original phrase detection, afterMs the trial speechBreak function. This is when text would first become available for synthesis, not audible latency. Continuous playback has not been tested here.",
+    "Cancellation trials request a new answer while background inference has run for 100 ms. background false means the prefill did not complete normally. A WASM batch already in progress can still delay the foreground response. The 1-slot run disables built-in warmup as well. These are individual trials on a shared CPU, not a comparison of hardware.",
+    "Standalone diagnostic only. No recommendation to enable speculative background work by default."
+  ],
+  "loadMs": 26952,
+  "prepareMs": 6404,
+  "medianMs": {
+    "none": {
+      "first": 4985,
+      "total": 6469,
+      "preMs": 0,
+      "combined": 6469
+    },
+    "prior": {
+      "first": 1867,
+      "total": 3140,
+      "preMs": 3937,
+      "combined": 7077
+    },
+    "partial": {
+      "first": 1203,
+      "total": 2940,
+      "preMs": 4388,
+      "combined": 7312
+    },
+    "exact": {
+      "first": 370,
+      "total": 2651,
+      "preMs": 4903,
+      "combined": 8008
+    }
+  },
+  "cancellationTrials": [
+    {
+      "out": "באנגלית, חתול נקרא \"cat\".",
+      "first": 18023,
+      "total": 23144,
+      "threads": 1,
+      "slots": 4,
+      "query": "איך אומרים חתול באנגלית",
+      "background": false
+    },
+    {
+      "out": "באנגלית, חתול נקרא \"cat\".",
+      "first": 6423,
+      "total": 7912,
+      "threads": 3,
+      "slots": 1,
+      "query": "איך אומרים חתול באנגלית",
+      "background": false
+    },
+    {
+      "out": "באנגלית, חתול נקרא \"cat\".",
+      "first": 5715,
+      "total": 7395,
+      "settleMs": 3963,
+      "threads": 3,
+      "slots": 4,
+      "query": "איך אומרים חתול באנגלית",
+      "background": false
+    }
+  ],
+  "rows": [
+    {
+      "seq": 0,
+      "mode": "none",
+      "q": "מה הבירה של קנדה",
+      "a": "עיר הבירה של קנדה היא אוטווה.",
+      "u": "איך אומרים כלב באנגלית",
+      "warmed": false,
+      "preMs": 0,
+      "out": "באנגלית, כלב נקרא \"dog\".",
+      "first": 5179,
+      "word": 5633,
+      "clause": 6626,
+      "total": 6628,
+      "deltas": [
+        [
+          "ב",
+          5179
+        ],
+        [
+          "אנגלית",
+          5335
+        ],
+        [
+          ",",
+          5486
+        ],
+        [
+          " כל",
+          5633
+        ],
+        [
+          "ב",
+          5853
+        ],
+        [
+          " נ",
+          6022
+        ],
+        [
+          "קרא",
+          6175
+        ],
+        [
+          " \"",
+          6327
+        ],
+        [
+          "dog",
+          6476
+        ],
+        [
+          "\".",
+          6626
+        ]
+      ],
+      "combined": 6628,
+      "breaks": {
+        "beforeMs": 6626,
+        "afterMs": 5486,
+        "savedMs": 1140,
+        "spans": [
+          "באנגלית,",
+          " כלב נקרא \"dog\"."
+        ]
+      }
+    },
+    {
+      "seq": 1,
+      "mode": "prior",
+      "q": "מה הבירה של אירלנד",
+      "a": "עיר הבירה של אירלנד היא דבלין.",
+      "u": "מה ההפך מחושך",
+      "warmed": true,
+      "preMs": 3220,
+      "out": "ההפך מחושך הוא אור.",
+      "first": 1472,
+      "word": 1760,
+      "clause": 2540,
+      "total": 2541,
+      "deltas": [
+        [
+          "ה",
+          1472
+        ],
+        [
+          "הפך",
+          1621
+        ],
+        [
+          " מח",
+          1760
+        ],
+        [
+          "וש",
+          1909
+        ],
+        [
+          "ך",
+          2050
+        ],
+        [
+          " הוא",
+          2193
+        ],
+        [
+          " אור",
+          2374
+        ],
+        [
+          ".",
+          2540
+        ]
+      ],
+      "combined": 5761,
+      "breaks": {
+        "beforeMs": 2540,
+        "afterMs": 2540,
+        "savedMs": 0,
+        "spans": [
+          "ההפך מחושך הוא אור."
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "mode": "partial",
+      "q": "מה הבירה של יוון",
+      "a": "עיר הבירה של יוון היא אתונה.",
+      "u": "באיזו מדינה נמצאת ברלין",
+      "warmed": true,
+      "preMs": 3858,
+      "out": "ברלין נמצאת בגרמניה.",
+      "first": 1895,
+      "word": 2237,
+      "clause": 3029,
+      "total": 3030,
+      "deltas": [
+        [
+          "בר",
+          1895
+        ],
+        [
+          "לין",
+          2077
+        ],
+        [
+          " נ",
+          2237
+        ],
+        [
+          "מצ",
+          2404
+        ],
+        [
+          "את",
+          2567
+        ],
+        [
+          " ב",
+          2727
+        ],
+        [
+          "גרמניה",
+          2889
+        ],
+        [
+          ".",
+          3029
+        ]
+      ],
+      "combined": 6888,
+      "breaks": {
+        "beforeMs": 3029,
+        "afterMs": 3029,
+        "savedMs": 0,
+        "spans": [
+          "ברלין נמצאת בגרמניה."
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "mode": "exact",
+      "q": "מה הבירה של פורטוגל",
+      "a": "עיר הבירה של פורטוגל היא ליסבון.",
+      "u": "מהם שלושת צבעי הרמזור",
+      "warmed": true,
+      "preMs": 5189,
+      "out": "שלושת צבעי הרמזור הם ירוק, אדום וצהוב.",
+      "first": 311,
+      "word": 599,
+      "clause": 1805,
+      "total": 3276,
+      "deltas": [
+        [
+          "שלוש",
+          311
+        ],
+        [
+          "ת",
+          454
+        ],
+        [
+          " צ",
+          599
+        ],
+        [
+          "בע",
+          746
+        ],
+        [
+          "י",
+          903
+        ],
+        [
+          " הר",
+          1053
+        ],
+        [
+          "מ",
+          1232
+        ],
+        [
+          "זור",
+          1381
+        ],
+        [
+          " הם",
+          1604
+        ],
+        [
+          " ירוק",
+          1804
+        ],
+        [
+          ",",
+          2212
+        ],
+        [
+          " א",
+          2350
+        ],
+        [
+          "ד",
+          2482
+        ],
+        [
+          "ום",
+          2636
+        ],
+        [
+          " ו",
+          2773
+        ],
+        [
+          "צה",
+          2909
+        ],
+        [
+          "וב",
+          3098
+        ],
+        [
+          ".",
+          3275
+        ]
+      ],
+      "combined": 8465,
+      "breaks": {
+        "beforeMs": 2212,
+        "afterMs": 2212,
+        "savedMs": 0,
+        "spans": [
+          "שלושת צבעי הרמזור הם ירוק,",
+          " אדום וצהוב."
+        ]
+      }
+    },
+    {
+      "seq": 1,
+      "mode": "none",
+      "q": "מה הבירה של הולנד",
+      "a": "עיר הבירה של הולנד היא אמסטרדם.",
+      "u": "מה ההפך מחושך",
+      "warmed": false,
+      "preMs": 0,
+      "out": "ההפך מחושך הוא אור.",
+      "first": 5006,
+      "word": 5320,
+      "clause": 6198,
+      "total": 6199,
+      "deltas": [
+        [
+          "ה",
+          5006
+        ],
+        [
+          "הפך",
+          5159
+        ],
+        [
+          " מח",
+          5320
+        ],
+        [
+          "וש",
+          5462
+        ],
+        [
+          "ך",
+          5612
+        ],
+        [
+          " הוא",
+          5776
+        ],
+        [
+          " אור",
+          6011
+        ],
+        [
+          ".",
+          6198
+        ]
+      ],
+      "combined": 6199,
+      "breaks": {
+        "beforeMs": 6198,
+        "afterMs": 6198,
+        "savedMs": 0,
+        "spans": [
+          "ההפך מחושך הוא אור."
+        ]
+      }
+    },
+    {
+      "seq": 0,
+      "mode": "prior",
+      "q": "מה הבירה של איטליה",
+      "a": "עיר הבירה של איטליה היא רומא.",
+      "u": "איך אומרים כלב באנגלית",
+      "warmed": true,
+      "preMs": 3940,
+      "out": "כלב נאמר \"dog\" באנגלית.",
+      "first": 1553,
+      "word": 1976,
+      "clause": 3017,
+      "total": 3018,
+      "deltas": [
+        [
+          "כל",
+          1553
+        ],
+        [
+          "ב",
+          1839
+        ],
+        [
+          " נ",
+          1976
+        ],
+        [
+          "אמר",
+          2121
+        ],
+        [
+          " \"",
+          2267
+        ],
+        [
+          "dog",
+          2413
+        ],
+        [
+          "\"",
+          2566
+        ],
+        [
+          " ב",
+          2720
+        ],
+        [
+          "אנגלית",
+          2872
+        ],
+        [
+          ".",
+          3017
+        ]
+      ],
+      "combined": 6959,
+      "breaks": {
+        "beforeMs": 3017,
+        "afterMs": 3017,
+        "savedMs": 0,
+        "spans": [
+          "כלב נאמר \"dog\" באנגלית."
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "mode": "partial",
+      "q": "מה הבירה של צרפת",
+      "a": "עיר הבירה של צרפת היא פריז.",
+      "u": "מהם שלושת צבעי הרמזור",
+      "warmed": true,
+      "preMs": 4479,
+      "out": "שלושת צבעי הרמזור הם ירוק, אדום וצהוב.",
+      "first": 1132,
+      "word": 1824,
+      "clause": 3047,
+      "total": 4616,
+      "deltas": [
+        [
+          "שלוש",
+          1132
+        ],
+        [
+          "ת",
+          1542
+        ],
+        [
+          " צ",
+          1824
+        ],
+        [
+          "בע",
+          1998
+        ],
+        [
+          "י",
+          2228
+        ],
+        [
+          " הר",
+          2394
+        ],
+        [
+          "מ",
+          2564
+        ],
+        [
+          "זור",
+          2725
+        ],
+        [
+          " הם",
+          2886
+        ],
+        [
+          " ירוק",
+          3047
+        ],
+        [
+          ",",
+          3207
+        ],
+        [
+          " א",
+          3368
+        ],
+        [
+          "ד",
+          3526
+        ],
+        [
+          "ום",
+          3683
+        ],
+        [
+          " ו",
+          4088
+        ],
+        [
+          "צה",
+          4287
+        ],
+        [
+          "וב",
+          4455
+        ],
+        [
+          ".",
+          4615
+        ]
+      ],
+      "combined": 9096,
+      "breaks": {
+        "beforeMs": 3207,
+        "afterMs": 3207,
+        "savedMs": 0,
+        "spans": [
+          "שלושת צבעי הרמזור הם ירוק,",
+          " אדום וצהוב."
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "mode": "exact",
+      "q": "מה הבירה של רומניה",
+      "a": "עיר הבירה של רומניה היא בוקרשט.",
+      "u": "באיזו מדינה נמצאת ברלין",
+      "warmed": true,
+      "preMs": 4618,
+      "out": "ברלין נמצאת בגרמניה.",
+      "first": 277,
+      "word": 598,
+      "clause": 1464,
+      "total": 1465,
+      "deltas": [
+        [
+          "בר",
+          277
+        ],
+        [
+          "לין",
+          417
+        ],
+        [
+          " נ",
+          598
+        ],
+        [
+          "מצ",
+          785
+        ],
+        [
+          "את",
+          932
+        ],
+        [
+          " ב",
+          1092
+        ],
+        [
+          "גרמניה",
+          1257
+        ],
+        [
+          ".",
+          1464
+        ]
+      ],
+      "combined": 6083,
+      "breaks": {
+        "beforeMs": 1464,
+        "afterMs": 1464,
+        "savedMs": 0,
+        "spans": [
+          "ברלין נמצאת בגרמניה."
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "mode": "none",
+      "q": "מה הבירה של בלגיה",
+      "a": "עיר הבירה של בלגיה היא בריסל.",
+      "u": "מהם שלושת צבעי הרמזור",
+      "warmed": false,
+      "preMs": 0,
+      "out": "שלושת צבעי הרמזור הם ירוק, אדום וצהוב.",
+      "first": 4579,
+      "word": 4899,
+      "clause": 6207,
+      "total": 7647,
+      "deltas": [
+        [
+          "שלוש",
+          4579
+        ],
+        [
+          "ת",
+          4734
+        ],
+        [
+          " צ",
+          4899
+        ],
+        [
+          "בע",
+          5066
+        ],
+        [
+          "י",
+          5228
+        ],
+        [
+          " הר",
+          5410
+        ],
+        [
+          "מ",
+          5581
+        ],
+        [
+          "זור",
+          5742
+        ],
+        [
+          " הם",
+          5920
+        ],
+        [
+          " ירוק",
+          6207
+        ],
+        [
+          ",",
+          6484
+        ],
+        [
+          " א",
+          6703
+        ],
+        [
+          "ד",
+          6872
+        ],
+        [
+          "ום",
+          7029
+        ],
+        [
+          " ו",
+          7184
+        ],
+        [
+          "צה",
+          7338
+        ],
+        [
+          "וב",
+          7496
+        ],
+        [
+          ".",
+          7646
+        ]
+      ],
+      "combined": 7647,
+      "breaks": {
+        "beforeMs": 6484,
+        "afterMs": 6484,
+        "savedMs": 0,
+        "spans": [
+          "שלושת צבעי הרמזור הם ירוק,",
+          " אדום וצהוב."
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "mode": "prior",
+      "q": "מה הבירה של שוודיה",
+      "a": "עיר הבירה של שוודיה היא סטוקהולם.",
+      "u": "באיזו מדינה נמצאת ברלין",
+      "warmed": true,
+      "preMs": 3934,
+      "out": "ברלין נמצאת בגרמניה.",
+      "first": 2182,
+      "word": 2448,
+      "clause": 3261,
+      "total": 3262,
+      "deltas": [
+        [
+          "בר",
+          2182
+        ],
+        [
+          "לין",
+          2318
+        ],
+        [
+          " נ",
+          2448
+        ],
+        [
+          "מצ",
+          2593
+        ],
+        [
+          "את",
+          2777
+        ],
+        [
+          " ב",
+          2945
+        ],
+        [
+          "גרמניה",
+          3115
+        ],
+        [
+          ".",
+          3261
+        ]
+      ],
+      "combined": 7196,
+      "breaks": {
+        "beforeMs": 3261,
+        "afterMs": 3261,
+        "savedMs": 0,
+        "spans": [
+          "ברלין נמצאת בגרמניה."
+        ]
+      }
+    },
+    {
+      "seq": 1,
+      "mode": "partial",
+      "q": "מה הבירה של פולין",
+      "a": "עיר הבירה של פולין היא ורשה.",
+      "u": "מה ההפך מחושך",
+      "warmed": true,
+      "preMs": 4297,
+      "out": "ההפך מחושך הוא אור.",
+      "first": 1136,
+      "word": 1549,
+      "clause": 2273,
+      "total": 2276,
+      "deltas": [
+        [
+          "ה",
+          1136
+        ],
+        [
+          "הפך",
+          1400
+        ],
+        [
+          " מח",
+          1549
+        ],
+        [
+          "וש",
+          1687
+        ],
+        [
+          "ך",
+          1843
+        ],
+        [
+          " הוא",
+          1980
+        ],
+        [
+          " אור",
+          2130
+        ],
+        [
+          ".",
+          2273
+        ]
+      ],
+      "combined": 6573,
+      "breaks": {
+        "beforeMs": 2273,
+        "afterMs": 2273,
+        "savedMs": 0,
+        "spans": [
+          "ההפך מחושך הוא אור."
+        ]
+      }
+    },
+    {
+      "seq": 0,
+      "mode": "exact",
+      "q": "מה הבירה של ספרד",
+      "a": "עיר הבירה של ספרד היא מדריד.",
+      "u": "איך אומרים כלב באנגלית",
+      "warmed": true,
+      "preMs": 4413,
+      "out": "כלב נאמר באנגלית כ\"dog\".",
+      "first": 430,
+      "word": 1590,
+      "clause": 4374,
+      "total": 4375,
+      "deltas": [
+        [
+          "כל",
+          430
+        ],
+        [
+          "ב",
+          944
+        ],
+        [
+          " נ",
+          1590
+        ],
+        [
+          "אמר",
+          2037
+        ],
+        [
+          " ב",
+          2429
+        ],
+        [
+          "אנגלית",
+          2847
+        ],
+        [
+          " כ",
+          3034
+        ],
+        [
+          "\"",
+          3555
+        ],
+        [
+          "dog",
+          4064
+        ],
+        [
+          "\".",
+          4374
+        ]
+      ],
+      "combined": 8788,
+      "breaks": {
+        "beforeMs": 4374,
+        "afterMs": 4374,
+        "savedMs": 0,
+        "spans": [
+          "כלב נאמר באנגלית כ\"dog\"."
+        ]
+      }
+    },
+    {
+      "seq": 2,
+      "mode": "none",
+      "q": "מה הבירה של יפן",
+      "a": "עיר הבירה של יפן היא טוקיו.",
+      "u": "באיזו מדינה נמצאת ברלין",
+      "warmed": false,
+      "preMs": 0,
+      "out": "ברלין נמצאת בגרמניה.",
+      "first": 4963,
+      "word": 5492,
+      "clause": 6309,
+      "total": 6310,
+      "deltas": [
+        [
+          "בר",
+          4963
+        ],
+        [
+          "לין",
+          5332
+        ],
+        [
+          " נ",
+          5492
+        ],
+        [
+          "מצ",
+          5645
+        ],
+        [
+          "את",
+          5804
+        ],
+        [
+          " ב",
+          5961
+        ],
+        [
+          "גרמניה",
+          6143
+        ],
+        [
+          ".",
+          6309
+        ]
+      ],
+      "combined": 6310,
+      "breaks": {
+        "beforeMs": 6309,
+        "afterMs": 6309,
+        "savedMs": 0,
+        "spans": [
+          "ברלין נמצאת בגרמניה."
+        ]
+      }
+    },
+    {
+      "seq": 3,
+      "mode": "prior",
+      "q": "מה הבירה של דנמרק",
+      "a": "עיר הבירה של דנמרק היא קופנהגן.",
+      "u": "מהם שלושת צבעי הרמזור",
+      "warmed": true,
+      "preMs": 4100,
+      "out": "שלושת צבעי הרמזור הם ירוק, אדום וצהוב.",
+      "first": 2188,
+      "word": 2509,
+      "clause": 3588,
+      "total": 4953,
+      "deltas": [
+        [
+          "שלוש",
+          2188
+        ],
+        [
+          "ת",
+          2346
+        ],
+        [
+          " צ",
+          2509
+        ],
+        [
+          "בע",
+          2669
+        ],
+        [
+          "י",
+          2822
+        ],
+        [
+          " הר",
+          2962
+        ],
+        [
+          "מ",
+          3108
+        ],
+        [
+          "זור",
+          3243
+        ],
+        [
+          " הם",
+          3414
+        ],
+        [
+          " ירוק",
+          3588
+        ],
+        [
+          ",",
+          3749
+        ],
+        [
+          " א",
+          3908
+        ],
+        [
+          "ד",
+          4069
+        ],
+        [
+          "ום",
+          4225
+        ],
+        [
+          " ו",
+          4407
+        ],
+        [
+          "צה",
+          4590
+        ],
+        [
+          "וב",
+          4788
+        ],
+        [
+          ".",
+          4948
+        ]
+      ],
+      "combined": 9054,
+      "breaks": {
+        "beforeMs": 3749,
+        "afterMs": 3749,
+        "savedMs": 0,
+        "spans": [
+          "שלושת צבעי הרמזור הם ירוק,",
+          " אדום וצהוב."
+        ]
+      }
+    },
+    {
+      "seq": 0,
+      "mode": "partial",
+      "q": "מה הבירה של פינלנד",
+      "a": "עיר הבירה של פינלנד היא הלסינקי.",
+      "u": "איך אומרים כלב באנגלית",
+      "warmed": true,
+      "preMs": 4886,
+      "out": "כלב נאמר \"dog\" באנגלית.",
+      "first": 1270,
+      "word": 1672,
+      "clause": 2849,
+      "total": 2850,
+      "deltas": [
+        [
+          "כל",
+          1270
+        ],
+        [
+          "ב",
+          1491
+        ],
+        [
+          " נ",
+          1672
+        ],
+        [
+          "אמר",
+          1864
+        ],
+        [
+          " \"",
+          2047
+        ],
+        [
+          "dog",
+          2204
+        ],
+        [
+          "\"",
+          2358
+        ],
+        [
+          " ב",
+          2526
+        ],
+        [
+          "אנגלית",
+          2678
+        ],
+        [
+          ".",
+          2849
+        ]
+      ],
+      "combined": 7736,
+      "breaks": {
+        "beforeMs": 2849,
+        "afterMs": 2849,
+        "savedMs": 0,
+        "spans": [
+          "כלב נאמר \"dog\" באנגלית."
+        ]
+      }
+    },
+    {
+      "seq": 1,
+      "mode": "exact",
+      "q": "מה הבירה של אוסטריה",
+      "a": "עיר הבירה של אוסטריה היא וינה.",
+      "u": "מה ההפך מחושך",
+      "warmed": true,
+      "preMs": 5526,
+      "out": "ההפך מחושך הוא אור.",
+      "first": 472,
+      "word": 1028,
+      "clause": 2024,
+      "total": 2025,
+      "deltas": [
+        [
+          "ה",
+          472
+        ],
+        [
+          "הפך",
+          738
+        ],
+        [
+          " מח",
+          1028
+        ],
+        [
+          "וש",
+          1184
+        ],
+        [
+          "ך",
+          1333
+        ],
+        [
+          " הוא",
+          1471
+        ],
+        [
+          " אור",
+          1617
+        ],
+        [
+          ".",
+          2024
+        ]
+      ],
+      "combined": 7551,
+      "breaks": {
+        "beforeMs": 2024,
+        "afterMs": 2024,
+        "savedMs": 0,
+        "spans": [
+          "ההפך מחושך הוא אור."
+        ]
+      }
+    }
+  ]
+}

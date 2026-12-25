@@ -1,0 +1,421 @@
+{
+  "text": {
+    "turns": 28,
+    "queries": 20,
+    "hits": 10,
+    "different": 0,
+    "unresolved": 10,
+    "missed": 0,
+    "medianLookupMs": 0.191,
+    "p95LookupMs": 0.312,
+    "open": 5,
+    "openDeferred": 5,
+    "openIntercepted": 0,
+    "openMissedOrSplit": 0,
+    "failed": [
+      {
+        "id": "c03",
+        "input": [
+          "איזו עיר הזכרתי קודם?"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c04",
+        "input": [
+          "ותזכיר לי איך קוראים לי?"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c06",
+        "input": [
+          "אז מה השם הפרטי שלי?"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c16",
+        "input": [
+          "תוריד מזה ארבע. כמה נשאר?"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c17",
+        "input": [
+          "וכמה זה חצי מהתוצאה?"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c18",
+        "input": [
+          "מה יותר גדול, שליש או רבע?"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c19",
+        "input": [
+          "יש לי עשרה שקלים. שילמתי שלושה. כמה נשאר לי?"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c22",
+        "input": [
+          "כמה דקות זה רבע שעה?"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c23",
+        "input": [
+          "עכשיו השעה שמונה בבוקר. מה תהיה השעה בעוד שעתיים?"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c24",
+        "input": [
+          "כמה צלעות יש למשולש?"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      }
+    ],
+    "openReplies": []
+  },
+  "clean": {
+    "turns": 28,
+    "queries": 20,
+    "hits": 7,
+    "different": 0,
+    "unresolved": 13,
+    "missed": 0,
+    "medianLookupMs": 0.043,
+    "p95LookupMs": 0.164,
+    "exactAsr": 19,
+    "split": 0,
+    "withPartials": 28,
+    "endpointMedianMs": 502,
+    "open": 5,
+    "openDeferred": 5,
+    "openIntercepted": 0,
+    "openMissedOrSplit": 0,
+    "failed": [
+      {
+        "id": "c03",
+        "input": [
+          "איזה הזכרתי קודם"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c04",
+        "input": [
+          "ותזכיר לי איך קוראים לי"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c06",
+        "input": [
+          "אז מה השם הפרטי שלי"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c07",
+        "input": [
+          "שאלה על אוסטרליה, סידני עיר הביבה שלה"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c08",
+        "input": [
+          "ומה עם ניו זילנד"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c09",
+        "input": [
+          "באיזה מטבע משלמים שם?"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c16",
+        "input": [
+          "פריד מזה ארבע, כמה נשאר"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c17",
+        "input": [
+          "וכמה זה חצי מהתוצאה"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c18",
+        "input": [
+          "מה יותר גדול, שליש או רבע"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c19",
+        "input": [
+          "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c22",
+        "input": [
+          "כמה דקות זה לבע שעה"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c23",
+        "input": [
+          "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c24",
+        "input": [
+          "כמה צלעות יש למשולש."
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      }
+    ],
+    "openReplies": []
+  },
+  "phone": {
+    "turns": 28,
+    "queries": 20,
+    "hits": 7,
+    "different": 0,
+    "unresolved": 13,
+    "missed": 0,
+    "medianLookupMs": 0.063,
+    "p95LookupMs": 0.124,
+    "exactAsr": 21,
+    "split": 0,
+    "withPartials": 28,
+    "endpointMedianMs": 535,
+    "open": 5,
+    "openDeferred": 5,
+    "openIntercepted": 0,
+    "openMissedOrSplit": 0,
+    "failed": [
+      {
+        "id": "c03",
+        "input": [
+          "איזה הזכרתי קודם"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c04",
+        "input": [
+          "ותזכיר לי איך קוראים לי"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c06",
+        "input": [
+          "אז מה השם הפרטי שלי"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c07",
+        "input": [
+          "שאלה על אוסטרליה, סידני עיר הביבה שלה"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c08",
+        "input": [
+          "ומה עם ניו זילנד"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c09",
+        "input": [
+          "באיזה מטבע משלמים שם?"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c16",
+        "input": [
+          "תוריד מזה ארבע, כמה נשאר"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c17",
+        "input": [
+          "וכמה זה חצי מהתוצאה"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c18",
+        "input": [
+          "מה יותר גדול, שליש או רבע"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c19",
+        "input": [
+          "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c22",
+        "input": [
+          "כמה דקות זה רבע שעה"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c23",
+        "input": [
+          "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      },
+      {
+        "id": "c24",
+        "input": [
+          "כמה צלעות יש למשולש"
+        ],
+        "output": [
+          null
+        ],
+        "status": "fallback"
+      }
+    ],
+    "openReplies": []
+  }
+}

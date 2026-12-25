@@ -1,0 +1,15 @@
+Genie Live · Hebrew voice renderer
+This adapter uses a Hebrew-only JavaScript implementation of the published BlueV3 and RenikudPlus graph interfaces, with six flow steps and no reference voice capture. No acoustic weights are distributed with these scripts. The public hosted model files are integrity-checked on demand.
+
+BlueV3 by Maxim Melichov. MIT except as detailed in Blue-Notices.txt.
+https://github.com/maxmelichov/BlueTTS
+https://huggingface.co/notmax123/BlueV3-onnx/tree/e9fbcd90b01e0f265c176ce00533bb14fc329944
+The Supertonic-3 derived decoder from Supertone is subject to BigScience OpenRAIL-M, including its use restrictions. See OpenRAIL-M.txt before activating the model.
+
+The style presets are derived from LibriTTS-R by Y. Koizumi et al. (2023), based on LibriTTS by H. Zen et al. (2019). Preset IDs are listed in Blue-Notices.txt. CC BY 4.0 applies to these speaker representations. The generated voices are synthetic and do not represent the speakers. https://creativecommons.org/licenses/by/4.0/
+
+RenikudPlus by Maxim Melichov, Yakov Kolani and Morris Alper. Hebrew G2P INT8 model, Apache 2.0. The vocabulary, constraints and head metadata were extracted and repackaged as JSON. One stressed vowel per word is inferred jointly with legal consonants and vowels. Separate Genie pronunciations override matching explicitly pointed address forms.
+https://huggingface.co/notmax123/RenikudPlus/tree/679c56ca449d41873fb8ff7711ddf7563d28198f
+
+ONNX Runtime Web 1.22.0, Microsoft Corporation, MIT, distributed unmodified.
+https://www.npmjs.com/package/onnxruntime-web/v/1.22.0

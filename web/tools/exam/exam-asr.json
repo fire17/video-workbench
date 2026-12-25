@@ -1,0 +1,2106 @@
+[
+ {
+  "id": "c01",
+  "group": "intro",
+  "source": "נעים מאוד, אני תמר.",
+  "keyword": "תמר",
+  "answer": null,
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "נעים מאוד, אני תמר",
+  "audioMs": 1788,
+  "lastSpeechMs": 1626,
+  "endpointMs": 874,
+  "partial": [
+   {
+    "t": 960,
+    "text": "נעים"
+   },
+   {
+    "t": 2080,
+    "text": "נעים מאוד, אני תמר"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2080,
+    "text": "נעים מאוד, אני תמר"
+   }
+  ],
+  "final": [
+   {
+    "t": 2500,
+    "text": "נעים מאוד, אני תמר",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c02",
+  "group": "intro",
+  "source": "אני גרה בחולון.",
+  "keyword": "בחולון",
+  "answer": null,
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "אני גרה בחולון",
+  "audioMs": 1335,
+  "lastSpeechMs": 1226,
+  "endpointMs": 856,
+  "partial": [
+   {
+    "t": 762,
+    "text": "אני"
+   },
+   {
+    "t": 1662,
+    "text": "אני גרה בחולון"
+   }
+  ],
+  "segments": [
+   {
+    "t": 1662,
+    "text": "אני גרה בחולון"
+   }
+  ],
+  "final": [
+   {
+    "t": 2082,
+    "text": "אני גרה בחולון",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c03",
+  "group": "intro",
+  "source": "איזו עיר הזכרתי קודם?",
+  "keyword": "עיר",
+  "answer": "חולון|בחולון",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "איזה הזכרתי קודם",
+  "audioMs": 1695,
+  "lastSpeechMs": 1540,
+  "endpointMs": 437,
+  "partial": [
+   {
+    "t": 797,
+    "text": "איזה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 1977,
+    "text": "איזה הזכרתי קודם"
+   }
+  ],
+  "final": [
+   {
+    "t": 1977,
+    "text": "איזה הזכרתי קודם",
+    "expired": false
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c04",
+  "group": "intro",
+  "source": "ותזכיר לי איך קוראים לי?",
+  "keyword": "לי",
+  "answer": "תמר",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "ותזכיר לי איך קוראים לי",
+  "audioMs": 1823,
+  "lastSpeechMs": 1677,
+  "endpointMs": 855,
+  "partial": [
+   {
+    "t": 812,
+    "text": "ות"
+   },
+   {
+    "t": 2092,
+    "text": "ותזכיר לי איך קוראים לי"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2112,
+    "text": "ותזכיר לי איך קוראים לי"
+   }
+  ],
+  "final": [
+   {
+    "t": 2532,
+    "text": "ותזכיר לי איך קוראים לי",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c05",
+  "group": "intro",
+  "source": "לא, בעצם קוראים לי יעל.",
+  "keyword": "יעל",
+  "answer": null,
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "לא, בעצם קוראים לי יעל",
+  "audioMs": 2345,
+  "lastSpeechMs": 2230,
+  "endpointMs": 889,
+  "partial": [
+   {
+    "t": 779,
+    "text": "לא"
+   },
+   {
+    "t": 2059,
+    "text": "לא, בעצם קוראים"
+   },
+   {
+    "t": 2699,
+    "text": "לא, בעצם קוראים לי יעל"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2699,
+    "text": "לא, בעצם קוראים לי יעל"
+   }
+  ],
+  "final": [
+   {
+    "t": 3119,
+    "text": "לא, בעצם קוראים לי יעל",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c06",
+  "group": "intro",
+  "source": "אז מה השם הפרטי שלי?",
+  "keyword": "שלי",
+  "answer": "יעל",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "אז מה השם הפרטי שלי",
+  "audioMs": 1625,
+  "lastSpeechMs": 1444,
+  "endpointMs": 500,
+  "partial": [
+   {
+    "t": 764,
+    "text": "אז"
+   }
+  ],
+  "segments": [
+   {
+    "t": 1944,
+    "text": "אז מה השם הפרטי שלי"
+   }
+  ],
+  "final": [
+   {
+    "t": 1944,
+    "text": "אז מה השם הפרטי שלי",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c07",
+  "group": "oceania",
+  "source": "שאלה על אוסטרליה. סידני היא עיר הבירה שלה?",
+  "keyword": "אוסטרליה",
+  "answer": "קנברה|קאנברה|קנבירה",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "שאלה על אוסטרליה, סידני עיר הביבה שלה",
+  "audioMs": 3170,
+  "lastSpeechMs": 3007,
+  "endpointMs": 941,
+  "partial": [
+   {
+    "t": 2048,
+    "text": "שאלה על אוסטרליה, סי"
+   },
+   {
+    "t": 3328,
+    "text": "שאלה על אוסטרליה, סידני עיר הביבה שלה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 3528,
+    "text": "שאלה על אוסטרליה, סידני עיר הביבה שלה"
+   }
+  ],
+  "final": [
+   {
+    "t": 3948,
+    "text": "שאלה על אוסטרליה, סידני עיר הביבה שלה",
+    "expired": true
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c08",
+  "group": "oceania",
+  "source": "ומה עם ניו זילנד?",
+  "keyword": "זילנד",
+  "answer": "ולינגטון|וולינגטון",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "ומה עם ניו זילנד",
+  "audioMs": 1370,
+  "lastSpeechMs": 1225,
+  "endpointMs": 364,
+  "partial": [
+   {
+    "t": 829,
+    "text": "ומה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 1589,
+    "text": "ומה עם ניו זילנד"
+   }
+  ],
+  "final": [
+   {
+    "t": 1589,
+    "text": "ומה עם ניו זילנד",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c09",
+  "group": "oceania",
+  "source": "באיזה מטבע משלמים שם?",
+  "keyword": "מטבע",
+  "answer": "דולר ניו זילנדי|דולר ניו זילנדי חדש|בדולר ניו זילנדי|דולר של ניו זילנד|דולר ניו זילנד|NZD",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "באיזה מטבע משלמים שם?",
+  "audioMs": 1951,
+  "lastSpeechMs": 1789,
+  "endpointMs": 440,
+  "partial": [
+   {
+    "t": 2089,
+    "text": "באיזה מטבע משלמים שם?"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2229,
+    "text": "באיזה מטבע משלמים שם?"
+   }
+  ],
+  "final": [
+   {
+    "t": 2229,
+    "text": "באיזה מטבע משלמים שם?",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c10",
+  "group": "oceania",
+  "source": "איך אומרים בירה באנגלית בשתי המשמעויות?",
+  "keyword": "בירה",
+  "answer": null,
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "איך אומרים בירה באנגלית בשתי המשמעויות",
+  "audioMs": 2728,
+  "lastSpeechMs": 2620,
+  "endpointMs": 268,
+  "partial": [
+   {
+    "t": 808,
+    "text": "איך"
+   },
+   {
+    "t": 2088,
+    "text": "איך אומרים בירה באנגלית"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2888,
+    "text": "איך אומרים בירה באנגלית בשתי המשמעויות"
+   }
+  ],
+  "final": [
+   {
+    "t": 2888,
+    "text": "איך אומרים בירה באנגלית בשתי המשמעויות",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c11",
+  "group": "world",
+  "source": "באיזו מדינה נמצאת ליסבון?",
+  "keyword": "ליסבון",
+  "answer": "פורטוגל|בפורטוגל",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "באיזה מדינה נמצאת ליסבון",
+  "audioMs": 2043,
+  "lastSpeechMs": 1926,
+  "endpointMs": 444,
+  "partial": [
+   {
+    "t": 810,
+    "text": "באי"
+   },
+   {
+    "t": 2090,
+    "text": "באיזה מדינה נמצאת ליסב"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2370,
+    "text": "באיזה מדינה נמצאת ליסבון"
+   }
+  ],
+  "final": [
+   {
+    "t": 2370,
+    "text": "באיזה מדינה נמצאת ליסבון",
+    "expired": false
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c12",
+  "group": "world",
+  "source": "איזו שפה מדברים במקסיקו?",
+  "keyword": "במקסיקו",
+  "answer": "ספרדית",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "איזה שפה מדברים במקסיקו",
+  "audioMs": 2009,
+  "lastSpeechMs": 1870,
+  "endpointMs": 507,
+  "partial": [
+   {
+    "t": 757,
+    "text": "איזה"
+   },
+   {
+    "t": 2037,
+    "text": "איזה שפה מדברים במקס"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2377,
+    "text": "איזה שפה מדברים במקסיקו"
+   }
+  ],
+  "final": [
+   {
+    "t": 2377,
+    "text": "איזה שפה מדברים במקסיקו",
+    "expired": false
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c13",
+  "group": "world",
+  "source": "מהי עיר הבירה של תאילנד?",
+  "keyword": "תאילנד",
+  "answer": "בנגקוק|באנגקוק",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "מהי עיר הבירה של תאילנד",
+  "audioMs": 1858,
+  "lastSpeechMs": 1743,
+  "endpointMs": 355,
+  "partial": [
+   {
+    "t": 798,
+    "text": "מה"
+   },
+   {
+    "t": 2078,
+    "text": "מהי עיר הבירה של תאילנד"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2098,
+    "text": "מהי עיר הבירה של תאילנד"
+   }
+  ],
+  "final": [
+   {
+    "t": 2098,
+    "text": "מהי עיר הבירה של תאילנד",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c14",
+  "group": "world",
+  "source": "ומה הבירה של פינלנד?",
+  "keyword": "פינלנד",
+  "answer": "הלסינקי",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "ומה הבירה של פינלנד",
+  "audioMs": 1649,
+  "lastSpeechMs": 1465,
+  "endpointMs": 405,
+  "partial": [
+   {
+    "t": 810,
+    "text": "ומ"
+   }
+  ],
+  "segments": [
+   {
+    "t": 1870,
+    "text": "ומה הבירה של פינלנד"
+   }
+  ],
+  "final": [
+   {
+    "t": 1870,
+    "text": "ומה הבירה של פינלנד",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c15",
+  "group": "quickmath",
+  "source": "כמה זה שש כפול תשע?",
+  "keyword": "שש",
+  "answer": "54|חמישים וארבע|חמישים וארבעה",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "כמה זה 6 כפול תשע",
+  "audioMs": 1683,
+  "lastSpeechMs": 1502,
+  "endpointMs": 490,
+  "partial": [
+   {
+    "t": 792,
+    "text": "כמה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 1992,
+    "text": "כמה זה 6 כפול תשע"
+   }
+  ],
+  "final": [
+   {
+    "t": 1992,
+    "text": "כמה זה 6 כפול תשע",
+    "expired": false
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c16",
+  "group": "quickmath",
+  "source": "תוריד מזה ארבע. כמה נשאר?",
+  "keyword": "מזה",
+  "answer": "50|חמישים",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "פריד מזה ארבע, כמה נשאר",
+  "audioMs": 2392,
+  "lastSpeechMs": 2261,
+  "endpointMs": 897,
+  "partial": [
+   {
+    "t": 798,
+    "text": "פריד"
+   },
+   {
+    "t": 2078,
+    "text": "פריד מזה ארבע, כמה"
+   },
+   {
+    "t": 2738,
+    "text": "פריד מזה ארבע, כמה נשאר"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2738,
+    "text": "פריד מזה ארבע, כמה נשאר"
+   }
+  ],
+  "final": [
+   {
+    "t": 3158,
+    "text": "פריד מזה ארבע, כמה נשאר",
+    "expired": true
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c17",
+  "group": "quickmath",
+  "source": "וכמה זה חצי מהתוצאה?",
+  "keyword": "חצי",
+  "answer": "25|עשרים וחמש|עשרים וחמישה",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "וכמה זה חצי מהתוצאה",
+  "audioMs": 1800,
+  "lastSpeechMs": 1625,
+  "endpointMs": 472,
+  "partial": [
+   {
+    "t": 797,
+    "text": "וכמה"
+   },
+   {
+    "t": 2077,
+    "text": "וכמה זה חצי מהתוצאה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2097,
+    "text": "וכמה זה חצי מהתוצאה"
+   }
+  ],
+  "final": [
+   {
+    "t": 2097,
+    "text": "וכמה זה חצי מהתוצאה",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c18",
+  "group": "quickmath",
+  "source": "מה יותר גדול, שליש או רבע?",
+  "keyword": "שליש",
+  "answer": "שליש|השליש|שליש גדול יותר",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "מה יותר גדול, שליש או רבע",
+  "audioMs": 2125,
+  "lastSpeechMs": 2006,
+  "endpointMs": 441,
+  "partial": [
+   {
+    "t": 787,
+    "text": "מה"
+   },
+   {
+    "t": 2067,
+    "text": "מה יותר גדול, שליש או"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2447,
+    "text": "מה יותר גדול, שליש או רבע"
+   }
+  ],
+  "final": [
+   {
+    "t": 2447,
+    "text": "מה יותר גדול, שליש או רבע",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c19",
+  "group": "quickmath",
+  "source": "יש לי עשרה שקלים. שילמתי שלושה. כמה נשאר לי?",
+  "keyword": "שקלים",
+  "answer": "7|שבע|שבעה",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי",
+  "audioMs": 4029,
+  "lastSpeechMs": 3849,
+  "endpointMs": 923,
+  "partial": [
+   {
+    "t": 812,
+    "text": "יש"
+   },
+   {
+    "t": 2092,
+    "text": "יש לי עשרה שקלים,"
+   },
+   {
+    "t": 3372,
+    "text": "יש לי עשרה שקלים, שילמתי שלושה,"
+   },
+   {
+    "t": 4352,
+    "text": "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי"
+   }
+  ],
+  "segments": [
+   {
+    "t": 4352,
+    "text": "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי"
+   }
+  ],
+  "final": [
+   {
+    "t": 4772,
+    "text": "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c20",
+  "group": "time",
+  "source": "אם היום יום ראשון, מתי יהיה מחרתיים?",
+  "keyword": "מחרתיים",
+  "answer": "שלישי|בשלישי",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "אם היום יום ראשון, מתי יהיה מחרתיים",
+  "audioMs": 2961,
+  "lastSpeechMs": 2824,
+  "endpointMs": 850,
+  "partial": [
+   {
+    "t": 774,
+    "text": "אם"
+   },
+   {
+    "t": 2054,
+    "text": "אם היום יום ראשון,"
+   },
+   {
+    "t": 3254,
+    "text": "אם היום יום ראשון, מתי יהיה מחרתיים"
+   }
+  ],
+  "segments": [
+   {
+    "t": 3254,
+    "text": "אם היום יום ראשון, מתי יהיה מחרתיים"
+   }
+  ],
+  "final": [
+   {
+    "t": 3674,
+    "text": "אם היום יום ראשון, מתי יהיה מחרתיים",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c21",
+  "group": "time",
+  "source": "כמה שעות יש ביומיים?",
+  "keyword": "ביומיים",
+  "answer": "48|ארבעים ושמונה",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "כמה שעות יש ביומיים",
+  "audioMs": 1753,
+  "lastSpeechMs": 1633,
+  "endpointMs": 430,
+  "partial": [
+   {
+    "t": 763,
+    "text": "כמה"
+   },
+   {
+    "t": 2043,
+    "text": "כמה שעות יש ביומיים"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2063,
+    "text": "כמה שעות יש ביומיים"
+   }
+  ],
+  "final": [
+   {
+    "t": 2063,
+    "text": "כמה שעות יש ביומיים",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c22",
+  "group": "time",
+  "source": "כמה דקות זה רבע שעה?",
+  "keyword": "רבע",
+  "answer": "15|חמש עשרה|חמישה עשר",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "כמה דקות זה לבע שעה",
+  "audioMs": 1695,
+  "lastSpeechMs": 1478,
+  "endpointMs": 502,
+  "partial": [
+   {
+    "t": 800,
+    "text": "כמה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 1980,
+    "text": "כמה דקות זה לבע שעה"
+   }
+  ],
+  "final": [
+   {
+    "t": 1980,
+    "text": "כמה דקות זה לבע שעה",
+    "expired": false
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c23",
+  "group": "time",
+  "source": "עכשיו השעה שמונה בבוקר. מה תהיה השעה בעוד שעתיים?",
+  "keyword": "שעתיים",
+  "answer": "10|עשר|עשרה|בעשר",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים",
+  "audioMs": 4029,
+  "lastSpeechMs": 3932,
+  "endpointMs": 863,
+  "partial": [
+   {
+    "t": 815,
+    "text": "עכשיו"
+   },
+   {
+    "t": 2095,
+    "text": "עכשיו השעה שמונה בבו"
+   },
+   {
+    "t": 3375,
+    "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה"
+   },
+   {
+    "t": 4375,
+    "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים"
+   }
+  ],
+  "segments": [
+   {
+    "t": 4375,
+    "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים"
+   }
+  ],
+  "final": [
+   {
+    "t": 4795,
+    "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c24",
+  "group": "curious",
+  "source": "כמה צלעות יש למשולש?",
+  "keyword": "משולש",
+  "answer": "3|שלוש|שלושה",
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "כמה צלעות יש למשולש.",
+  "audioMs": 1974,
+  "lastSpeechMs": 1825,
+  "endpointMs": 531,
+  "partial": [
+   {
+    "t": 776,
+    "text": "כמה"
+   },
+   {
+    "t": 2056,
+    "text": "כמה צלעות יש למשולש."
+   }
+  ],
+  "segments": [
+   {
+    "t": 2356,
+    "text": "כמה צלעות יש למשולש."
+   }
+  ],
+  "final": [
+   {
+    "t": 2356,
+    "text": "כמה צלעות יש למשולש.",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c25",
+  "group": "curious",
+  "source": "תסביר לילדה בת שש למה הירח לפעמים נראה כמו בננה.",
+  "keyword": "הירח",
+  "answer": null,
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה כמו בננה",
+  "audioMs": 3913,
+  "lastSpeechMs": 3750,
+  "endpointMs": 843,
+  "partial": [
+   {
+    "t": 793,
+    "text": "תס"
+   },
+   {
+    "t": 2073,
+    "text": "תסביר לילדה, בת שש,"
+   },
+   {
+    "t": 3353,
+    "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה"
+   },
+   {
+    "t": 4173,
+    "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה כמו בננה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 4173,
+    "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה כמו בננה"
+   }
+  ],
+  "final": [
+   {
+    "t": 4593,
+    "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה כמו בננה",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c26",
+  "group": "curious",
+  "source": "תציע לי שם מצחיק לרובוט שתמיד מאחר.",
+  "keyword": "רובוט",
+  "answer": null,
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "תציע לי שמצחיק לרובוט שתמיד מאחר",
+  "audioMs": 2728,
+  "lastSpeechMs": 2566,
+  "endpointMs": 864,
+  "partial": [
+   {
+    "t": 790,
+    "text": "תציע"
+   },
+   {
+    "t": 2070,
+    "text": "תציע לי שמצחיק לרובוט"
+   },
+   {
+    "t": 3010,
+    "text": "תציע לי שמצחיק לרובוט שתמיד מאחר"
+   }
+  ],
+  "segments": [
+   {
+    "t": 3010,
+    "text": "תציע לי שמצחיק לרובוט שתמיד מאחר"
+   }
+  ],
+  "final": [
+   {
+    "t": 3430,
+    "text": "תציע לי שמצחיק לרובוט שתמיד מאחר",
+    "expired": true
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c27",
+  "group": "curious",
+  "source": "איחרתי לפגישה עם חבר. איך אפשר להתנצל בקצרה?",
+  "keyword": "להתנצל",
+  "answer": null,
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "איחרתי לפגישה עם חבר, איך אפשר להתנצל בקצבה",
+  "audioMs": 3808,
+  "lastSpeechMs": 3629,
+  "endpointMs": 903,
+  "partial": [
+   {
+    "t": 772,
+    "text": "איחר"
+   },
+   {
+    "t": 2052,
+    "text": "איחרתי לפגישה עם חבר"
+   },
+   {
+    "t": 3332,
+    "text": "איחרתי לפגישה עם חבר, איך אפשר להתנ"
+   },
+   {
+    "t": 4112,
+    "text": "איחרתי לפגישה עם חבר, איך אפשר להתנצל בקצבה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 4112,
+    "text": "איחרתי לפגישה עם חבר, איך אפשר להתנצל בקצבה"
+   }
+  ],
+  "final": [
+   {
+    "t": 4532,
+    "text": "איחרתי לפגישה עם חבר, איך אפשר להתנצל בקצבה",
+    "expired": true
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c28",
+  "group": "curious",
+  "source": "מה ההבדל בין עובדה לדעה? תן דוגמה.",
+  "keyword": "עובדה",
+  "answer": null,
+  "mode": "clean",
+  "endpoint": "medium",
+  "text": "מה ההבדל בין עובדה לדעה? תן דוגמה",
+  "audioMs": 2670,
+  "lastSpeechMs": 2490,
+  "endpointMs": 424,
+  "partial": [
+   {
+    "t": 794,
+    "text": "מה"
+   },
+   {
+    "t": 2074,
+    "text": "מה ההבדל בין עובדה לדעה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2914,
+    "text": "מה ההבדל בין עובדה לדעה? תן דוגמה"
+   }
+  ],
+  "final": [
+   {
+    "t": 2914,
+    "text": "מה ההבדל בין עובדה לדעה? תן דוגמה",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c01",
+  "group": "intro",
+  "source": "נעים מאוד, אני תמר.",
+  "keyword": "תמר",
+  "answer": null,
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "נעים מאוד, אני תמר",
+  "audioMs": 1788,
+  "lastSpeechMs": 1600,
+  "endpointMs": 960,
+  "partial": [
+   {
+    "t": 980,
+    "text": "נעים"
+   },
+   {
+    "t": 2140,
+    "text": "נעים מאוד, אני תמר"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2140,
+    "text": "נעים מאוד, אני תמר"
+   }
+  ],
+  "final": [
+   {
+    "t": 2560,
+    "text": "נעים מאוד, אני תמר",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c02",
+  "group": "intro",
+  "source": "אני גרה בחולון.",
+  "keyword": "בחולון",
+  "answer": null,
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "אני גרה בחולון",
+  "audioMs": 1335,
+  "lastSpeechMs": 1181,
+  "endpointMs": 921,
+  "partial": [
+   {
+    "t": 762,
+    "text": "אני"
+   },
+   {
+    "t": 1682,
+    "text": "אני גרה בחולון"
+   }
+  ],
+  "segments": [
+   {
+    "t": 1682,
+    "text": "אני גרה בחולון"
+   }
+  ],
+  "final": [
+   {
+    "t": 2102,
+    "text": "אני גרה בחולון",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c03",
+  "group": "intro",
+  "source": "איזו עיר הזכרתי קודם?",
+  "keyword": "עיר",
+  "answer": "חולון|בחולון",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "איזה הזכרתי קודם",
+  "audioMs": 1695,
+  "lastSpeechMs": 1491,
+  "endpointMs": 526,
+  "partial": [
+   {
+    "t": 797,
+    "text": "איזה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2017,
+    "text": "איזה הזכרתי קודם"
+   }
+  ],
+  "final": [
+   {
+    "t": 2017,
+    "text": "איזה הזכרתי קודם",
+    "expired": false
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c04",
+  "group": "intro",
+  "source": "ותזכיר לי איך קוראים לי?",
+  "keyword": "לי",
+  "answer": "תמר",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "ותזכיר לי איך קוראים לי",
+  "audioMs": 1823,
+  "lastSpeechMs": 1671,
+  "endpointMs": 941,
+  "partial": [
+   {
+    "t": 812,
+    "text": "ות"
+   },
+   {
+    "t": 2092,
+    "text": "ותזכיר לי איך קוראים לי"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2192,
+    "text": "ותזכיר לי איך קוראים לי"
+   }
+  ],
+  "final": [
+   {
+    "t": 2612,
+    "text": "ותזכיר לי איך קוראים לי",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c05",
+  "group": "intro",
+  "source": "לא, בעצם קוראים לי יעל.",
+  "keyword": "יעל",
+  "answer": null,
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "לא, בעצם קוראים לי יעל",
+  "audioMs": 2345,
+  "lastSpeechMs": 2194,
+  "endpointMs": 965,
+  "partial": [
+   {
+    "t": 779,
+    "text": "לא"
+   },
+   {
+    "t": 2059,
+    "text": "לא, בעצם קוראים"
+   },
+   {
+    "t": 2739,
+    "text": "לא, בעצם קוראים לי יעל"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2739,
+    "text": "לא, בעצם קוראים לי יעל"
+   }
+  ],
+  "final": [
+   {
+    "t": 3159,
+    "text": "לא, בעצם קוראים לי יעל",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c06",
+  "group": "intro",
+  "source": "אז מה השם הפרטי שלי?",
+  "keyword": "שלי",
+  "answer": "יעל",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "אז מה השם הפרטי שלי",
+  "audioMs": 1625,
+  "lastSpeechMs": 1418,
+  "endpointMs": 526,
+  "partial": [
+   {
+    "t": 764,
+    "text": "אז"
+   }
+  ],
+  "segments": [
+   {
+    "t": 1944,
+    "text": "אז מה השם הפרטי שלי"
+   }
+  ],
+  "final": [
+   {
+    "t": 1944,
+    "text": "אז מה השם הפרטי שלי",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c07",
+  "group": "oceania",
+  "source": "שאלה על אוסטרליה. סידני היא עיר הבירה שלה?",
+  "keyword": "אוסטרליה",
+  "answer": "קנברה|קאנברה|קנבירה",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "שאלה על אוסטרליה, סידני עיר הביבה שלה",
+  "audioMs": 3170,
+  "lastSpeechMs": 2994,
+  "endpointMs": 954,
+  "partial": [
+   {
+    "t": 2088,
+    "text": "שאלה על אוסטרליה, סי"
+   },
+   {
+    "t": 3368,
+    "text": "שאלה על אוסטרליה, סידני עיר הביבה שלה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 3528,
+    "text": "שאלה על אוסטרליה, סידני עיר הביבה שלה"
+   }
+  ],
+  "final": [
+   {
+    "t": 3948,
+    "text": "שאלה על אוסטרליה, סידני עיר הביבה שלה",
+    "expired": true
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c08",
+  "group": "oceania",
+  "source": "ומה עם ניו זילנד?",
+  "keyword": "זילנד",
+  "answer": "ולינגטון|וולינגטון",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "ומה עם ניו זילנד",
+  "audioMs": 1370,
+  "lastSpeechMs": 1208,
+  "endpointMs": 421,
+  "partial": [
+   {
+    "t": 789,
+    "text": "ומ"
+   }
+  ],
+  "segments": [
+   {
+    "t": 1629,
+    "text": "ומה עם ניו זילנד"
+   }
+  ],
+  "final": [
+   {
+    "t": 1629,
+    "text": "ומה עם ניו זילנד",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c09",
+  "group": "oceania",
+  "source": "באיזה מטבע משלמים שם?",
+  "keyword": "מטבע",
+  "answer": "דולר ניו זילנדי|דולר ניו זילנדי חדש|בדולר ניו זילנדי|דולר של ניו זילנד|דולר ניו זילנד|NZD",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "באיזה מטבע משלמים שם?",
+  "audioMs": 1951,
+  "lastSpeechMs": 1770,
+  "endpointMs": 499,
+  "partial": [
+   {
+    "t": 2089,
+    "text": "באיזה מטבע משלמים שם?"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2269,
+    "text": "באיזה מטבע משלמים שם?"
+   }
+  ],
+  "final": [
+   {
+    "t": 2269,
+    "text": "באיזה מטבע משלמים שם?",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c10",
+  "group": "oceania",
+  "source": "איך אומרים בירה באנגלית בשתי המשמעויות?",
+  "keyword": "בירה",
+  "answer": null,
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "איך אומרים בירה באנגלית? בשתי המשמעויות",
+  "audioMs": 2728,
+  "lastSpeechMs": 2567,
+  "endpointMs": 401,
+  "partial": [
+   {
+    "t": 808,
+    "text": "איך"
+   },
+   {
+    "t": 2088,
+    "text": "איך אומרים בירה באנגלית?"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2968,
+    "text": "איך אומרים בירה באנגלית? בשתי המשמעויות"
+   }
+  ],
+  "final": [
+   {
+    "t": 2968,
+    "text": "איך אומרים בירה באנגלית? בשתי המשמעויות",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c11",
+  "group": "world",
+  "source": "באיזו מדינה נמצאת ליסבון?",
+  "keyword": "ליסבון",
+  "answer": "פורטוגל|בפורטוגל",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "באיזה מדינה נמצאת ליסבון",
+  "audioMs": 2043,
+  "lastSpeechMs": 1914,
+  "endpointMs": 496,
+  "partial": [
+   {
+    "t": 2050,
+    "text": "באיזה מדינה נמצאת ליס"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2410,
+    "text": "באיזה מדינה נמצאת ליסבון"
+   }
+  ],
+  "final": [
+   {
+    "t": 2410,
+    "text": "באיזה מדינה נמצאת ליסבון",
+    "expired": false
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c12",
+  "group": "world",
+  "source": "איזו שפה מדברים במקסיקו?",
+  "keyword": "במקסיקו",
+  "answer": "ספרדית",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "איזה שפה מדברים במקסיקו",
+  "audioMs": 2009,
+  "lastSpeechMs": 1862,
+  "endpointMs": 535,
+  "partial": [
+   {
+    "t": 777,
+    "text": "איזה"
+   },
+   {
+    "t": 2057,
+    "text": "איזה שפה מדברים במקסיק"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2397,
+    "text": "איזה שפה מדברים במקסיקו"
+   }
+  ],
+  "final": [
+   {
+    "t": 2397,
+    "text": "איזה שפה מדברים במקסיקו",
+    "expired": false
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c13",
+  "group": "world",
+  "source": "מהי עיר הבירה של תאילנד?",
+  "keyword": "תאילנד",
+  "answer": "בנגקוק|באנגקוק",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "מהי עיר הבירה של תאילנד",
+  "audioMs": 1858,
+  "lastSpeechMs": 1706,
+  "endpointMs": 392,
+  "partial": [
+   {
+    "t": 758,
+    "text": "מה"
+   },
+   {
+    "t": 2038,
+    "text": "מהי עיר הבירה של תאילנד"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2098,
+    "text": "מהי עיר הבירה של תאילנד"
+   }
+  ],
+  "final": [
+   {
+    "t": 2098,
+    "text": "מהי עיר הבירה של תאילנד",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c14",
+  "group": "world",
+  "source": "ומה הבירה של פינלנד?",
+  "keyword": "פינלנד",
+  "answer": "הלסינקי",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "ומה בירה של פינלנד",
+  "audioMs": 1649,
+  "lastSpeechMs": 1461,
+  "endpointMs": 489,
+  "partial": [
+   {
+    "t": 810,
+    "text": "ומ"
+   }
+  ],
+  "segments": [
+   {
+    "t": 1950,
+    "text": "ומה בירה של פינלנד"
+   }
+  ],
+  "final": [
+   {
+    "t": 1950,
+    "text": "ומה בירה של פינלנד",
+    "expired": false
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c15",
+  "group": "quickmath",
+  "source": "כמה זה שש כפול תשע?",
+  "keyword": "שש",
+  "answer": "54|חמישים וארבע|חמישים וארבעה",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "כמה זה 6 כפול 9",
+  "audioMs": 1683,
+  "lastSpeechMs": 1482,
+  "endpointMs": 550,
+  "partial": [
+   {
+    "t": 812,
+    "text": "כמה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2032,
+    "text": "כמה זה 6 כפול 9"
+   }
+  ],
+  "final": [
+   {
+    "t": 2032,
+    "text": "כמה זה 6 כפול 9",
+    "expired": false
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c16",
+  "group": "quickmath",
+  "source": "תוריד מזה ארבע. כמה נשאר?",
+  "keyword": "מזה",
+  "answer": "50|חמישים",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "תוריד מזה ארבע, כמה נשאר",
+  "audioMs": 2392,
+  "lastSpeechMs": 2256,
+  "endpointMs": 942,
+  "partial": [
+   {
+    "t": 758,
+    "text": "תוריד"
+   },
+   {
+    "t": 2038,
+    "text": "תוריד מזה ארבע,"
+   },
+   {
+    "t": 2778,
+    "text": "תוריד מזה ארבע, כמה נשאר"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2778,
+    "text": "תוריד מזה ארבע, כמה נשאר"
+   }
+  ],
+  "final": [
+   {
+    "t": 3198,
+    "text": "תוריד מזה ארבע, כמה נשאר",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c17",
+  "group": "quickmath",
+  "source": "וכמה זה חצי מהתוצאה?",
+  "keyword": "חצי",
+  "answer": "25|עשרים וחמש|עשרים וחמישה",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "וכמה זה חצי מהתוצאה",
+  "audioMs": 1800,
+  "lastSpeechMs": 1614,
+  "endpointMs": 523,
+  "partial": [
+   {
+    "t": 797,
+    "text": "וכ"
+   },
+   {
+    "t": 2077,
+    "text": "וכמה זה חצי מהתוצאה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2137,
+    "text": "וכמה זה חצי מהתוצאה"
+   }
+  ],
+  "final": [
+   {
+    "t": 2137,
+    "text": "וכמה זה חצי מהתוצאה",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c18",
+  "group": "quickmath",
+  "source": "מה יותר גדול, שליש או רבע?",
+  "keyword": "שליש",
+  "answer": "שליש|השליש|שליש גדול יותר",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "מה יותר גדול, שליש או רבע",
+  "audioMs": 2125,
+  "lastSpeechMs": 1984,
+  "endpointMs": 543,
+  "partial": [
+   {
+    "t": 767,
+    "text": "מה"
+   },
+   {
+    "t": 2047,
+    "text": "מה יותר גדול, שליש"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2527,
+    "text": "מה יותר גדול, שליש או רבע"
+   }
+  ],
+  "final": [
+   {
+    "t": 2527,
+    "text": "מה יותר גדול, שליש או רבע",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c19",
+  "group": "quickmath",
+  "source": "יש לי עשרה שקלים. שילמתי שלושה. כמה נשאר לי?",
+  "keyword": "שקלים",
+  "answer": "7|שבע|שבעה",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי",
+  "audioMs": 4029,
+  "lastSpeechMs": 3827,
+  "endpointMs": 945,
+  "partial": [
+   {
+    "t": 772,
+    "text": "יש"
+   },
+   {
+    "t": 2052,
+    "text": "יש לי עשרה שקלים,"
+   },
+   {
+    "t": 3332,
+    "text": "יש לי עשרה שקלים, שילמתי שלושה,"
+   },
+   {
+    "t": 4352,
+    "text": "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי"
+   }
+  ],
+  "segments": [
+   {
+    "t": 4352,
+    "text": "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי"
+   }
+  ],
+  "final": [
+   {
+    "t": 4772,
+    "text": "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c20",
+  "group": "time",
+  "source": "אם היום יום ראשון, מתי יהיה מחרתיים?",
+  "keyword": "מחרתיים",
+  "answer": "שלישי|בשלישי",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "אם היום יום ראשון, מתי יהיה מחרתיים",
+  "audioMs": 2961,
+  "lastSpeechMs": 2816,
+  "endpointMs": 898,
+  "partial": [
+   {
+    "t": 774,
+    "text": "אם"
+   },
+   {
+    "t": 2054,
+    "text": "אם היום יום ראשון,"
+   },
+   {
+    "t": 3294,
+    "text": "אם היום יום ראשון, מתי יהיה מחרתיים"
+   }
+  ],
+  "segments": [
+   {
+    "t": 3294,
+    "text": "אם היום יום ראשון, מתי יהיה מחרתיים"
+   }
+  ],
+  "final": [
+   {
+    "t": 3714,
+    "text": "אם היום יום ראשון, מתי יהיה מחרתיים",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c21",
+  "group": "time",
+  "source": "כמה שעות יש ביומיים?",
+  "keyword": "ביומיים",
+  "answer": "48|ארבעים ושמונה",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "כמה שעות יש ביומיים",
+  "audioMs": 1753,
+  "lastSpeechMs": 1621,
+  "endpointMs": 482,
+  "partial": [
+   {
+    "t": 803,
+    "text": "כמה"
+   },
+   {
+    "t": 2083,
+    "text": "כמה שעות יש ביומיים"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2103,
+    "text": "כמה שעות יש ביומיים"
+   }
+  ],
+  "final": [
+   {
+    "t": 2103,
+    "text": "כמה שעות יש ביומיים",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c22",
+  "group": "time",
+  "source": "כמה דקות זה רבע שעה?",
+  "keyword": "רבע",
+  "answer": "15|חמש עשרה|חמישה עשר",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "כמה דקות זה רבע שעה",
+  "audioMs": 1695,
+  "lastSpeechMs": 1468,
+  "endpointMs": 532,
+  "partial": [
+   {
+    "t": 820,
+    "text": "כמה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2000,
+    "text": "כמה דקות זה רבע שעה"
+   }
+  ],
+  "final": [
+   {
+    "t": 2000,
+    "text": "כמה דקות זה רבע שעה",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c23",
+  "group": "time",
+  "source": "עכשיו השעה שמונה בבוקר. מה תהיה השעה בעוד שעתיים?",
+  "keyword": "שעתיים",
+  "answer": "10|עשר|עשרה|בעשר",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים",
+  "audioMs": 4029,
+  "lastSpeechMs": 3915,
+  "endpointMs": 920,
+  "partial": [
+   {
+    "t": 2035,
+    "text": "עכשיו השעה שמונה בבו"
+   },
+   {
+    "t": 3315,
+    "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה"
+   },
+   {
+    "t": 4415,
+    "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים"
+   }
+  ],
+  "segments": [
+   {
+    "t": 4415,
+    "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים"
+   }
+  ],
+  "final": [
+   {
+    "t": 4835,
+    "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c24",
+  "group": "curious",
+  "source": "כמה צלעות יש למשולש?",
+  "keyword": "משולש",
+  "answer": "3|שלוש|שלושה",
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "כמה צלעות יש למשולש",
+  "audioMs": 1974,
+  "lastSpeechMs": 1813,
+  "endpointMs": 523,
+  "partial": [
+   {
+    "t": 896,
+    "text": "כמה"
+   },
+   {
+    "t": 2176,
+    "text": "כמה צלעות יש למשולש"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2336,
+    "text": "כמה צלעות יש למשולש"
+   }
+  ],
+  "final": [
+   {
+    "t": 2336,
+    "text": "כמה צלעות יש למשולש",
+    "expired": false
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c25",
+  "group": "curious",
+  "source": "תסביר לילדה בת שש למה הירח לפעמים נראה כמו בננה.",
+  "keyword": "הירח",
+  "answer": null,
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה כמו בננה",
+  "audioMs": 3913,
+  "lastSpeechMs": 3710,
+  "endpointMs": 963,
+  "partial": [
+   {
+    "t": 793,
+    "text": "תס"
+   },
+   {
+    "t": 2073,
+    "text": "תסביר לילדה, בת שש,"
+   },
+   {
+    "t": 3353,
+    "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה"
+   },
+   {
+    "t": 4253,
+    "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה כמו בננה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 4253,
+    "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה כמו בננה"
+   }
+  ],
+  "final": [
+   {
+    "t": 4673,
+    "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה כמו בננה",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c26",
+  "group": "curious",
+  "source": "תציע לי שם מצחיק לרובוט שתמיד מאחר.",
+  "keyword": "רובוט",
+  "answer": null,
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "תציע לי שמצחיק לרובוט שתמיד מאחר",
+  "audioMs": 2728,
+  "lastSpeechMs": 2511,
+  "endpointMs": 939,
+  "partial": [
+   {
+    "t": 770,
+    "text": "תצי"
+   },
+   {
+    "t": 2050,
+    "text": "תציע לי שמצחיק לרובוט"
+   },
+   {
+    "t": 3030,
+    "text": "תציע לי שמצחיק לרובוט שתמיד מאחר"
+   }
+  ],
+  "segments": [
+   {
+    "t": 3030,
+    "text": "תציע לי שמצחיק לרובוט שתמיד מאחר"
+   }
+  ],
+  "final": [
+   {
+    "t": 3450,
+    "text": "תציע לי שמצחיק לרובוט שתמיד מאחר",
+    "expired": true
+   }
+  ],
+  "exact": false
+ },
+ {
+  "id": "c27",
+  "group": "curious",
+  "source": "איחרתי לפגישה עם חבר. איך אפשר להתנצל בקצרה?",
+  "keyword": "להתנצל",
+  "answer": null,
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "איחרתי לפגישה עם חבר, איך אפשר להתנצל בקצרה",
+  "audioMs": 3808,
+  "lastSpeechMs": 3626,
+  "endpointMs": 946,
+  "partial": [
+   {
+    "t": 772,
+    "text": "איחר"
+   },
+   {
+    "t": 2052,
+    "text": "איחרתי לפגישה עם חבר"
+   },
+   {
+    "t": 3332,
+    "text": "איחרתי לפגישה עם חבר, איך אפשר להתנ"
+   },
+   {
+    "t": 4152,
+    "text": "איחרתי לפגישה עם חבר, איך אפשר להתנצל בקצרה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 4152,
+    "text": "איחרתי לפגישה עם חבר, איך אפשר להתנצל בקצרה"
+   }
+  ],
+  "final": [
+   {
+    "t": 4572,
+    "text": "איחרתי לפגישה עם חבר, איך אפשר להתנצל בקצרה",
+    "expired": true
+   }
+  ],
+  "exact": true
+ },
+ {
+  "id": "c28",
+  "group": "curious",
+  "source": "מה ההבדל בין עובדה לדעה? תן דוגמה.",
+  "keyword": "עובדה",
+  "answer": null,
+  "mode": "phone",
+  "endpoint": "medium",
+  "text": "מה ההבדל בין עובדה לדעה? תן דוגמה",
+  "audioMs": 2670,
+  "lastSpeechMs": 2468,
+  "endpointMs": 526,
+  "partial": [
+   {
+    "t": 794,
+    "text": "מה"
+   },
+   {
+    "t": 2074,
+    "text": "מה ההבדל בין עובדה לדעה"
+   }
+  ],
+  "segments": [
+   {
+    "t": 2994,
+    "text": "מה ההבדל בין עובדה לדעה? תן דוגמה"
+   }
+  ],
+  "final": [
+   {
+    "t": 2994,
+    "text": "מה ההבדל בין עובדה לדעה? תן דוגמה",
+    "expired": false
+   }
+  ],
+  "exact": true
+ }
+]

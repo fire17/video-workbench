@@ -1,0 +1,27 @@
+Genie on-device CPU conversation, experimental edition
+
+Inference runtime
+@wllama/wllama 2.4.0 by Xuan Son NGUYEN, MIT, see LICENSE.wllama.txt.
+https://www.npmjs.com/package/@wllama/wllama/v/2.4.0
+Included without source changes as esm/index.js (renamed wllama.mjs) and
+esm/single-thread/wllama.wasm. Includes llama.cpp and ggml.
+https://github.com/ggml-org/llama.cpp  https://github.com/ggml-org/ggml
+See LICENSE.llama.cpp.txt and LICENSE.ggml.txt.
+
+Integrity verification
+@noble/hashes 2.0.1 by Paul Miller, MIT, see LICENSE.noble.txt.
+https://www.npmjs.com/package/@noble/hashes/v/2.0.1
+sha256.mjs bundles the SHA-256 export from sha2.js via esbuild.
+
+Optional model
+Qwen3-0.6B by Qwen, Q4_K_M GGUF conversion by Unsloth, Apache License 2.0.
+https://huggingface.co/Qwen/Qwen3-0.6B
+https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/tree/50968a4468ef4233ed78cd7c3de230dd1d61a56b
+See LICENSE.Qwen3-0.6B.txt. The weights are downloaded on demand.
+Filename Qwen3-0.6B-Q4_K_M.gguf. Size 396705472 bytes.
+SHA-256 ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a
+
+User text stays inside this browser for CPU inference. The browser's
+optional speech recognition and synthesis providers may use the network.
+This is a small experimental model. It may respond slowly or inaccurately
+and switch languages. Always verify critical claims independently.

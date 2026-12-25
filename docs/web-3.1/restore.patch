@@ -1,0 +1,1340 @@
+diff --git a/public/asr/core.js b/public/asr/core.js
+--- a/public/asr/core.js
++++ b/public/asr/core.js
+@@ -72,19 +72,5 @@ export async function build(progress=()=>{},download=fetch){
+    }catch(e){reset();throw e}
+    finally{if(final)reset()}
+  }
+- // Provisional recognition for a possible interruption. Share the model and
+- // its worker. Never finish, rewind or contaminate the main microphone stream.
+- function probe(x){
+-   if(!(x instanceof Float32Array)||!x.length||x.length>19200)return ''
+-   const p=r.createStream()
+-   try{
+-     p.acceptWaveform(16000,x)
+-     // 141 input frames and 128-frame decode stride. One decode is enough.
+-     p.acceptWaveform(16000,new Float32Array(24000-x.length))
+-     p.inputFinished()
+-     if(r.isReady(p))r.decode(p)
+-     return r.getResult(p).text.trim()
+-   }finally{p.free()}
+- }
+- return {feed,reset,probe,transcribe(x){reset();return feed(x,true)},dispose(){reset();r.free()}}
++ return {feed,reset,transcribe(x){reset();return feed(x,true)},dispose(){reset();r.free()}}
+ }
+diff --git a/public/asr/genie-asr.js b/public/asr/genie-asr.js
+--- a/public/asr/genie-asr.js
++++ b/public/asr/genie-asr.js
+@@ -4,15 +4,6 @@
+  const path=new URL('./worker.js',document.currentScript?.src||new URL('asr/genie-asr.js',location.href))
+  let worker,loading,loaded=false,seq=0
+  const jobs=new Map()
+- // Same-origin module workers inherit isolation from a local bootstrap,
+- // including hosts that do not set COEP on static JavaScript responses.
+- function spawn(url,options){
+-   if(!globalThis.crossOriginIsolated||typeof window==='undefined'||!globalThis.location)return new Worker(url,options)
+-   if(url.origin!==location.origin)throw Error('Unexpected module origin')
+-   const boot=URL.createObjectURL(new Blob(['import '+JSON.stringify(url.href)],{type:'text/javascript'}))
+-   try{return new Worker(boot,options)}
+-   finally{setTimeout(()=>URL.revokeObjectURL(boot),5000)}
+- }
+  function stop(reason){
+    const w=worker;worker=undefined;loading=undefined;loaded=false
+    if(w){w.onmessage=w.onerror=w.onmessageerror=null;w.terminate()}
+@@ -34,7 +25,7 @@
+  async function load(progress=()=>{}){
+    if(loaded)return true
+    if(loading)return loading
+-   const w=worker=spawn(path,{type:'module',name:'genie-hebrew'})
++   const w=worker=new Worker(path,{type:'module',name:'genie-hebrew'})
+    w.onerror=w.onmessageerror=()=>{if(w===worker)stop(Error('טעינת מנוע זיהוי הדיבור נכשלה'))}
+    w.onmessage=({data})=>{
+      if(w!==worker)return
+@@ -49,7 +40,7 @@
+    return loading
+  }
+  globalThis.GenieASR={
+-   load,probe:x=>rpc('probe',x),transcribe:pcm=>rpc('transcribe',pcm,true),feed:(pcm,final=false)=>rpc('feed',pcm,final),
++   load,transcribe:pcm=>rpc('transcribe',pcm,true),feed:(pcm,final=false)=>rpc('feed',pcm,final),
+    reset:()=>loaded?rpc('reset').catch(()=>{}):Promise.resolve(),
+    dispose:async()=>stop(new DOMException('בוטל','AbortError')),
+    get ready(){return loaded}
+diff --git a/public/asr/worker.js b/public/asr/worker.js
+--- a/public/asr/worker.js
++++ b/public/asr/worker.js
+@@ -7,7 +7,6 @@ self.onmessage=({data:{op,id,pcm,final}})=>{
+      if(op==='load'){net??=await build(progress=>postMessage({progress,id}));result=true}
+      else if(!net)throw Error('יש לטעון את זיהוי הדיבור')
+      else if(op==='reset')net.reset()
+-     else if(op==='probe')result=net.probe(pcm)
+      else if(op==='feed')result=net.feed(pcm,final)
+      else if(op==='transcribe')result=net.transcribe(pcm)
+      else throw Error('פעולה לא נתמכת')
+diff --git a/public/blue.js b/public/blue.js
+--- a/public/blue.js
++++ b/public/blue.js
+@@ -4,15 +4,6 @@
+  const url=new URL('vendor/blue/worker.mjs',document.currentScript?.src||document.baseURI)
+  let worker=null,loading=null,ready=false,num=0
+  const calls=new Map()
+- // Same-origin module workers inherit isolation from a local bootstrap,
+- // including hosts that do not set COEP on static JavaScript responses.
+- function spawn(url,options){
+-   if(!globalThis.crossOriginIsolated||typeof window==='undefined'||!globalThis.location)return new Worker(url,options)
+-   if(url.origin!==location.origin)throw Error('Unexpected module origin')
+-   const boot=URL.createObjectURL(new Blob(['import '+JSON.stringify(url.href)],{type:'text/javascript'}))
+-   try{return new Worker(boot,options)}
+-   finally{setTimeout(()=>URL.revokeObjectURL(boot),5000)}
+- }
+  function stop(reason){
+    const old=worker;worker=null;ready=false;loading=null
+    if(old){old.onmessage=old.onerror=null;old.terminate()}
+@@ -32,7 +23,7 @@
+    if(ready)return
+    if(loading)return loading
+    if(!worker){
+-     const current=worker=spawn(url,{type:'module',name:'Genie Hebrew voice'})
++     const current=worker=new Worker(url,{type:'module',name:'Genie Hebrew voice'})
+      current.onerror=()=>{if(worker===current)stop(Error('הדפדפן לא הצליח לטעון את מנוע הקול.'))}
+      current.onmessage=({data})=>{
+        const job=calls.get(data.id)
+diff --git a/public/call-ui.js b/public/call-ui.js
+--- a/public/call-ui.js
++++ b/public/call-ui.js
+@@ -8,10 +8,9 @@ const blueVoice=v=>v?.startsWith('blue-')
+ const engine=()=>$('connectTo').value
+ const listen=()=>engine()==='listen'
+ const online=()=>engine()==='openai'
+-const disk={dicta:false,cpu:false,phone:false}
++const disk={dicta:false,cpu:false}
+ async function moduleFor(id){
+  if(id==='dicta'){await import('./dicta/cpu-model.mjs');return globalThis.DictaModel}
+- if(id==='phone'){await import('./dicta/phone-model.mjs');return globalThis.PhoneModel}
+  if(id==='cpu'){await import('./cpu/cpu-model.mjs');return globalThis.CpuModel}
+  return globalThis.GenieModel
+ }
+@@ -79,15 +78,15 @@ for(const id of ['intense','dynamicLive','eager','formOfAddress']){
+  }
+ }
+ $('intense').oninput()
+-function readyName(){return listen()?'תמלול עברי':engine()==='dicta'?'DictaLM Q4':engine()==='phone'?'DictaLM Q3':engine()==='cpu'?'WebAssembly':engine()==='gpu'?'WebGPU':'GPT-Live-1.1'}
++function readyName(){return listen()?'תמלול עברי':engine()==='dicta'?'DictaLM':engine()==='cpu'?'WebAssembly':engine()==='gpu'?'WebGPU':'GPT-Live-1.1'}
+ function idle(){
+  if(!visible||phase!=='idle')return
+  for(const k of ['speakAs','formOfAddress','dynamicLive','intensityVal'])$(k).parentElement.hidden=listen()
+  $('intense').hidden=listen()
+- const paid=online(),fast=engine()==='gpu',large=['phone','dicta'].includes(engine()),neural=$('speakAs').value==='neural'
++ const paid=online(),fast=engine()==='gpu',large=engine()==='dicta',neural=$('speakAs').value==='neural'
+  const blue=!listen()&&!paid&&blueVoice($('speakAs').value)
+  $('blueInfo').hidden=!blue
+- const mb=(engine()==='phone'?1043:large?1211:fast?447:486)+(neural?109:blue?710:0)
++ const mb=(large?1211:fast?447:486)+(neural?109:blue?710:0)
+  const size=mb>1000?(mb/1000).toFixed(2)+' GB':mb+' MB'
+  const blocked=paid&&!cloud||fast&&gpu===false
+  const ready=(listen()||deviceModel===engine())&&GenieASR.ready&&(listen()||(blue?GenieBlue.ready:!neural||GenieSpeak.ready))
+@@ -105,15 +104,15 @@ function idle(){
+    blocked?'בחרו WebAssembly כדי להפעיל את השיחה במעבד הרגיל.':
+    ready?'המודלים טעונים. השיחה תשתמש במיקרופון.':
+    used?'המודלים ייבדקו לפני תחילת השיחה. ייתכן שרכיבים חסרים יירדו מחדש.':
+-   'להפעלה דרושים כ־'+size+'. מומלץ Wi-Fi. '+(large?'אחרי טעינת הקול והתמלול אפשר לדבר. המודל לשאלות פתוחות נטען ברקע.':'המיקרופון ייפתח אחרי הטעינה.'))
+- put('serviceNote',listen()?'תמלול חופשי בעברית בלי תשובות מהמודל. אפשר לייצא את הטקסט לקובץ.':paid?(cloud?'קול השיחה נשלח ל־OpenAI. החיוב מתחיל בהקמת השיחה. היציאה מהמסך מסיימת אותה.':'מנוע הענן דורש חיבור API מוגדר בשרת. אין להזין מפתח בדפדפן.'):(large?'מודל עברית במכשיר. אם אין די זיכרון, בחרו במנוע החסכוני.':'מצב חסכוני בזיכרון. מודל Qwen3 קטן מתקשה בעברית. מומלץ לעבור ל־DictaLM אם אפשר.')+' התשובות עשויות להתעכב או להכיל טעויות.'+(neural||blue?' הקול נוצר במכשיר.':' קול מערכת עשוי לשלוח טקסט לספק הקול.'))
++   'להפעלה דרושים כ־'+size+'. מומלץ Wi-Fi. אם הדפדפן לא שומר את המודל, ייתכן שיידרש להוריד אותו שוב. המיקרופון ייפתח אחרי הטעינה.')
++ put('serviceNote',listen()?'תמלול חופשי בעברית בלי תשובות מהמודל. אפשר לייצא את הטקסט לקובץ.':paid?(cloud?'קול השיחה נשלח ל־OpenAI. החיוב מתחיל בהקמת השיחה. היציאה מהמסך מסיימת אותה.':'מנוע הענן דורש חיבור API מוגדר בשרת. אין להזין מפתח בדפדפן.'):(large?'מודל עברית במכשיר. אם אין די זיכרון, בחרו במנוע הקל.':'מודל Qwen3 קטן. לתשובות טובות יותר בעברית נסו את DictaLM.')+' התשובות עשויות להתעכב או להכיל טעויות.'+(neural||blue?' הקול נוצר במכשיר.':' קול מערכת עשוי לשלוח טקסט לספק הקול.'))
+  put('direction',listen()?'השהיה ארוכה יותר יכולה לסייע בשמירה על רצף המשפט.':paid?'הקול ותזמון התגובה נקבעים בתחילת השיחה. עוצמת ההבעה עוברת כהנחיה למודל.':'הבעה משפיעה על הקצב וגובה הקול לפי תמיכת המכשיר. מומלץ להשתמש באוזניות.')
+ }
+ function setActivity(next){
+  activity=next
+  if(phase==='active'){
+    status((muted?'המיקרופון מושתק · ':'')+(typed&&next==='listen'?'אפשר להקליד':states[next]))
+-   if(next==='think'){put('callMeta',typed?'המיקרופון סגור':'אפשר להמשיך לדבר')}
++   if(next==='think'){line('רק רגע…');put('callMeta',typed?'המיקרופון סגור':'אפשר להמשיך לדבר')}
+  }
+ }
+ function updateMeter(){
+@@ -125,7 +124,7 @@ function lock(b){
+  for(const id of ['connectTo','eager','speakAs','formOfAddress','clearModels','eraseTranscript'])$(id).disabled=b
+  document.body.classList.toggle('callActive',b)
+  $('tryTyped').hidden=b||online()
+- $('checkVoice').hidden=b||online();$('trialLink').hidden=b
++ $('checkVoice').hidden=b||online()
+  $('begin').classList.toggle('running',b)
+  $('liveMic').hidden=$('yield').hidden=$('typedAsk').hidden=$('voiceAgain').hidden=$('resumeSpeaker').hidden=true
+  if(b){put('begin','ביטול');$('orb').setAttribute('aria-label','ביטול ההתחברות')}
+@@ -139,10 +138,6 @@ function finish(reason=''){
+  ++token;clearInterval(elapsed)
+  const old=call,was=phase;phase='idle';call=null;releaseMedia()
+  try{old?.close()}catch{}
+- if(was!=='prepare'&&loadModel){
+-    const waiting=loadModel;loadModel=null
+-    waiting.dispose?.()?.catch?.(()=>{})
+- }
+  if(was==='prepare'){
+     model?.interrupt?.()
+     const current=loadModel;loadModel=null
+@@ -151,7 +146,7 @@ function finish(reason=''){
+     if(current===model){deviceModel=null;model=null}
+  }
+  muted=false;typed=false;activity='idle';lock(false)
+- put('hearing','');put('loadingLanguage','');idle();output(reason)
++ put('hearing','');idle();output(reason)
+  if(was==='active'&&records.length)transcript(true)
+ }
+ function uiFor(id,isFixture,prior){
+@@ -179,20 +174,8 @@ function uiFor(id,isFixture,prior){
+    interim:s=>{if(current()){put('hearing',s);if(s)line(s.slice(-104))}},
+    fail:s=>{if(current())finish(s)},
+    note:s=>{if(current())output(s)},
+-   route(kind){
+-    if(!current())return
+-    const label=({logic:'השוואה',clarify:'בקשת הבהרה',capital:'גאוגרפיה',currency:'מטבעות',language:'שפות',location:'גאוגרפיה',math:'חישוב',units:'המרת יחידות',calendar:'לוח שנה',recall:'זיכרון השיחה',memory:'זיכרון השיחה',forget:'זיכרון השיחה',repeat:'חזרה',social:'שיחה קצרה',model:readyName()})[kind]||'ידע במכשיר'
+-    $('liveStats').hidden=false;put('liveStats',label)
+-   },
+-   audible(elapsed,endpoint){
+-    if(!current())return
+-    const row=records.at(-1)
+-    if(row?.role==='ai'){row.approxResponseMs=Math.round(elapsed);row.approxEndpointMs=Math.round(endpoint)}
+-    put('callMeta','מסוף הדיבור המשוער עד לשמע · '+(elapsed/1000).toFixed(2)+' שנ׳')
+-   },
+    measured(ms,sec){
+-    if(records.at(-1)?.approxResponseMs)return
+-    if(current())put('callMeta',(typed?'המיקרופון סגור':'אפשר לדבר גם בזמן התשובה')+' · מתמלול סופי לשמע '+(ms/1000).toFixed(1)+' ש׳ · '+sec.toFixed(1)+' ש׳ קול הופקו')
++    if(current())put('callMeta',(typed?'המיקרופון סגור':'אפשר לדבר גם בזמן התשובה')+' · תחילת שמע אחרי '+(ms/1000).toFixed(1)+' ש׳ · '+sec.toFixed(1)+' ש׳ קול הופקו')
+    },
+    autoplay(){if(current())$('resumeSpeaker').hidden=false},
+    cloudText(role,m){
+@@ -226,55 +209,14 @@ function progress(id,t){
+  put('callMeta',note)
+  status('הכנה במכשיר')
+ }
+-// Speech and local tools are usable before the large language model is warm.
+-// Cancelling a conversational turn must never cancel a background download.
+-function progressive(adapter,selected,settings,current){
+- const report=t=>{if(current())put('loadingLanguage','שאלות פתוחות · '+String(t))}
+- let ready=false,failed=false
+- const promise=(async()=>{
+-   try{
+-     await adapter.load(report)
+-     if(!current())return
+-     report('הכנה לשיחה')
+-     await adapter.prepare?.(GenieCall.systemPrompt(settings.address))
+-     if(!current())return
+-     ready=true;model=adapter;deviceModel=selected;loadModel=null
+-     remember('warm:'+selected,'1')
+-     put('loadingLanguage','מודל השיחה מוכן')
+-     storageState(selected)
+-     setTimeout(()=>{if(current())put('loadingLanguage','')},3200)
+-   }catch{
+-     failed=true
+-     if(current())put('loadingLanguage','המודל לשאלות פתוחות לא נטען. חישוב, ידע מקומי וזיכרון עדיין זמינים.')
+-   }
+- })()
+- return {
+-   interrupt(){if(ready)adapter.interrupt()},
+-   async generate(messages,send,signal){
+-     if(!ready&&!failed){
+-       let cb
+-       try{
+-         if(signal.aborted)return
+-         await Promise.race([promise,new Promise(resolve=>{cb=()=>resolve();signal.addEventListener('abort',cb,{once:true})})])
+-       }finally{if(cb)signal.removeEventListener('abort',cb)}
+-     }
+-     if(!current()||signal.aborted)return
+-     if(!ready)throw Error('unavailable')
+-     return adapter.generate(messages,send,signal)
+-   }
+- }
+-}
+-function getModel(){return engine()==='gpu'?globalThis.GenieModel:engine()==='dicta'?globalThis.DictaModel:engine()==='phone'?globalThis.PhoneModel:globalThis.CpuModel}
++function getModel(){return engine()==='gpu'?globalThis.GenieModel:engine()==='dicta'?globalThis.DictaModel:globalThis.CpuModel}
+ async function start(textOnly=false,fixture=null,prior=null){
+  if(phase!=='idle'||$('begin').disabled||!visible)return
+  const id=++token,current=()=>token===id
+  const cloudMode=online(),selected=engine(),initial=settings()
+- const early=['dicta','phone'].includes(selected)&&deviceModel!==selected
+- let gate
+  if(cloudMode&&!cloud)return
+  phase=cloudMode?'connect':'prepare';typed=textOnly;muted=false
+  if(!prior)resetText()
+- $('liveStats').hidden=true
+  output('');lock(true);updateMeter();transcript(false);put('time','')
+  put('callMeta',cloudMode?'האישור יישלח לאחר פתיחת המיקרופון':textOnly?'המיקרופון נשאר סגור':'מכין את המודלים במכשיר')
+  status('מתחבר');line(cloudMode?'מחבר את השיחה…':'מכין את המנוע…')
+@@ -298,13 +240,10 @@ async function start(textOnly=false,fixture=null,prior=null){
+     if(!current())return
+     if(!textOnly||fixture)await GenieASR.load(t=>progress(id,t))
+     if(!current())return
+-    let prep
+-    if(!early){
+-      await loadModel.load(t=>progress(id,t))
+-      if(!current())return
+-      model=loadModel;deviceModel=selected;loadModel=null;storageState(selected)
+-      prep=model.prepare?.(GenieCall.systemPrompt(initial.address)).catch(()=>{})
+-    }
++    await loadModel.load(t=>progress(id,t))
++    if(!current())return
++    model=loadModel;deviceModel=selected;loadModel=null;storageState(selected)
++    const prep=model.prepare?.(GenieCall.systemPrompt(initial.address)).catch(()=>{})
+     if(blue||initial.deviceVoice==='neural'){
+       try{
+         await (blue?GenieBlue:GenieSpeak).load(t=>progress(id,t))
+@@ -351,9 +290,8 @@ async function start(textOnly=false,fixture=null,prior=null){
+    }
+   }
+   if(!current())return
+-  if(early)gate=progressive(loadModel,selected,initial,current)
+-  call=cloudMode?new GenieCall.Cloud(uiFor(id),initial):new GenieCall.Local(uiFor(id,!!fixture,prior),initial,gate||model)
+-  if(prior&&!cloudMode){call.history=prior.history;call.knowledge=prior.knowledge}
++  call=cloudMode?new GenieCall.Cloud(uiFor(id),initial):new GenieCall.Local(uiFor(id,!!fixture,prior),initial,model)
++  if(prior&&!cloudMode)call.history=prior.history
+   line('מתחבר…')
+   await call.connect(stream,sound.ctx)
+   if(fixture&&current()){
+@@ -389,7 +327,7 @@ $('liveMic').onclick=()=>{
+  updateMeter();setActivity(activity)
+ }
+ $('resumeSpeaker').onclick=async()=>{try{await call.audio.play();$('resumeSpeaker').hidden=true}catch{output('בדקו את הרשאות השמע בדפדפן.')}}
+-$('voiceAgain').onclick=()=>{if(!call||!typed||online())return;const prior={started,history:call.history.slice(),knowledge:call.knowledge?.fork()};finish();start(false,null,prior)}
++$('voiceAgain').onclick=()=>{if(!call||!typed||online())return;const prior={started,history:call.history.slice()};finish();start(false,null,prior)}
+ $('tryTyped').onclick=()=>start(true)
+ function startFixture(x){
+  if(online())return
+@@ -416,17 +354,17 @@ $('clearModels').onclick=async()=>{
+  if(phase!=='idle')return
+  try{
+    await Promise.all([model?.dispose(),GenieASR.dispose(),GenieSpeak.dispose(),GenieBlue.dispose()]);model=null;deviceModel=null
+-   const removed=await Promise.all(['cpu','phone','dicta'].map(async k=>{disk[k]=false;return (await moduleFor(k)).clearStorage()}))
++   const removed=await Promise.all(['cpu','dicta'].map(async k=>{disk[k]=false;return (await moduleFor(k)).clearStorage()}))
+    for(const k of await caches.keys())if(k.startsWith('genie-blue-')||k.startsWith('genie-tts-')||k.startsWith('genie-asr-')||k.startsWith('genie-llm-')||k.startsWith('webllm/'))await caches.delete(k)
+-   for(const k of ['heard','noa','blue','warm:dicta','warm:phone','warm:cpu','warm:gpu'])remember(k,'0');output(removed.every(Boolean)?'מטמון המודלים של השיחה נמחק.':'לא ניתן לוודא שכל קובצי המודלים נמחקו.');idle()
++   for(const k of ['heard','noa','blue','warm:dicta','warm:cpu','warm:gpu'])remember(k,'0');output(removed.every(Boolean)?'מטמון המודלים של השיחה נמחק.':'לא ניתן לוודא שכל קובצי המודלים נמחקו.');idle()
+  }catch{output('הדפדפן לא אפשר למחוק את כל המטמון.')}
+ }
+ function stopIfAway(){if(phase!=='idle')finish('השיחה נעצרה ביציאה מהמסך. המיקרופון סגור.')}
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopIfAway()})
+ window.addEventListener('pagehide',stopIfAway)
+ const stored=preference('engine')
+-if(['dicta','phone','cpu','gpu','listen','openai'].includes(stored))$('connectTo').value=stored
+-else if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1&&navigator.platform==='MacIntel'||navigator.deviceMemory<=4)$('connectTo').value='phone'
++if(['dicta','cpu','gpu','listen','openai'].includes(stored))$('connectTo').value=stored
++else if(/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||navigator.maxTouchPoints>1&&navigator.platform==='MacIntel'||navigator.deviceMemory<=4)$('connectTo').value='cpu'
+ const desk=window.callDesk={
+  enter(){visible=true;voiceOptions();idle();transcript(false)},
+  leave(){stopIfAway();visible=false;put('badge','אולפן קולי')},
+diff --git a/public/conversation.js b/public/conversation.js
+--- a/public/conversation.js
++++ b/public/conversation.js
+@@ -107,21 +107,8 @@ function intent(s,recent,overlap){
+    const pairs=words.slice(1).filter((w,i)=>(' '+ref+' ').includes(' '+words[i]+' '+w+' ')).length
+    if(pairs/(words.length-1)>=.6&&words.filter(x=>tokens.has(x)).length/words.length>=.75)return 'echo'
+  }
+- if(overlap){
+-   const ack=x=>/^(?:(?:כן|אה|אהה|אהמ|טוב|וואו|נו|ברור|נכון|ממ|אוקיי|אוקי|בדיוק|יפה|סבבה|הבנתי|מעניין|יופי|הבנתי אותך|אני איתך|אני מבין|אני מבינה|אני מקשיב|אני מקשיבה|תמשיך|תמשיכי|תמשיכו|המשך|המשיכי|המשיכו|לך על זה|כן כן)(?: |$)){1,4}$/.test(x)||
+-      /^(?:כן |נו |אוקיי |אוקי |טוב )?(?:תמשיך|תמשיכי|המשך|המשיכי) (?:לדבר|לספר|בבקשה)$/.test(x)
+-   if(ack(text))return 'backchannel'
+-   // During simultaneous speech, a recognizable bit of playback can sit
+-   // either side of a short acknowledgement. Preserve questions and stops.
+-   if(ref&&words.length>=3&&!/(?:^| )(?:למה|מתי|איך|מי|איפה|כמה|האם|אל|לא|רגע|עצור|עצרי|תפסיקי?|חכה|חכי|תעצור|תעצרי|די|stop)(?: |$)/.test(text)){
+-     if(words[0].length>=3&&ref.startsWith(words[0]+' ')&&ack(words.slice(1).join(' ')))return 'backchannel'
+-     if(/[.?!…]+\s+/u.test(s)&&words.at(-1).length<=3)for(let i=1;i<=Math.min(4,words.length-4);i++){
+-       const edge=words.slice(i,-1).join(' ')
+-       if((' '+ref+' ').includes(' '+edge+' ')&&ack(words.slice(0,i).join(' ')))return 'backchannel'
+-     }
+-   }
+- }
+- if(/^(?:רגע|די|עצור|עצרי|תפסיקי?|חכה|חכי|תעצור|תעצרי|תעצרוי|תעצרו|תעצורו|שקט|עצירה|רק שניה|רק שנייה|מספיק|אל תמשיכי|אל תמשיך|stop)(?: (?:רגע|שנייה|שניה|בבקשה|חכי|חכה|אחת|לדבר|תעצור|תעצרי|לי|please)){0,3}$/.test(text))return 'stop'
++ if(overlap&&/^(כן|כן כן|נכון|ממ|אוקיי|וואו|אהה|ברור|תמשיך|תמשיכי|אני איתך|כן אני איתך)$/.test(text))return 'backchannel'
++ if(/^(רגע|די|עצור|עצרי|תפסיקי?|חכה|חכי|תעצור|תעצרי|שקט|stop)( (רגע|שנייה|שניה|בבקשה|חכי|חכה|אחת)){0,3}$/.test(text))return 'stop'
+  return 'reply'
+ }
+ // Clip a trailing playback phrase only when the recognizer marked a clause
+@@ -147,89 +134,28 @@ function resample24(frame){
+  for(let j=0,i=0;i<480;i+=3){out[j++]=(2*frame[i]+frame[i+1])/3;out[j++]=(frame[i+1]+2*frame[i+2])/3}
+  return out
+ }
+-// Partial ASR is tentative. Do not submit this text to the model. A clear
+-// stop or at least two new words can yield the turn before endpointing.
+-function floorBid(raw,ref){
+- const text=normalize(raw),kind=intent(raw,ref,true)
+- if(kind==='stop')return !/^(רגע|שקט|די)$/.test(text)
+- if(kind!=='reply')return false
+- const words=text.split(' ')
+- if(words.length<2||text.startsWith('אני ')&&words.length<3)return false
+- if(/^(?:אה|אהה|נו|טוב|מעניין|וואו|תמשיך|תמשיכי|בדיוק|אוקי|אוקיי|נכון|ברור|כן)(?: |$)/.test(text)&&words.length<4)return false
+- const known=new Set(normalize(ref).split(' '))
+- const novel=words.filter(w=>w.length>=2&&!known.has(w))
+- return novel.length>=2||novel.length===1&&/^(?:אבל |רגע )?(?:איך|למה|מתי|כמה|מה|מי|אפשר|איפה|האם|לא) /.test(text)
+-}
+-// A segment of recognized speech may only be a clause. Hold it in the live
+-// caption until a continuation, or a deadline measured on the capture clock.
+-// Enqueue deadline events in the same serial queue as ASR. A slow worker
+-// must not cut off a continuation that has already reached the microphone.
+-class TurnBoundary{
+- constructor(mode='medium'){
+-  this.delay=({low:660,medium:440,high:300})[mode]||440
+-  this.normal=({low:980,medium:860,high:600})[mode]||860
+-  this.maxIdle=({low:1600,medium:1400,high:1080})[mode]||1400
+-  this.reset()
+- }
+- reset(){this.pending='';this.idle=-1;this.until=0}
+- attach(ear,onExpire){
+-  ear.afterFrame=active=>{
+-    if(active){this.idle=-1;return}
+-    if(this.idle<0)return
+-    this.idle+=20
+-    if(this.idle===this.normal)onExpire(this.idle)
+-    if(this.idle>=this.maxIdle){this.idle=-1;onExpire(this.maxIdle)}
+-  }
+- }
+- end(){this.idle=this.delay}
+- accept(raw,final,age=0){
+-  if(age){
+-   if(age<this.until)return {text:this.pending,final:false}
+-   const text=this.pending
+-   this.pending=''
+-   return {text,final:!!text}
+-  }
+-  if(!raw)return {text:this.pending,final:false}
+-  const text=this.pending?(this.pending+' '+raw):raw
+-  if(!final)return {text,final:false}
+-  const t=normalize(text)
+-  const hanging=/(?:^| )(ו|של|על|את|עם|או|וגם|אבל|ועוד|פחות|כפול|חלקי|מתוך|שבין|בין|אם|האם|מי|מהי|לפי|בגלל|לגבי|שאלתי|הבירה|בירת|לומר|כלומר|כמו|הייתי רוצה|אני רוצה|התכוונתי|מה זה|what is|what about|the|of|plus|minus)$/.test(t)
+-  const question=/^(?:אז |תגיד[י]? |רגע |עכשיו |ו)?(?:מה|מהי|מהו|מתי|איך|איפה|היכן|לאן|כמה|למה|מי|איזה|איזו|באיזו|באיזה|למי|האם|מדוע|what|which|who|when|where|why|how) /.test(t)||/\?$/.test(text)
+-  const short=/^(שלום|היי|הי|תודה|כן|לא|נכון|הבנתי|בסדר|תמשיך|תמשיכי|שוב|hi|yes|no|thanks)$/.test(t)
+-  if(text.length<200&&(hanging||!(question||short))){
+-   this.until=hanging?this.maxIdle:this.normal
+-   this.pending=text
+-   return {text,final:false}
+-  }
+-  this.pending=''
+-  return {text,final:true}
+- }
+-}
+ class Ear{
+  constructor(push,delay=700){
+    this.push=push;this.delay=delay;this.filter=new Duplex(24000)
+    this.reset()
+  }
+- reset(){this.ring=[];this.active=false;this.silence=0;this.count=0;this.buffer=[];this.filter.reset();this.recent=0;this.voice=0;this.lastNear=0}
++ reset(){this.ring=[];this.active=false;this.silence=0;this.count=0;this.buffer=[];this.filter.reset();this.recent=0;this.voice=0}
+  frame(pcm,reference){
+    if(reference)this.filter.reference(reference)
+    const m=this.filter.process(pcm,this.filter.tail>0)
+    const x=resample24(m.clean)
+-   this.observe?.(m,x)
+    let e=0
+    for(const y of x)e+=y*y
+    e/=x.length
+    const strong=e>Math.max(3e-6,this.filter.noise*2.4)
+-   if(strong&&m.probability>.25)this.lastNear=performance.now()
+    this.voice=strong?Math.min(8,this.voice+1):Math.max(0,this.voice-1)
+    this.recent=m.speech?0:this.recent+1
+    if(!this.active){
+     this.ring.push(x)
+     if(this.ring.length>40)this.ring.shift()
+-    if(!m.speech&&!(this.voice>=4&&m.probability>.15)){this.afterFrame?.(false);return}
+-    this.active=true;this.recent=0;this.buffer=this.ring;this.ring=[];this.count=0
++    if(!m.speech&&!(this.voice>=4&&m.probability>.15))return
++    this.active=true;this.buffer=this.ring;this.ring=[];this.count=0
+    }else this.buffer.push(x)
+-   this.afterFrame?.(true)
+    this.count++
+    this.silence=m.speech||(strong&&this.recent<60)?0:this.silence+1
+    const final=this.silence*20>=this.delay||this.count>=950
+@@ -242,28 +168,6 @@ class Ear{
+  }
+ }
+
+-// Index of the first complete speech phrase, or -1 when more text is needed.
+-// Keep separator bytes in the emitted prefix so concatenating chunks is lossless.
+-function speechBreak(s,early=false){
+- const stop=s.search(/[?!…\n]|(?<!\d)\.(?=\s|$)|(?<=\d)\.(?=\s)/u)
+- if(stop>=0)return stop
+- // A standalone introductory phrase, for example "באנגלית,", can be spoken
+- // as soon as the comma arrives. Never split thousands, decimal values or times.
+- for(const m of s.matchAll(/[,;:]/gu)){
+-  const head=s.slice(0,m.index).trim()
+-  if(head.length>=6&&/\p{L}["'״׳)]?$/u.test(head))return m.index
+- }
+- if(s.length>=20){
+-  const boundary=s.search(/ (?:אבל|ולכן|כדי|למרות|ואז|בגלל|כלומר|ואילו|מפני|כך ש|כי|שבו|שבה)(?=\s)/u)
+-  if(boundary>=14)return boundary
+- }
+- if(s.length>(early?33:48)){
+-  const space=s.lastIndexOf(' ')
+-  if(space>(early?21:30)&&!/(?: של| את| על| או| אל| אבל| כי| לא| עם| כל)$/u.test(s.slice(0,space)))return space
+- }
+- return -1
+-}
+-
+ function systemPrompt(address){
+  return ('אתה בינה מלאכותית, מדבר בלבד. אין לך גוף. אמור בכנות מה אינך יכול לדעת או לעשות. ענה במשפט אחד בעברית טבעית. '+({m:'פנה לגבר.',f:'פנה לאישה.',auto:''})[address]).trim()
+ }
+@@ -272,165 +176,48 @@ class Local{
+   this.ui=ui;this.p=p;this.model=model;this.asr=asr;this.active=true
+   this.history=[];this.serial=0;this.earSerial=0;this.lastSpeech=0;this.recent='';this.voicing=false
+   this.tasks=Promise.resolve();this.previous=Promise.resolve()
+-  if(globalThis.GenieKnowledge)this.knowledge=new globalThis.GenieKnowledge.Session()
+-  this.ahead=null
+  }
+- async connect(stream,ctx,injected=null){
++ async connect(stream,ctx){
+   this.ctx=ctx
+-  if(stream||injected){
++  if(stream){
+    await ctx.audioWorklet.addModule('./call-mic.js')
+    if(!this.active)return
+-   this.source=injected||ctx.createMediaStreamSource(stream)
++   this.source=ctx.createMediaStreamSource(stream)
+    this.tap=new AudioWorkletNode(ctx,'live-input',{numberOfInputs:2,numberOfOutputs:1,channelCount:1,outputChannelCount:[1],channelCountMode:'explicit'})
+-   this.boundary=this.p.listenOnly?null:new TurnBoundary(this.p.timing)
+-   this.ear=new Ear((x,end)=>{if(end)this.boundary?.end();this.consume(x,end)},this.boundary?.delay??({low:880,medium:700,high:420})[this.p.timing])
+-   this.boundary?.attach(this.ear,age=>this.expire(age))
+-   this.ear.observe=(m,x)=>this.observe(m,x)
+-   this.tap.port.onmessage=e=>{
+-     if(!this.active||this.muted)return
+-     const ref=e.data.subarray(480)
+-     if(this.waitForAudio&&this.voicing&&ref.some(v=>Math.abs(v)>.004)){
+-       const {at,silence,id}=this.waitForAudio
+-       this.waitForAudio=null
+-       if(id===this.serial)this.ui.audible?.(performance.now()-at,silence)
+-     }
+-     this.ear.frame(e.data.subarray(0,480),ref)
+-   }
++   this.ear=new Ear((x,end)=>this.consume(x,end),({low:880,medium:700,high:420})[this.p.timing])
++   this.tap.port.onmessage=e=>{if(!this.active||this.muted)return;this.ear.frame(e.data.subarray(0,480),e.data.subarray(480))}
+    this.source.connect(this.tap);this.tap.connect(ctx.destination)
+    this.speaker=ctx.createGain()
+    this.speaker.connect(ctx.destination);this.speaker.connect(this.tap,0,1)
+   }
+   this.ui.ready()
+  }
+- restoreSpeaker(){
+-   if(this.floor){
+-     this.floor.resume?.();this.floor=null
+-     this.speaker?.gain?.setTargetAtTime?.(1,this.ctx.currentTime,.055)
+-   }
+-   this.nearVotes=0;this.lead=[]
+- }
+- observe(m,x){
+-   // This hook runs on each capture frame, independent of transcription backlog.
+-   // Neural speech evidence only lowers the gain. Cancellation needs text.
+-   if(!this.active||this.muted||this.p.listenOnly||!this.usesAudio())return
+-   if(!this.busy){
+-     if(this.lead?.length||this.floor)this.restoreSpeaker()
+-     return
+-   }
+-   this.lead??=[]
+-   this.lead.push(x)
+-   if(this.lead.length>60)this.lead.shift()
+-   const likely=m.probability>.56
+-   this.nearVotes=Math.max(0,Math.min(8,(this.nearVotes||0)+(likely?m.probability:-.64)))
+-   if(!this.floor){
+-     if(!m.speech||this.nearVotes<2.55||this.cooldown>0){if(this.cooldown>0)this.cooldown--;return}
+-     this.floor={id:this.serial,count:0,quiet:0,ref:this.voicing?this.recent:''}
+-     const floor=this.floor
+-     floor.pass=new Promise(resolve=>{floor.resume=resolve})
+-     this.speaker?.gain?.setTargetAtTime?.(.22,this.ctx.currentTime,.019)
+-   }
+-   const a=this.floor
+-   a.count++
+-   if(likely)a.quiet=0
+-   else a.quiet++
+-   if((a.quiet>=23||a.count>85)&&(!a.between||a.count>120||a.quiet>55)){this.restoreSpeaker();this.cooldown=8;return}
+-   if(a.count===17||a.count===39&&a.quick)this.probeFloor(a)
+- }
+- async probeFloor(a){
+-   if(!this.asr?.probe||this.checking||this.probes>=2)return
+-   this.probes=(this.probes||0)+1
+-   const x=this.lead.slice(-Math.min(60,a.count+26)),pcm=new Float32Array(x.length*320)
+-   x.forEach((v,i)=>pcm.set(v,320*i))
+-   this.checking=true
+-   const start=performance.now()
+-   try{
+-     const raw=await this.asr.probe(pcm)
+-     if(!this.active||this.muted||a!==this.floor||a.id!==this.serial||!this.busy)return
+-     a.quick=performance.now()-start<380
+-     const kind=intent(raw,a.ref,true)
+-     if(kind==='backchannel'||kind==='echo'){
+-       // Avoid interpreting a second, clipped suffix of the very same
+-       // acknowledgement as a fresh request. Main recognition continues.
+-       if(kind==='backchannel')this.probes=2
+-       this.restoreSpeaker();this.cooldown=26
+-     }else if(floorBid(raw,a.ref))this.interrupt()
+-   }catch{}finally{this.checking=false}
+- }
+- expire(age){
+-  const job=this.earSerial
+-  this.tasks=this.tasks.then(()=>{
+-    if(!this.active||job!==this.earSerial||!this.boundary?.pending)return
+-    const phrase=this.boundary.accept('',true,age)
+-    if(phrase.final){this.ui.interim('');this.ask(phrase.text,true)}
+-  }).catch(()=>{if(this.active&&job===this.earSerial)this.ui.fail('השלמת התמלול נכשלה.')})
+- }
+  consume(x,end){
+   const job=this.earSerial
+   const heard=this.voicing||performance.now()-this.lastSpeech<1450&&this.lastSpeech>0
+   if(heard)this.turnRef=this.recent
+-  if(this.voicing)this.overlap=true
+-  const overlapped=!!this.overlap||this.busy
+-  if(end){this.overlap=false;this.probes=0}
+   const ref=this.turnRef||''
+   if(end)this.turnRef=''
+   this.tasks=this.tasks.then(async()=>{
+     if(!this.active||job!==this.earSerial)return
+-    // Keep only a bounded current utterance in memory. The recognizer
+-    // returns a fresh final stream, so the retry cannot contaminate the next turn.
+-    const mayCheck=!this.p.listenOnly&&this.knowledge&&this.asr.transcribe&&x instanceof Float32Array
+-    if(mayCheck){
+-      this.turnSamples=(this.turnSamples||0)+x.length
+-      if(this.turnSamples<=96000)(this.frames??=[]).push(x)
+-      else this.frames=null
+-    }
+-    const frames=end&&mayCheck?this.frames:null
+-    if(end){this.frames=null;this.turnSamples=0}
+     const result=await this.asr.feed(x,end)
+     if(!this.active||job!==this.earSerial)return
+-    let raw=result.trim()
+-    if(frames?.length&&raw&&!this.boundary?.pending){
+-      const guess=this.knowledge.preview(raw)
+-      const stopCheck=overlapped&&/^(?:תע[א-ת]{2,5}|עצ[א-ת]{1,3}|תפס[א-ת]{1,4})(?: בבקשה| רגע)?$/u.test(normalize(raw))&&intent(raw,ref,true)==='reply'
+-      if(stopCheck||!overlapped&&guess?.kind==='clarify'&&guess.confirm){
+-        this.ui.interim(raw)
+-        const captured=new Float32Array(frames.reduce((n,a)=>n+a.length,0))
+-        let at=0
+-        for(const a of frames){captured.set(a,at);at+=a.length}
+-        const first=captured.findIndex(t=>Math.abs(t)>.004)
+-        const lead=first<0?0:Math.max(0,first-960)
+-        const audio=new Float32Array(5440+captured.length-lead)
+-        audio.set(captured.subarray(lead),5440)
+-        const other=await this.asr.transcribe(audio).catch(()=>'')
+-        if(!this.active||job!==this.earSerial)return
+-        const revised=this.knowledge.preview(other)
+-        if(stopCheck&&intent(other,ref,true)==='stop')raw=other.trim()
+-        else if(!stopCheck&&revised?.kind==='capital'&&revised.place===guess.confirm&&/(?:בירה|בירת)/u.test(other)){
+-          this.ui.note('השאלה זוהתה לאחר בדיקת שמע נוספת.')
+-          raw=other.trim()
+-        }
+-      }
+-    }
+-    const full=intent(raw,ref,overlapped)
++    const raw=result.trim()
++    const full=intent(raw,ref,this.busy||heard)
+     const s=!this.p.listenOnly&&end&&full==='reply'?stripReturn(raw,ref):raw
+-    const action=this.p.listenOnly?(s?'reply':'empty'):s===raw?full:intent(s,ref,overlapped)
+-    const phrase=this.boundary&&action==='reply'?this.boundary.accept(s,end):{text:s,final:end}
+-    if(end&&action==='stop'&&this.boundary)this.boundary.pending=''
+-    if(!phrase.final){
+-      if(action==='reply'||action==='stop')this.ui.interim(phrase.text)
+-      if(action==='reply'&&!this.busy&&!this.p.listenOnly)this.preview(phrase.text)
+-      if(this.busy&&(action==='stop'&&!/^רגע$/.test(normalize(s))||this.floor&&floorBid(s,ref)))this.interrupt()
+-      if(action==='backchannel'&&this.floor){this.restoreSpeaker();this.cooldown=26;this.probes=2}
++    const action=this.p.listenOnly?(s?'reply':'empty'):s===raw?full:intent(s,ref,this.busy||heard)
++    if(!end){
++      if(action==='reply'||action==='stop')this.ui.interim(s)
++      if(this.busy&&action==='stop'&&!/^רגע$/.test(normalize(s)))this.interrupt()
+       return
+     }
+     this.ui.interim('')
+-    this.restoreSpeaker()
+     if(action==='stop'){this.interrupt();this.ui.turn('me',s);this.ui.note('עצרתי. אפשר להמשיך.');return}
+-    if(action==='reply'){if(this.p.listenOnly)this.ui.turn('me',phrase.text);else this.ask(phrase.text,true)}
++    if(action==='reply'){if(this.p.listenOnly)this.ui.turn('me',s);else this.ask(s)}
+   }).catch(()=>{if(this.active&&job===this.earSerial)this.ui.fail('התמלול במכשיר הופסק. אפשר לנסות להפעיל את השיחה מחדש.')})
+  }
+  setMute(b){
+-   this.restoreSpeaker();this.overlap=false;this.cooldown=0;this.probes=0
+-   this.frames=null;this.turnSamples=0;this.ahead=null;this.boundary?.reset();this.muted=b;this.turnRef='';this.earSerial++;this.ear?.reset()
++   this.muted=b;this.turnRef='';this.earSerial++;this.ear?.reset()
+    this.ui.interim('')
+    this.tasks=this.tasks.then(()=>this.asr?.reset?.()).catch(()=>{})
+  }
+@@ -443,15 +230,6 @@ class Local{
+    return .96+power*.095
+  }
+  usesAudio(){return this.p.deviceVoice==='neural'||this.p.deviceVoice?.startsWith('blue-')}
+- // Only speculate for exact tool results. The final turn must independently
+- // resolve to the same answer. No audio or transcript is emitted here.
+- preview(text){
+-   if(!this.knowledge||this.p.deviceVoice!=='neural'||!this.active||text.length<6)return
+-   const answer=this.knowledge.preview(text)
+-   if(!answer||!['capital','math','language','currency','units','calendar','location','recall'].includes(answer.kind)||answer.text.length>42)return
+-   if(this.ahead&&performance.now()-this.ahead.at<1800)return
+-   this.ahead={at:performance.now(),text:answer.text,pcm:this.prepare(answer.text,this.serial)}
+- }
+  async prepare(text,id){
+    if(id!==this.serial||!this.active||!/[א-תa-z0-9]/i.test(text))return null
+    const raw=text.replace(/([0-9])\s*\+\s*(?=[0-9])/g,'$1 ועוד ').replace(/=/g,' שווה ')
+@@ -469,25 +247,12 @@ class Local{
+     const result=await (prepared||this.prepare(text,id))
+     if(!result)return
+     const {pcm,rate}=result
+-    // Don't start another sentence over a likely interruption. A brief
+-    // acknowledgement releases the hold and keeps the same queued audio.
+-    const floor=this.floor
+-    if(floor?.pass&&floor.id===id&&floor.count>=5){
+-       floor.between=true
+-       let timeout
+-       try{await Promise.race([floor.pass,new Promise(ok=>{timeout=setTimeout(ok,2100)})])}
+-       finally{clearTimeout(timeout)}
+-    }
+     if(!this.active||id!==this.serial)return
+     if(!pcm?.length)throw Error('empty')
+     if(ctx.state!=='running')await ctx.resume()
+     if(!this.active||id!==this.serial)return
+-    // Trim model padding, keeping a small lead before the first non-silent consonant.
+-    let first=0
+-    while(first<pcm.length&&Math.abs(pcm[first])<.0018)first++
+-    const start=Math.max(0,first-Math.round(rate*.018))
+-    const b=ctx.createBuffer(1,pcm.length-start,rate)
+-    b.getChannelData(0).set(pcm.subarray(start))
++    const b=ctx.createBuffer(1,pcm.length,rate)
++    b.getChannelData(0).set(pcm)
+     const source=ctx.createBufferSource()
+     this.segment=text;source.buffer=b;source.playbackRate.value=this.speed()
+     source.connect(this.speaker||ctx.destination)
+@@ -507,21 +272,18 @@ class Local{
+       this.ui.activity('speak')
+       try{
+         source.start()
+-        this.onClip?.(text,id)
+         this.firstMs??=performance.now()-this.requestAt
+         this.rendered+=b.duration
+         this.ui.measured?.(this.firstMs,this.rendered)
+       }catch(e){finish(e)}
+     })
+    }catch{
+-     if(this.active&&id===this.serial)this.onClip?.(text,id)
+      if(this.active&&id===this.serial)this.ui.note('יצירת הקול לא הצליחה. התשובה מוצגת בתמלול.')
+    }
+  }
+  interrupt(){
+-   this.restoreSpeaker();this.cooldown=0;this.probes=0
+    this.serial++
+-   this.waitForAudio=null;this.ahead=null;this.controller?.abort();this.controller=null
++   this.controller?.abort();this.controller=null
+    this.model?.interrupt()
+    this.busy=false
+    this.spoken?.();this.spoken=null
+@@ -560,38 +322,24 @@ class Local{
+     try{synth.speak(u)}catch{finish()}
+    })
+  }
+- ask(s,fromMic=false){
++ ask(s){
+   if(!this.active||!s.trim())return
+-  if(this.boundary)this.boundary.pending=''
+-  const ahead=this.ahead
+   this.interrupt()
+   const job=this.serial
+   const ac=this.controller=new AbortController(),ui=this.ui
+   this.requestAt=performance.now();this.firstMs=null;this.rendered=0
+-  const at=fromMic&&this.ear?.lastNear
+-  if(at&&this.requestAt-at<6000&&this.usesAudio())this.waitForAudio={at,silence:this.requestAt-at,id:job}
+-  const answer=this.knowledge?.reply(s)
+-  if(answer?.kind==='forget')this.history=[]
+-  this.busy=true;ui.turn('me',s);ui.route?.(answer?.kind||'model')
++  this.busy=true;ui.turn('me',s)
+   ui.activity('think')
+   const prompt=systemPrompt(this.p.address)
+   const msgs=[{role:'system',content:prompt},...this.history,{role:'user',content:s}]
+   let out='',pending='',row,voice=Promise.resolve(),slot=voice
+-  const syncCaptions=!!this.knowledge&&this.usesAudio()
+-  const show=delta=>{
+-    if(job!==this.serial||!delta)return
+-    if(!row)row=ui.turn('ai','')
+-    ui.append(row,delta)
+-  }
+-  this.onClip=(text,id)=>{if(syncCaptions&&id===job)show((row?' ':'')+text)}
+   const enqueue=t=>{
+     while(t.trim()){
+       const n=t.length<=96?t.length:Math.max(60,t.lastIndexOf(' ',96))
+       const chunk=t.slice(0,n).trim();t=t.slice(n)
+       if(chunk){
+         // Start synthesizing at most one phrase ahead of playback.
+-        const ready=ahead&&ahead.text===chunk&&performance.now()-ahead.at<4500
+-        const prepared=this.usesAudio()?(ready?ahead.pcm:slot.then(()=>this.prepare(chunk,job))):null
++        const prepared=this.usesAudio()?slot.then(()=>this.prepare(chunk,job)):null
+         slot=voice
+         voice=voice.then(()=>this.say(chunk,job,prepared))
+       }
+@@ -599,43 +347,38 @@ class Local{
+   }
+   const generate=async()=>{
+     if(job!==this.serial)return
+-    if(answer){
+-      out=answer.text
+-      if(!syncCaptions)show(out)
+-      // Start playing the first complete fact while the next is synthesized.
+-      for(const piece of out.split(/(?<=[.!?])\s+/u))enqueue(piece)
+-      return
+-    }
+     await this.model.generate(msgs,delta=>{
+        if(job!==this.serial||!delta)return
+-       if(!syncCaptions)show(delta)
+-       out+=delta;pending+=delta
+-       const mark=speechBreak(pending,!row)
++       if(!row)row=ui.turn('ai','')
++       out+=delta;pending+=delta;ui.append(row,delta)
++       let mark=pending.search(/[?!…\n]|[.](?=\s|$)/)
++       if(mark<0&&pending.length>=15){
++          const comma=pending.search(/[,;:]/)
++          if(comma>=12)mark=comma
++       }
+        if(mark>=0||pending.length>96){
+          const n=mark>=0?mark+1:Math.max(pending.lastIndexOf(' '),70)
+          enqueue(pending.slice(0,n));pending=pending.slice(n)
+        }
+     },ac.signal)
+   }
+-  // A completed local calculation must never wait on an aborted WASM prompt.
+-  this.previous=answer?Promise.resolve().then(generate):this.previous.catch(()=>{}).then(generate)
++  this.previous=this.previous.catch(()=>{}).then(generate)
+   this.previous.then(async()=>{
+     if(job!==this.serial)return
+     enqueue(pending);await voice
+     if(job!==this.serial)return
+-    if(syncCaptions&&!row&&out.trim())show(out)
+-    if(out.trim())this.history=[...this.history,{role:'user',content:s},{role:'assistant',content:out.trim()}].slice(-24)
++    if(out.trim())this.history=[...this.history,{role:'user',content:s},{role:'assistant',content:out.trim()}].slice(-6)
+     else ui.note('לא התקבלה תשובה. נסו לנסח את השאלה מחדש.')
+     this.busy=false;ui.activity('listen')
+   }).catch(()=>{if(job===this.serial){this.interrupt();ui.note('יצירת התשובה הופסקה. נסו שאלה קצרה או מנוע אחר.')}})
+  }
+  close(){
+-  this.restoreSpeaker();this.active=false;this.frames=null;this.turnSamples=0;this.boundary?.reset();this.earSerial++
++  this.active=false;this.earSerial++
+   this.interrupt()
+   if(this.tap){this.tap.port.onmessage=null;this.tap.port.close();this.tap.disconnect()}
+-  this.speaker?.disconnect();this.source?.disconnect();this.ear?.reset();this.history=[];this.knowledge=null;this.onClip=null
++  this.speaker?.disconnect();this.source?.disconnect();this.ear?.reset();this.history=[]
+   this.asr?.reset?.()?.catch?.(()=>{})
+  }
+ }
+-globalThis.GenieCall={speechBreak,TurnBoundary,Cloud,Local,Ear,intent,resample24,systemPrompt,stripReturn}
++globalThis.GenieCall={Cloud,Local,Ear,intent,resample24,systemPrompt,stripReturn}
+ })()
+diff --git a/public/cpu/cpu-model.mjs b/public/cpu/cpu-model.mjs
+--- a/public/cpu/cpu-model.mjs
++++ b/public/cpu/cpu-model.mjs
+@@ -176,14 +176,13 @@ function interrupt(){fetchAbort?.abort();active?.abort()}
+ const clean=x=>String(x).replace(/<\|/g,'‹|').replace(/<\/?think>/gu,'').trim()
+ async function buildPrompt(model,messages){
+  let sys=messages.find(m=>m.role==='system')?.content||'ענה בעברית במשפט קצר וברור.'
+- let turns=messages.filter(m=>m.role==='user'||m.role==='assistant').slice(-25)
+- while(turns[0]?.role==='assistant')turns.shift()
++ let turns=messages.filter(m=>m.role==='user'||m.role==='assistant').slice(-6)
+  const encode=(role,text)=>'<|im_start|>'+role+'\n'+clean(text)+'<|im_end|>\n'
+  for(;;){
+    const prompt=encode('system',String(sys).slice(0,350))+turns.map(m=>encode(m.role,String(m.content).slice(-900))).join('')+'<|im_start|>assistant\n<think>\n\n</think>\n\n'
+    if((await model.tokenize(prompt,true)).length<930)return prompt
+    if(turns.length<=1)throw Error('הבקשה ארוכה מדי למודל המקומי. נסו משפט קצר יותר.')
+-   turns=turns.slice(Math.max(2,turns.length-7))
++   turns=turns.slice(turns.length%2?2:1)
+  }
+ }
+ function generate(messages,send,signal){
+diff --git a/public/dicta/CREDITS.txt b/public/dicta/CREDITS.txt
+--- a/public/dicta/CREDITS.txt
++++ b/public/dicta/CREDITS.txt
+@@ -30,8 +30,3 @@ Shaltiel Shmidman, Avi Shmidman, Amir DN Cohen and Moshe Koppel.
+ Dicta-LM 3.0: Advancing The Frontier of Hebrew Sovereign LLMs.
+ DICTA, Jerusalem, 2025.
+ https://www.dicta.org.il/publications/DictaLM_3_0___Techincal_Report.pdf
+-
+-Optional mobile profile: DictaLM 3.0 1.7B Instruct Q3_K_M, Apache-2.0.
+-Original by Dicta, quantization by ADVEU. Weights are fetched on demand.
+-https://huggingface.co/ADVEU/DictaLM-3.0-1.7B-Instruct-Q3_K_M-GGUF/tree/0f94e62de50235e27b7bf8a9e15cd63ae267c7d7
+-The application uses ChatML formatting. The weights are unchanged.
+diff --git a/public/dicta/cpu-model.mjs b/public/dicta/cpu-model.mjs
+--- a/public/dicta/cpu-model.mjs
++++ b/public/dicta/cpu-model.mjs
+@@ -142,57 +142,11 @@ async function weights(progress,signal){
+  catch{progress('אין די מקום לשמירה קבועה. המודל זמין לשיחה הנוכחית.')}
+  return blob
+ }
+-let acceleration='cpu'
+-// Request a GPU only on explicit opt-in. Some browsers expose a software
+-// adapter or impose limits too small for the embedding table. Do not use it.
+-async function gpuCandidate(signal){
+- let timer,stop
+- try{
+-  if(!globalThis.navigator?.gpu?.requestAdapter||signal.aborted)return false
+-  const timeout=new Promise(resolve=>{
+-   stop=()=>resolve(null)
+-   signal.addEventListener('abort',stop,{once:true})
+-   timer=setTimeout(stop,1600)
+-  })
+-  const adapter=await Promise.race([timeout,navigator.gpu.requestAdapter()])
+-  if(!adapter||adapter.isFallbackAdapter||adapter.info?.isFallbackAdapter)return false
+-  return adapter.features?.has('shader-f16')&&
+-   adapter.limits?.maxBufferSize>=268435456&&adapter.limits?.maxStorageBufferBindingSize>=268435456
+- }catch{return false}
+- finally{clearTimeout(timer);if(stop)signal.removeEventListener('abort',stop)}
+-}
+-async function start(progress,signal,options){
++async function start(progress,signal){
+  if(!await available())throw Error('הדפדפן חסר תמיכת WebAssembly מתאימה')
+  const blob=await weights(progress,signal)
+  check(signal)
+  progress('טוען את מודל השיחה במכשיר')
+- if(options?.webgpu===true){
+-  if(await gpuCandidate(signal)){
+-   check(signal)
+-   progress('בודק את ההאצה הגרפית')
+-   try{
+-    await bootEngine(blob,signal,99999)
+-    // The worker may fall back to CPU internally, so never claim verified hardware use.
+-    acceleration='webgpu-requested'
+-    return
+-   }catch{check(signal)}
+-  }
+-  check(signal)
+-  progress('ההאצה הגרפית אינה זמינה. עובר למעבד')
+-  acceleration='cpu-fallback'
+- }else acceleration='cpu'
+- check(signal)
+- // Leave cores free for transcription, speech synthesis and the UI. Browsers
+- // without cross-origin isolation retain the original single-worker path.
+- if(globalThis.crossOriginIsolated===true&&typeof SharedArrayBuffer==='function'&&
+-    typeof WebAssembly.Suspending==='function'&&navigator.hardwareConcurrency>=6){
+-  try{return await bootEngine(blob,signal,0,3)}
+-  catch{check(signal);progress('מפעיל את המודל במצב תאימות')}
+- }
+- check(signal)
+- return bootEngine(blob,signal,0)
+-}
+-async function bootEngine(blob,signal,layers,threads=1){
+  const model=new Wllama({default:wasm},{suppressNativeLog:true,logger:log,cacheManager:{}})
+  model.setCompat({wasm:new URL('./compat.wasm',import.meta.url).href})
+  let timer,stop
+@@ -200,16 +154,9 @@ async function bootEngine(blob,signal,layers,threads=1){
+   const timeout=new Promise((_,reject)=>{
+     stop=()=>reject(canceled())
+     signal.addEventListener('abort',stop,{once:true})
+-    timer=setTimeout(()=>reject(Error('הפעלת המודל ארכה זמן רב מדי. יש לבדוק זיכרון פנוי ותמיכה ב־WASM.')),layers||threads>1?45000:90000)
+-  })
+-  const ready=model.loadModel([blob],{n_threads:threads,n_gpu_layers:layers,n_ctx:1024,n_batch:96,seed:100}).then(async()=>{
+-   check(signal)
+-   if(layers){
+-    // Device limits or shader compilation may fail only during the first decode.
+-    await model.createChatCompletion({messages:[{role:'user',content:'שלום'}],max_tokens:1,temperature:0,stream:false,abortSignal:signal})
+-   }
++    timer=setTimeout(()=>reject(Error('הפעלת המודל ארכה זמן רב מדי. יש לבדוק זיכרון פנוי ותמיכה ב־WASM.')),90000)
+   })
+-  await Promise.race([timeout,ready])
++  await Promise.race([timeout,model.loadModel([blob],{n_threads:1,n_gpu_layers:0,n_ctx:1024,n_batch:96,seed:100})])
+   check(signal)
+   engine=model
+  }catch(e){
+@@ -218,11 +165,11 @@ async function bootEngine(blob,signal,layers,threads=1){
+   throw e
+  }finally{clearTimeout(timer);signal.removeEventListener('abort',stop)}
+ }
+-function load(progress=()=>{},options={}){
++function load(progress=()=>{}){
+  if(engine)return Promise.resolve()
+  if(!boot){
+   fetchAbort=new AbortController()
+-  boot=start(progress,fetchAbort.signal,options).finally(()=>{boot=null;fetchAbort=null})
++  boot=start(progress,fetchAbort.signal).finally(()=>{boot=null;fetchAbort=null})
+  }
+  return boot
+ }
+@@ -230,41 +177,15 @@ function interrupt(){fetchAbort?.abort();active?.abort()}
+ const clean=x=>String(x).replace(/<\|/g,'‹|').replace(/<\/?think>/gu,'').trim()
+ async function buildPrompt(model,messages){
+  let sys=messages.find(m=>m.role==='system')?.content||'ענה בעברית במשפט קצר וברור.'
+- let turns=messages.filter(m=>m.role==='user'||m.role==='assistant').slice(-25)
+- while(turns[0]?.role==='assistant')turns.shift()
++ let turns=messages.filter(m=>m.role==='user'||m.role==='assistant').slice(-6)
+  for(;;){
+    const prepared=[{role:'system',content:clean(String(sys).slice(0,350))},...turns.map(m=>({role:m.role,content:clean(String(m.content).slice(-900))}))]
+    const count=(await model.tokenize(prepared.map(m=>m.content).join('\n'))).length+8*prepared.length
+    if(count<900)return prepared
+    if(turns.length<=1)throw Error('הבקשה ארוכה מדי למודל המקומי. נסו משפט קצר יותר.')
+-   turns=turns.slice(Math.max(2,turns.length-7))
++   turns=turns.slice(turns.length%2?2:1)
+  }
+ }
+-// Keep the current slot warm after a locally answered turn. Model-generated
+-// replies are already cached. Do not replace an in-flight foreground request.
+-function prefill(messages,signal){
+- if(!engine||active||signal?.aborted)return Promise.resolve(false)
+- const model=engine,controller=new AbortController()
+- active=controller
+- const stop=()=>controller.abort()
+- signal?.addEventListener('abort',stop,{once:true})
+- const job=queued.then(async()=>{
+-   check(controller.signal)
+-   const prior=messages.at(-1)?.role==='assistant'?[...messages,{role:'user',content:''}]:messages
+-   const prompt=await buildPrompt(model,prior)
+-   check(controller.signal)
+-   // Use the same chat template and token boundaries as normal generation.
+-   // The one dummy token never reaches the user or the conversation history.
+-   await model.createChatCompletion({messages:prompt,cache_prompt:true,stream:false,max_tokens:1,
+-      temperature:.25,seed:100,abortSignal:controller.signal})
+-   return !controller.signal.aborted
+- }).catch(()=>false).finally(()=>{
+-   if(active===controller)active=null
+-   signal?.removeEventListener('abort',stop)
+- })
+- queued=job
+- return job
+-}
+ function generate(messages,send,signal){
+  if(!engine)return Promise.reject(Error('המודל לא נטען'))
+  active?.abort()
+@@ -280,7 +201,7 @@ function generate(messages,send,signal){
+    try{
+     await model.createChatCompletion({
+       messages:prompt,
+-      cache_prompt:true,stream:true,max_tokens:64,temperature:.25,seed:100,abortSignal:controller.signal,
++      stream:true,max_tokens:64,temperature:.25,seed:100,abortSignal:controller.signal,
+       onData:chunk=>{
+        const delta=chunk.choices?.[0]?.delta?.content
+        if(delta&&!controller.signal.aborted)send(delta)
+@@ -303,7 +224,6 @@ async function prepare(system){
+  if(engine&&controller.signal.aborted)prepared=true
+ }
+ async function dispose(){
+- acceleration='cpu'
+  prepared=false
+  interrupt()
+  const previous=engine
+@@ -312,4 +232,4 @@ async function dispose(){
+  await queued
+  if(previous)await previous.exit()
+ }
+-globalThis.DictaModel={get threads(){return engine?.getNumThreads?.()||1},get acceleration(){return acceleration},prefill,prepare,hasCached,clearStorage,availability:available,load,generate,interrupt,dispose}
++globalThis.DictaModel={prepare,hasCached,clearStorage,availability:available,load,generate,interrupt,dispose}
+diff --git a/public/duplex.js b/public/duplex.js
+--- a/public/duplex.js
++++ b/public/duplex.js
+@@ -67,7 +67,7 @@ class Confidence {
+     return 1/(1+Math.exp(-this.o[0]));
+   }
+ }
+-const maxDelay=12480,taps=96,H=maxDelay+6*L,off=H-L;
++const maxDelay=7680,taps=96,H=maxDelay+3*L,off=H-L;
+ function energy(x,start=0,n=x.length){
+   let sum=0;for(let i=start;i<start+n;i++)sum+=x[i]*x[i];return sum;
+ }
+@@ -95,7 +95,6 @@ globalThis.Duplex=class Duplex {
+   }
+   reset(){
+     this.far=A(H);this.rough=A(H/4);this.near=A(L/4);this.coeff=A(taps);
+-    this.echoes=[];this.maybeDelay=-1;this.maybeAt=0;
+     this.lag=-1;this.lagScore=0;this.missing=true;this.age=0;
+     this.vote=0;this.hold=0;this.latch=false;this.idle=0;this.gain=1;
+     this.noise=1e-7;this.tail=0;this.wasPlaying=false;this.ticks=0;this.leak=.10;this.locked=0;this.tone=0;
+@@ -103,61 +102,18 @@ globalThis.Duplex=class Duplex {
+   reference(x){
+     if(!x||x.length!==L)throw Error('Reference requires 480 float samples');
+     this.far.copyWithin(0,L);this.far.set(x,off);this.missing=false;
+-    if(energy(x)>1e-6)this.tail=31;
++    if(energy(x)>1e-6)this.tail=20;
+     else if(this.tail>0)this.tail--;
+   }
+-  // Estimate sparse, delayed wall reflections from the residual without running
+-  // a long dense adaptive filter on every sample. Require independent evidence
+-  // on repeated frames before retaining a secondary path.
+-  _reflect(clean,en,err){
+-    if(this.echoes.length>=2||this.ticks%3||this.lag<0||this.lagScore<.54||err<.003*en||err<.00001)return;
+-    const ref=this.far,a=this.rough,b=this.near;
+-    coarse(ref,a);coarse(clean,b);
+-    const n=b.length,origin=off/4,bb=energy(b)+EPS;
+-    let best=0,pos=0;
+-    const begin=origin-Math.ceil((this.lag+taps)/4),end=begin-432;
+-    let aa=energy(a,begin,n)+EPS;
+-    for(let j=begin;j>=end;j--){
+-      let dot=0
+-      for(let k=0;k<n;k+=4)dot+=a[j+k]*b[k]+a[j+k+1]*b[k+1]+a[j+k+2]*b[k+2]+a[j+k+3]*b[k+3];
+-      const v=dot*dot/(Math.max(aa,EPS)*bb);
+-      if(v>best&&aa>.001){best=v;pos=4*(origin-j)}
+-      aa+=a[j-1]*a[j-1]-a[j+n-1]*a[j+n-1];
+-    }
+-    if(best<.19)return;
+-    let delay=0,peak=0
+-    for(let k=Math.max(this.lag+taps,pos-6);k<=pos+6;k++){
+-      const s=score(ref,clean,k)
+-      if(s>peak){peak=s;delay=k}
+-    }
+-    if(peak<.48||this.echoes.some(e=>Math.abs(e.delay-delay)<8))return;
+-    if(Math.abs(this.maybeDelay-delay)>1||this.ticks-this.maybeAt>18){
+-      this.maybeDelay=delay;this.maybeAt=this.ticks;return;
+-    }
+-    let cross=0,power=EPS;
+-    for(let i=0;i<L;i++){const a=ref[off+i-delay];cross+=clean[i]*a;power+=a*a}
+-    if(power>.002&&Math.abs(cross/power)<.9) this.echoes.push({delay,g:cross/power});
+-    this.maybeDelay=-1;
+-  }
+   _align(mic,en){
+     const ref=this.far,old=this.lag;
+     let current=old<0?0:score(ref,mic,old);
+     this.lagScore=current;
+-    // Correct small sample offsets before discarding an otherwise valid
+-    // echo path. One sample still matters for consonants and transients.
+-    if(old>=0&&current<.67){
+-      let peak=current,pos=-1;
+-      for(let k=Math.max(0,old-2);k<=Math.min(maxDelay,old+2);k++){
+-        const s=score(ref,mic,k)
+-        if(s>peak){peak=s;pos=k}
+-      }
+-      if(peak>.66&&peak>current+.14){this._lock(mic,ref,pos,peak);return}
+-    }
+     if(current>.5){this.age=0;return}
+     this.age++;
+-    // Delay search over 520 ms. Coarse, whitened, decimated normalized
++    // Delay search over 320 ms. Coarse, whitened, decimated normalized
+     // correlation then a sample-accurate refinement at the strongest peak.
+-    if(en<2e-5||(old<0&&this.ticks%2===0&&en<.008)||(old>=0&&this.locked>2&&this.age<3&&this.ticks%4))return;
++    if(en<2e-5||(old<0&&this.ticks%2===0)||(old>=0&&this.age<3&&this.ticks%4))return;
+     const a=this.rough,b=this.near;
+     coarse(ref,a);coarse(mic,b);
+     const n=b.length,start=off/4;
+@@ -176,17 +132,14 @@ globalThis.Duplex=class Duplex {
+       const t=score(ref,mic,k);
+       if(t>confidence){pos=k;confidence=t}
+     }
+-    if(pos>=0&&confidence>(old>=0&&this.locked>4 ? .70 : .46)&&confidence>current+.11){
+-      this._lock(mic,ref,pos,confidence);
++    if(pos>=0&&confidence>.43&&confidence>current+.11){
++      this.leak=.10;this.locked=0;this.lag=pos;this.lagScore=confidence;this.age=0;
++      this.coeff.fill(0);
++      let dot=0,pow=EPS;
++      for(let i=0;i<L;i++){const a=ref[off+i-pos];pow+=a*a;dot+=mic[i]*a}
++      this.coeff[0]=Math.min(3,Math.max(-3,dot/pow));
+     }
+   }
+-  _lock(mic,ref,pos,confidence){
+-    this.leak=.10;this.locked=0;this.echoes=[];this.maybeDelay=-1;this.lag=pos;this.lagScore=confidence;this.age=0;
+-    this.coeff.fill(0);
+-    let dot=0,pow=EPS;
+-    for(let i=0;i<L;i++){const a=ref[off+i-pos];pow+=a*a;dot+=mic[i]*a}
+-    this.coeff[0]=Math.min(3,Math.max(-3,dot/pow));
+-  }
+   process(mic,playing=false){
+     if(!mic||mic.length!==L)throw Error('Mic requires 480 float samples');
+     if(this.missing){this.far.copyWithin(0,L);this.far.fill(0,off);this.tail=Math.max(0,this.tail-1)}
+@@ -198,41 +151,31 @@ globalThis.Duplex=class Duplex {
+     if(this.lag>=0&&this.tail>0&&en>1e-9){
+       const ref=this.far,c=this.coeff,start=off-this.lag;
+       let power=energy(ref,start-taps,taps);
+-      const step=(this.locked>4?.04:.24)*CLAMP((this.lagScore-.33)/.5);
++      const step=.32*CLAMP((this.lagScore-.29)/.51);
+       let err=0,estimate=0,agreement=0;
+       for(let i=0;i<L;i++){
+         const j=start+i;
+         power+=ref[j]*ref[j]-ref[j-taps]*ref[j-taps];
+         let prediction=0;
+         for(let k=0;k<taps;k++)prediction+=ref[j-k]*c[k];
+-        let aux=0;
+-        for(let k=0;k<this.echoes.length;k++){
+-          const e=this.echoes[k],v=ref[off+i-e.delay]
+-          prediction+=v*e.g;aux+=v*v
+-        }
+         const residual=mic[i]-prediction;
+         if(step&&power>.00001){
+-          const change=step*residual/(.0005+power+aux);
++          const change=step*residual/(.0005+power);
+           for(let k=0;k<taps;k++)c[k]+=ref[j-k]*change;
+-          for(let k=0;k<this.echoes.length;k++){
+-            const e=this.echoes[k]
+-            e.g+=ref[off+i-e.delay]*change;
+-          }
+         }
+         clean[i]=residual;err+=residual*residual;
+         estimate+=prediction*prediction;agreement+=mic[i]*prediction;
+       }
+-      this._reflect(clean,en,err);
+       const corr=agreement/Math.sqrt(en*estimate+EPS);
+-      if(err>1.08*en){clean.set(mic);if(this.age>(this.hold>0?35:5)){this.lag=-1;this.coeff.fill(0)}}
++      if(err>1.08*en){clean.set(mic);if(this.age>5){this.lag=-1;this.coeff.fill(0)}}
+       else echo=CLAMP(Math.max(this.lagScore*.94,corr));
+       // Decrease the masking threshold after prolonged strong cancellation.
+       // Previously quiet residuals growing quickly suggest near-end activity.
+       if(corr>.74){
+         const ratio=err/(en+EPS);
+         this.locked++;
+-        if(this.locked>6&&this.leak<.035)
+-          extra=CLAMP((ratio-2.8*this.leak-.028)/.105);
++        if(this.locked>7&&this.leak<.035)
++          extra=CLAMP((ratio-3.3*this.leak-.052)/.15);
+         this.leak+=(ratio-this.leak)*(ratio<this.leak?.2:.04);
+         this.leak=Math.min(.2,Math.max(.005,this.leak));
+       }
+diff --git a/public/style.css b/public/style.css
+--- a/public/style.css
++++ b/public/style.css
+@@ -162,4 +162,3 @@ select{appearance:none;padding-left:30px;background-image:linear-gradient(45deg,
+ #checkVoice label,#customAudio{display:block;width:100%;margin-top:9px}
+ #checkVoice select{width:100%;max-width:100%;font-size:16px;margin-bottom:9px}
+ #customAudio::file-selector-button{color:white;background:#232534;border:1px solid #ffffff26;border-radius:16px;padding:7px 15px}
+-#trialLink{display:inline-block;padding:5px 0;color:var(--ice);font-size:14px;text-underline-offset:4px}
+diff --git a/public/sw.js b/public/sw.js
+--- a/public/sw.js
++++ b/public/sw.js
+@@ -1,9 +1,9 @@
+-const CACHE='genie-web-r9'
++const CACHE='genie-web-r7'
+ const root=self.registration.scope
+ const url=p=>new URL(p,root).href
+ self.addEventListener('install',e=>e.waitUntil(self.skipWaiting()))
+ self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
+-const shell=['','trial.html','trial.js','reference.js','trial/trace.json','trial/stream.mp3','trial/1.wav','trial/2.wav','trial/3.wav','trial/4.wav','trial/5.wav','trial/6.wav','he/japan-qa.mp3','conversation.js','knowledge.js','call-ui.js','call-mic.js','tts/genie-speak.js','blue.js','asr/genie-asr.js','local-model.js','audio.wasm','matcher.js','endpoint.js','practice.js','mic-worklet.js','hints.js','lab.js','pcm.js','he.json','style.css','app.js','sound.js','bank.json','pwa.js','duplex.js','replay.js','manifest.webmanifest','mark.svg','icon192.png','icon512.png']
++const shell=['','conversation.js','call-ui.js','call-mic.js','tts/genie-speak.js','blue.js','asr/genie-asr.js','local-model.js','audio.wasm','matcher.js','endpoint.js','practice.js','mic-worklet.js','hints.js','lab.js','pcm.js','he.json','style.css','app.js','sound.js','bank.json','pwa.js','duplex.js','replay.js','manifest.webmanifest','mark.svg','icon192.png','icon512.png']
+ const allowed=p=>p.startsWith(root)&&(/^(bank|demo|he)\/[a-zA-Z0-9-]+\.mp3$/.test(p.slice(root.length))||shell.includes(p.slice(root.length))||p===url('index.html'))
+ async function getFile(c,path){
+  const u=url(path)
+diff --git a/public/tts/genie-speak.js b/public/tts/genie-speak.js
+--- a/public/tts/genie-speak.js
++++ b/public/tts/genie-speak.js
+@@ -4,15 +4,6 @@
+  const path=new URL('./worker.js',document.currentScript?.src||new URL('tts/genie-speak.js',location.href))
+  let worker,loading,loaded=false,seq=0
+  const jobs=new Map()
+- // Same-origin module workers inherit isolation from a local bootstrap,
+- // including hosts that do not set COEP on static JavaScript responses.
+- function spawn(url,options){
+-   if(!globalThis.crossOriginIsolated||typeof window==='undefined'||!globalThis.location)return new Worker(url,options)
+-   if(url.origin!==location.origin)throw Error('Unexpected module origin')
+-   const boot=URL.createObjectURL(new Blob(['import '+JSON.stringify(url.href)],{type:'text/javascript'}))
+-   try{return new Worker(boot,options)}
+-   finally{setTimeout(()=>URL.revokeObjectURL(boot),5000)}
+- }
+  function stop(reason){
+    const w=worker;worker=undefined;loading=undefined;loaded=false
+    if(w){w.onmessage=w.onerror=w.onmessageerror=null;w.terminate()}
+@@ -33,7 +24,7 @@
+  async function load(progress=()=>{}){
+    if(loaded)return true
+    if(loading)return loading
+-   const w=worker=spawn(path,{type:'module',name:'genie-noa'})
++   const w=worker=new Worker(path,{type:'module',name:'genie-noa'})
+    w.onerror=w.onmessageerror=()=>{if(w===worker)stop(Error('טעינת מנוע הקול נכשלה'))}
+    w.onmessage=({data})=>{
+      if(w!==worker)return
+diff --git a/public/tts/voice.js b/public/tts/voice.js
+--- a/public/tts/voice.js
++++ b/public/tts/voice.js
+@@ -20,31 +20,12 @@ function prepare(input){
+  .replace(/[A-Za-z]+/g,s=>' '+(abbrev[s.toLowerCase()]??[...s.toLowerCase()].map(k=>letters[k.charCodeAt(0)-97]).join(' '))+' ')
+  .replace(/[^\u0591-\u05C7א-ת'".,:;?! ]+/gu,' ').replace(/\s+/g,' ').replace(/([.!?]){2,}/g,'$1').trim()
+ }
+-// Israeli pronunciations for isolated place names. Do not change ordinary
+-// sentences in which an identical spelling can be a verb or a personal name.
+-const citySounds=new Map(Object.entries({
+- 'בייג׳ינג':'bejdʒˈinɡ','סיאול':'seʔˈul','טאיפיי':'tajpˈej','דלהי':'dˈelhi','קטמנדו':'katmandˈu',
+- 'דאקה':'dˈaka','איסלמבאד':'ʔislamabˈad','האנוי':'hanˈoj','בנגקוק':'banɡkˈok','מנילה':'manˈila',
+- 'קנברה':'kˈanbeʁa','ולינגטון':'wˈelinɡton','ברזיליה':'bʁazˈilja','בואנוס':'bwˈenos','איירס':'ʔˈajʁes',
+- 'בוגוטה':'boɡotˈa','מונטווידאו':'montevidˈeo','קראקס':'kaʁˈakas','קיטו':'kˈito','דומינגו':'domˈinɡo',
+- 'דבלין':'dˈablin','רומא':'ʁˈoma','ליסבון':'lisbˈon','בריסל':'bʁˈisel','וינה':'vˈina','ברן':'bˈeʁn',
+- 'קופנהגן':'kopenhˈaɡen','הלסינקי':'helsˈinki','אתונה':'ʔatˈuna','ניקוסיה':'nikˈosja','ורשה':'vˈaʁʃa',
+- 'פראג':'pʁˈaɡ','ברטיסלבה':'bʁatʔislˈava','בודפשט':'budapˈeʃt','בוקרשט':'bukaʁˈeʃt','זאגרב':'zˈaɡʁeb',
+- 'טירנה':'tiʁˈana','סקופיה':'skˈopje','קייב':'kˈijev','מינסק':'mˈinsk','מוסקבה':'moskvˈa',
+- 'טביליסי':'tbilˈisi','ירוואן':'jeʁevˈan','טשקנט':'taʃkˈent','אסטנה':'ʔastanˈa','ביירות':'bejʁˈut',
+- 'טהראן':'teheʁˈan','ריאד':'ʁijˈad','דוחה':'dˈoχa','כווית':'kuwˈejt','אבוג׳ה':'ʔabˈudʒa',
+- 'קמפלה':'kampˈala','קיגאלי':'kiɡˈali','הרארה':'haʁˈaʁe','לוסקה':'lusˈaka'
+-}))
+ export async function phonetics(session,text){
+  const plain=prepare(text)
+  const fixes=new Map()
+- const short=text.replace(/[.!?]+$/,'').trim()
+- const place=short.includes(' — ')?short.split(' — ').at(-1):short.startsWith('בירת ')&&short.includes(' היא ')?short.split(' היא ').at(-1):short
+- const names=citySounds.has(place)||['ניו דלהי','בואנוס איירס','סנטו דומינגו','כווית סיטי'].includes(place)?new Set(place.split(' ')):null
+  let clean=''
+- for(const part of plain.split(/([א-ת\u0591-\u05C7]+(?:'[א-ת]+)?)/)){
+-   const fixed=part.replaceAll(String.fromCharCode(39),'׳')
+-   const override=map.forms[part]||(names?.has(fixed)&&citySounds.get(fixed))
++ for(const part of plain.split(/([א-ת\u0591-\u05C7]+)/)){
++   const override=map.forms[part]
+    const word=part.replace(/[\u0591-\u05C7]/g,'')
+    if(override)fixes.set(clean.length,{length:word.length,ipa:override})
+    clean+=word
+diff --git a/studio.html b/studio.html
+--- a/studio.html
++++ b/studio.html
+@@ -19,18 +19,16 @@
+  </div>
+  <button id="resumeSpeaker" hidden>הפעלת השמע</button>
+  <div id="callMeta" role="status"></div>
+- <div class="fine" id="loadingLanguage"></div><p id="liveNote"></p>
+- <div id="liveStats" class="fine" dir="rtl" hidden></div>
++ <p id="liveNote"></p>
+  <div id="typedAsk" hidden>
+   <form id="liveForm"><input id="liveDraft" maxlength="400" autocomplete="off" dir="auto" placeholder="אפשר גם להקליד הודעה…" aria-label="הודעה ל־Genie"><button type="submit">שליחה</button></form>
+   <button id="voiceAgain" hidden>הפעלת המיקרופון</button>
+  </div>
+  <button id="tryTyped" class="textLink">שיחה בהקלדה בלי מיקרופון</button>
+- <a id="trialLink" href="./trial.html">האזנה לבדיקה וביצוע ניסוי במכשיר ←</a>
+  <details id="checkVoice">
+   <summary>בדיקת שמע ללא מיקרופון</summary>
+   <p class="fine">בחרו שאלה מוקלטת או קובץ משלכם. אותו מנוע יזהה את הדיבור וייצור תשובה חדשה. בהפעלה הראשונה יורדים המודלים במכשיר. אפשר גם לבדוק תמלול בלבד.</p>
+-  <select id="fixture" aria-label="שאלה לבדיקה"><option value="japan-qa">מה העיר בירה של יפן?</option><option value="ctx2-m">אתה רוצה קפה?</option><option value="keys-noa-f">איפה שמת את המפתחות?</option><option value="here-adam-m">אצלך או אצלי?</option></select>
++  <select id="fixture" aria-label="שאלה לבדיקה"><option value="ctx2-m">אתה רוצה קפה?</option><option value="keys-noa-f">איפה שמת את המפתחות?</option><option value="here-adam-m">אצלך או אצלי?</option></select>
+   <button class="pill" id="runFixture">בדיקת שאלה</button>
+   <label class="fine">או קובץ שמע עד 15 שניות<input type="file" accept="audio/*" id="customAudio"></label>
+  </details>
+@@ -63,10 +61,9 @@
+  <div id="liveSet">
+  <label for="connectTo">מנוע שיחה</label>
+  <select id="connectTo">
+-  <option value="dicta">עברית · DictaLM Q4</option>
+-  <option value="phone">נייד · DictaLM Q3</option>
+-  <option value="cpu">חסכוני · Qwen 0.6B</option>
+-  <option value="gpu">חסכוני · WebGPU</option>
++  <option value="dicta">עברית · DictaLM</option>
++  <option value="cpu">קל · WebAssembly</option>
++  <option value="gpu">במכשיר · WebGPU</option>
+   <option value="listen">תמלול בלבד · במכשיר</option>
+   <option value="openai">GPT-Live-1.1 · OpenAI</option>
+  </select>
+@@ -136,7 +133,7 @@
+ </section>
+ </main>
+ <div id="toast" role="alert" hidden></div>
+-<footer><span>Genie Live 3.2 · קולות סינתטיים</span><button id="help">איך זה עובד?</button></footer>
+-<dialog id="info"><button id="close" aria-label="סגירה">×</button><h2>Genie Live</h2><p>בחרו ״שיחה״ ולחצו על הכפתור שמתחת לעיגול. לשיחה במכשיר מומלץ לבחור ב־DictaLM ובקול נועה. אם אין די זיכרון, בחרו במנוע החסכוני. לחצו על ״בדיקת שמע ללא מיקרופון״ כדי לשלוח שאלה מוקלטת. כדאי להתנסות עם אוזניות.</p><p>הורדת המודלים במצב מכשיר היא מ־Hugging Face. זיהוי הדיבור והתשובות מעובדים במכשיר. שירות הקול של מערכת ההפעלה עשוי לעבד טקסט ברשת. בשיחה דרך OpenAI הקול עובר ישירות ל־OpenAI והשימוש מחויב בחשבון ה־API. השיחה מסתיימת ביציאה מהמסך.</p><p>פרטי המודלים והרישיונות · <a href="/dicta/CREDITS.txt" target="_blank" rel="noopener">DictaLM</a> · <a href="/tts/CREDITS.txt" target="_blank" rel="noopener">נועה</a> · <a href="/asr/CREDITS.txt" target="_blank" rel="noopener">עברית</a> · <a href="/cpu/CREDITS.txt" target="_blank" rel="noopener">WebAssembly</a> · <a href="/vendor/webllm/CREDITS.txt" target="_blank" rel="noopener">WebGPU</a></p><p>להתקנה באייפון פותחים ב־Safari ובוחרים בשיתוף ואז ״הוספה למסך הבית״. ב־Chrome בוחרים ״התקנת אפליקציה״ בתפריט, אם האפשרות זמינה.</p><button class="pill" id="cache">שמירת כל הקולות להאזנה בלי רשת · 16MB</button><p id="cached" role="status"></p><button id="forget">מחיקת מטמון האולפן</button><p>באולפן יש 315 הקלטות שנוצרו מראש. בכל קול יש שלוש קריאות לכל משפט. המחוון משנה מיד את קצב ההשמעה ואת גוון הצליל בעדינות. בתחילת המשפט הבא נבחר גם הביצוע הקרוב לעוצמה הרצויה. במצב דינמי המחוון קובע את התקרה. בשיחה במכשיר בחירת ההבעה משפיעה על קצב וגובה הקול בהתאם לתמיכה של מערכת ההפעלה. במצב ידני הוא קובע את העוצמה.</p><p>בלשונית דיבור ניתן להקריא טקסט חופשי ולהכתיב לפי תמיכת המכשיר. בשיחה מקומית המיקרופון נשאר פעיל בזמן התשובה. לבחירה בתמלול בלי מענה בחרו במצב ״תמלול בלבד״. בעת דיבור, המערכת מנסה להבחין בין הד, אישור קצר וקטיעה לפי התמלול. עוצמת ההבעה משפיעה על כל מקטע חדש שנוצר. משפט שכבר הוכן עשוי להישמע לפני שינוי הקול.</p><p>השיחה המקומית משתמשת במודל קטן. ייתכנו עיכובים, טעויות בתמלול ובתוכן, וזיהוי שגוי של רעש. במכשיר, Genie נעזר בחישוב, בזיכרון השיחה ובמאגר גאוגרפי מקומי לשאלות פשוטות. שאר השאלות מועברות למודל השפה. התמלול כולל גם טקסט שנוצר וייתכן שעוד לא הושמע. הוא נשאר בזיכרון העמוד עד לניקוי או לסגירה. אין הקלטה קבועה של המיקרופון.</p><p dir="ltr">BlueV3 by Maxim Melichov · RenikudPlus · Supertonic 3. Original synthetic readings with modified prosody and timing using styles derived from LibriTTS-R (Koizumi et al., 2023) and LibriTTS (Zen et al., 2019), CC BY 4.0. Hebrew ASR by Yakov Kolani, CC BY 4.0. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">License</a></p></dialog>
++<footer><span>Genie Live 3.1 · קולות סינתטיים</span><button id="help">איך זה עובד?</button></footer>
++<dialog id="info"><button id="close" aria-label="סגירה">×</button><h2>Genie Live</h2><p>בחרו ״שיחה״ ולחצו על הכפתור שמתחת לעיגול. לשיחה במכשיר מומלץ לבחור ב־DictaLM ובקול נועה. אם אין די זיכרון, בחרו במנוע הקל. לחצו על ״בדיקת שמע ללא מיקרופון״ כדי לשלוח שאלה מוקלטת. כדאי להתנסות עם אוזניות.</p><p>הורדת המודלים במצב מכשיר היא מ־Hugging Face. זיהוי הדיבור והתשובות מעובדים במכשיר. שירות הקול של מערכת ההפעלה עשוי לעבד טקסט ברשת. בשיחה דרך OpenAI הקול עובר ישירות ל־OpenAI והשימוש מחויב בחשבון ה־API. השיחה מסתיימת ביציאה מהמסך.</p><p>פרטי המודלים והרישיונות · <a href="/dicta/CREDITS.txt" target="_blank" rel="noopener">DictaLM</a> · <a href="/tts/CREDITS.txt" target="_blank" rel="noopener">נועה</a> · <a href="/asr/CREDITS.txt" target="_blank" rel="noopener">עברית</a> · <a href="/cpu/CREDITS.txt" target="_blank" rel="noopener">WebAssembly</a> · <a href="/vendor/webllm/CREDITS.txt" target="_blank" rel="noopener">WebGPU</a></p><p>להתקנה באייפון פותחים ב־Safari ובוחרים בשיתוף ואז ״הוספה למסך הבית״. ב־Chrome בוחרים ״התקנת אפליקציה״ בתפריט, אם האפשרות זמינה.</p><button class="pill" id="cache">שמירת כל הקולות להאזנה בלי רשת · 16MB</button><p id="cached" role="status"></p><button id="forget">מחיקת מטמון האולפן</button><p>באולפן יש 315 הקלטות שנוצרו מראש. בכל קול יש שלוש קריאות לכל משפט. המחוון משנה מיד את קצב ההשמעה ואת גוון הצליל בעדינות. בתחילת המשפט הבא נבחר גם הביצוע הקרוב לעוצמה הרצויה. במצב דינמי המחוון קובע את התקרה. בשיחה במכשיר בחירת ההבעה משפיעה על קצב וגובה הקול בהתאם לתמיכה של מערכת ההפעלה. במצב ידני הוא קובע את העוצמה.</p><p>בלשונית דיבור ניתן להקריא טקסט חופשי ולהכתיב לפי תמיכת המכשיר. בשיחה מקומית המיקרופון נשאר פעיל בזמן התשובה. לבחירה בתמלול בלי מענה בחרו במצב ״תמלול בלבד״. בעת דיבור, המערכת מנסה להבחין בין הד, אישור קצר וקטיעה לפי התמלול. עוצמת ההבעה משפיעה על כל מקטע חדש שנוצר. משפט שכבר הוכן עשוי להישמע לפני שינוי הקול.</p><p>השיחה המקומית משתמשת במודל קטן. ייתכנו עיכובים, טעויות בתמלול ובתוכן, וזיהוי שגוי של רעש. התמלול כולל גם טקסט שנוצר וייתכן שעוד לא הושמע. הוא נשאר בזיכרון העמוד עד לניקוי או לסגירה. אין הקלטה קבועה של המיקרופון.</p><p dir="ltr">BlueV3 by Maxim Melichov · RenikudPlus · Supertonic 3. Original synthetic readings with modified prosody and timing using styles derived from LibriTTS-R (Koizumi et al., 2023) and LibriTTS (Zen et al., 2019), CC BY 4.0. Hebrew ASR by Yakov Kolani, CC BY 4.0. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">License</a></p></dialog>
+ <script>const EMBED={"voices": {"noa": "נועה", "adam": "אדם", "shira": "שירה", "david": "דוד", "tamar": "תמר", "ariel": "אריאל", "emma": "אמה", "ethan": "איתן", "maya": "מאיה", "daniel": "דניאל", "lily": "לילי", "jonathan": "יונתן", "sara": "שרה", "michael": "מיכאל", "yael": "יעל"}, "levels": [6, 50, 97], "lines": ["רגע. זאת באמת את? וואו, כמה התגעגעתי!", "אתמול בלילה היה שקט מוזר בבית.", "ואז, שמעתי שלוש דפיקות בדלת.", "פתחתי את הדלת. אף אחד?", "פתאום, משהו זז לי בין הרגליים!", "בסוף, זה היה החתול של השכנים.", "הוא בא לבקש ארוחת ערב."], "curve": [0.87, 0.22, 0.94, 1.0, 0.97, 0.28, 0.57]};EMBED.demos=true;</script>
+-<script src="hints.js"></script><script src="pwa.js"></script><script src="duplex.js"></script><script src="sound.js"></script><script src="replay.js"></script><script src="app.js"></script><script src="pcm.js"></script><script src="lab.js"></script><script src="matcher.js"></script><script src="endpoint.js"></script><script src="practice.js"></script><script src="asr/genie-asr.js"></script><script src="local-model.js"></script><script src="tts/genie-speak.js"></script><script src="blue.js"></script><script src="knowledge.js"></script><script src="conversation.js"></script><script src="call-ui.js"></script></body></html>
++<script src="hints.js"></script><script src="pwa.js"></script><script src="duplex.js"></script><script src="sound.js"></script><script src="replay.js"></script><script src="app.js"></script><script src="pcm.js"></script><script src="lab.js"></script><script src="matcher.js"></script><script src="endpoint.js"></script><script src="practice.js"></script><script src="asr/genie-asr.js"></script><script src="local-model.js"></script><script src="tts/genie-speak.js"></script><script src="blue.js"></script><script src="conversation.js"></script><script src="call-ui.js"></script></body></html>
+diff --git a/tools/test_audio_answer.mjs b/tools/test_audio_answer.mjs
+--- a/tools/test_audio_answer.mjs
++++ b/tools/test_audio_answer.mjs
+@@ -7,7 +7,6 @@ import {execFileSync} from 'node:child_process'
+ import {build} from '../public/asr/core.js'
+ import {initVoice} from '../public/tts/voice.js'
+ import '../public/duplex.js'
+-import '../public/knowledge.js'
+ import '../public/conversation.js'
+ import '../public/hints.js'
+ import fs from 'node:fs'
+diff --git a/tools/test_cache.cjs b/tools/test_cache.cjs
+--- a/tools/test_cache.cjs
++++ b/tools/test_cache.cjs
+@@ -28,13 +28,13 @@ async function exercise(){
+  assert.match(done.text,/379/)
+  const cache=[...data.values()][0]
+  const entries=await cache.keys()
+- assert.equal(entries.length,422)
++ assert.equal(entries.length,409)
+  offline=true
+  for(const {url} of entries){
+    const r=await get(url);assert.equal(r.status,200)
+    const v=Buffer.from(await r.arrayBuffer());assert.ok(v.equals(body(url)),url)
+  }
+- assert((await (await get(scope+'index.html')).text()).includes('Genie Live 3.2'))
++ assert((await (await get(scope+'index.html')).text()).includes('Genie Live 3.1'))
+  const url=scope+'bank/noa-2-1.mp3'
+  for(const ver of ['current','previous']){
+   if(ver==='previous'){data.clear();data.set('genie-web-r3',cache)}
+@@ -43,6 +43,6 @@ async function exercise(){
+   assert.equal((await get(url,{Range:'bytes=8000000-'})).status,416)
+  }
+  for(const x of ['v1/upload','bank/noa-1-1.mp3?token=example','ws'])assert.equal(get(scope+x),undefined)
+- console.log('Service worker simulation, network off: 422 resources identical, shell alias, current and earlier audio ranges, 416 and route exclusions passed.')
++ console.log('Service worker simulation, network off: 409 resources identical, shell alias, current and earlier audio ranges, 416 and route exclusions passed.')
+ }
+ exercise().catch(e=>{console.error(e);process.exitCode=1})

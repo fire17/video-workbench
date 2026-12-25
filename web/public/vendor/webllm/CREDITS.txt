@@ -1,0 +1,16 @@
+WebLLM 0.2.89 · MLC AI
+https://github.com/mlc-ai/web-llm
+https://cdn.jsdelivr.net/npm/@mlc-ai/web-llm@0.2.89/lib/index.js
+The browser module is distributed unmodified under Apache 2.0. See LICENSE.txt.
+SHA-256 2655840c7eb90cd8b310a3e3394a91fae30d20012fd8274e9291d688e88325b5
+
+MLC compiled model library · MLC AI
+https://github.com/mlc-ai/binary-mlc-llm-libs
+https://raw.githubusercontent.com/mlc-ai/binary-mlc-llm-libs/main/web-llm-models/v0_2_87/base/Qwen3-0.6B-q4f16_1_cs1k-webgpu.wasm
+Distributed as qwen3.wasm without content changes under Apache 2.0. See MLC-LICENSE.txt.
+SHA-256 b277797fff1240baaba6782b7ba671834f861022b9283c93fcb4bb7c06d0373d
+
+Qwen3-0.6B by the Qwen team, Apache 2.0
+https://huggingface.co/Qwen/Qwen3-0.6B
+https://huggingface.co/mlc-ai/Qwen3-0.6B-q4f16_1-MLC/tree/8c14ce481d4c692769976ad52afea453a102df19
+Public 4-bit conversion by MLC AI. Weights are downloaded directly by the browser on first activation. Model, tokenizer and manifest requests are independent of microphone processing.

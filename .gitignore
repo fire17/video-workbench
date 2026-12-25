@@ -23,11 +23,6 @@ cookies*.txt
 *.mp3
 *.wav
 *.flac
-!web/public/bank/*.mp3
-!web/public/he/*.mp3
-!web/public/demo/*.mp3
-!web/public/trial/stream.mp3
-!web/public/trial/[1-6].wav
 private/
 recordings/
 runs/
@@ -39,3 +34,6 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
+web/public/**/*.wasm
+web/public/audio.wasm
+web/public/icon*.png

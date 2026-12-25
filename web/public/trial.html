@@ -1,0 +1,51 @@
+<!doctype html><html lang="he" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#090a0f"><title>Genie Live · מבחן שיחה</title>
+<link rel="icon" href="mark.svg"><style>
+:root{color-scheme:dark;--dim:#b2b9cc;--mint:#a0f7dc;--line:#ffffff1e}
+*{box-sizing:border-box}body{background:radial-gradient(ellipse 570px 430px at 42% 0,#25254069,transparent),#090a0f;font:17px/1.52 Arial,sans-serif;color:#f4f6ff;margin:0 auto;width:min(710px,92%);padding:24px 0 65px}
+header,nav,.row{display:flex;align-items:center;gap:10px;justify-content:space-between}header{direction:ltr;padding-bottom:15px;border-bottom:1px solid var(--line)}img{width:32px}header b{font-size:22px;letter-spacing:-.8px}header span{color:var(--mint)}
+a{color:var(--mint);text-underline-offset:4px}h1{font-size:clamp(31px,7vw,49px);margin:25px 0 4px;line-height:1.18;letter-spacing:-1px}
+p{margin:8px 0 16px;color:var(--dim)}section{margin:17px 0;background:linear-gradient(147deg,#1d1d2ad9,#111218);padding:clamp(16px,4vw,27px);border:1px solid var(--line);border-radius:25px}
+h2{font-size:22px;margin:0 0 6px}small,.note{font-size:15px;color:var(--dim)}audio{width:100%;margin:13px 0 3px}button{font:inherit;border:0;cursor:pointer;padding:11px 15px;border-radius:32px;background:var(--mint);color:#0a1517;font-weight:600}
+button:disabled{opacity:.7}#markers{display:grid;margin:5px 0 14px}
+#markers button{padding:10px 0;display:grid;grid-template-columns:50px auto max-content;gap:10px;text-align:right;align-items:baseline;font-size:16px;font-weight:500;color:#f5f6ff;background:none;border-radius:0;border-bottom:1px solid var(--line)}
+#markers button:hover,#markers button.current{color:var(--mint)}time{font:14px monospace;color:#a8adcb}#markers i{font-size:14px;color:var(--mint);font-style:normal}#trace{white-space:pre-line;color:var(--mint);font-size:16px}#trace:empty{display:none}
+#status{margin:10px 0 0}details{margin:14px 0}summary{cursor:pointer;color:var(--mint)}.warn{color:#ffd5a0}footer{padding:10px}
+</style></head>
+<body>
+<header><div class="row"><img alt="" src="mark.svg"><b>Genie <span>Live</span></b></div><a href="./" dir="rtl">חזרה לשיחה ←</a></header>
+<h1>מתי באמת שומעים תשובה?</h1>
+<p>שש פניות בעברית, כולל תיקון באמצע השיחה וקטיעה בזמן שהקול מתנגן. ההפסקות נשארו באורך המקורי.</p>
+<section>
+<h2>הקלטה מהרצת הבדיקה</h2>
+<small>הדובר בצד שמאל, התשובות בצד ימין. שני הקולות סינתטיים.</small>
+<audio id="player" controls preload="metadata" src="trial/stream.mp3"></audio>
+<div id="markers"></div><p class="note" id="metrics"></p><details><summary>תמלול ההרצה</summary><div id="asrTrace" style="white-space:pre-line;line-height:1.8"></div>
+<p class="note">כותרות הקטעים מציגות את השאלות המקוריות. כאן מופיע הטקסט שזוהה בפועל, כולל השגיאות. התשובה מוצגת לפי המשפט שהתחיל להתנגן, גם אם נקטע.</p></details>
+<nav><a href="trial/trace.json" download>יומן התזמון המלא</a><a href="trial/stream.mp3" download>הורדת MP3</a></nav>
+</section>
+<section>
+<h2>אותו ניסוי במכשיר שלך</h2>
+<p>בלי מיקרופון. המכשיר מתמלל את הדיבור, מפיק תשובות חדשות ומשמיע אותן. חלק מהפלט חוזר לקלט כהד בהשהיה של 80 אלפיות השנייה. הבדיקה מורידה כ־195 מגה־בייט בפעם הראשונה.</p>
+<button id="run">הפעלת בדיקה מקומית</button>
+<p role="status" id="status"></p><div id="trace"></div>
+</section>
+<section><h2>אותו קלט מול GPT-Live-1.1</h2>
+<p class="note" id="referenceInfo">השוואה חיה דורשת חיבור API פעיל בשרת. ההקלטה שלמעלה נוצרה עם המנועים המקומיים בלבד.</p>
+<div id="referenceControls" hidden>
+<p>שש ההקלטות הסינתטיות יישלחו ל־OpenAI בזמנים של הבדיקה המוקלטת, בלי לפתוח את המיקרופון. ייתכן שזמני התגובה יהיו שונים ושהדוברים יחפפו. התמלול החי יופיע כאן.</p>
+<label><input type="checkbox" id="agree"> מאשר לשלוח את קלט הבדיקה בלבד ולהתחיל שיחת API בתשלום. בקשת סיום תישלח כעבור 32 שניות מתחילת השיחה או בלחיצה על סיום.</label>
+<p><button disabled id="compare">הפעלת מבחן בתשלום ב־GPT-Live-1.1</button></p>
+<div style="white-space:pre-line" id="referenceText"></div></div></section>
+<details open><summary>מה הבדיקה מודדת?</summary>
+<p>בהקלטה, מנועי הזיהוי והקול ובקר השיחה רצו בזמן אמת ב־Node וב־WebAssembly. קלט ופלט השמע של המכשיר הוחלפו בזרמים של דגימות בנות 20 אלפיות השנייה. זמן התגובה נמדד מסוף דיבור הקלט עד תחילת השמע בפלט. מכשירים שונים ייתנו תוצאות שונות.</p>
+<p>בניסוי החי הדפדפן מפעיל את מערכת השמע שלו. השעון מסתמך על דגימות שחוזרות מהנגן, ללא זמן העיבוד הפיזי ברמקול. בניסוי החי מוצג גם הזמן עד למסגרת האחרונה שבה נשמע קול אחרי תחילת הקטיעה. דגימות שקטות מאוד, מתחת ל־0.4% מהטווח, אינן נספרות במדידה הזאת. הקלט עשוי להישמע שונה במיקרופון אמיתי.</p>
+<p class="warn">הניסוי בודק זיהוי, שימוש בהקשר, ידע גאוגרפי, חישוב והפסקת דיבור. הוא משתמש בכלים מקומיים. שאלות פתוחות במצב שיחה עוברות למודל שפה אחר, שעדיין עלול להיות איטי ולטעות.</p></details>
+<section>
+<h2>איפה זה עדיין נכשל?</h2>
+<p>במבחן נפרד עם 20 שאלות עובדתיות חדשות, הכלים המקומיים פתרו 7 שאלות. עם DictaLM Q4 התקבלו 12 תשובות נכונות בבדיקה מחמירה. באף אחת מחמש הבקשות הפתוחות לא התקבלה תשובה מספקת במלואה. המדידה נערכה לפני התאמת הקוד לשאלות האלה.</p>
+<p>בתשע קטיעות מתוזמנות, חציון הזמן לביטול התשובה ירד מ־2.25 שניות ל־1.08 שניות. בשבע מהן המערכת עצרה לפני שהדובר סיים. אלה ארבע הקלטות דיבור שחזרו בשלושה תנאי חדר מדומים, כולל תגובות הקשבה שנבדקו בנפרד.</p>
+<p>ב־24 הקלטות של דוברי עברית שקראו טקסט בזמן השמעת קול אחר עם הד מדומה, שיעור שגיאות המילים ירד מ־71.4% ל־36.4%. יש עדיין טעויות שמשנות את הכוונה. לא נערכה כאן השוואת איכות מול GPT-Live.</p>
+</section><footer><a href="./">לשיחה עם המודל המלא ←</a></footer>
+<script src="asr/genie-asr.js"></script><script src="tts/genie-speak.js"></script><script src="hints.js"></script><script src="knowledge.js"></script><script src="duplex.js"></script><script src="conversation.js"></script><script src="trial.js"></script><script src="reference.js"></script>
+</body></html>

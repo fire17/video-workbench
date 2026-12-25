@@ -1,0 +1,454 @@
+{
+  "turns": [
+    "מה העיר בירה של יפן?",
+    "ושל צרפת?",
+    "לא, התכוונתי לספרד.",
+    "מה עיר הבירה של קנדה, של יפן ושל צרפת?",
+    "תעצרי בבקשה.",
+    "כמה זה שבע כפול שמונה?"
+  ],
+  "rows": [
+    {
+      "role": "me",
+      "text": "מה היו בירה של יפן"
+    },
+    {
+      "role": "ai",
+      "text": "טוקיו."
+    },
+    {
+      "role": "me",
+      "text": "ושל צרפת"
+    },
+    {
+      "role": "ai",
+      "text": "פריז."
+    },
+    {
+      "role": "me",
+      "text": "לא, התכוונתי לספרד"
+    },
+    {
+      "role": "ai",
+      "text": "מדריד."
+    },
+    {
+      "role": "me",
+      "text": "מה עיר הבירה של קנדה, של יפן ושל צרפת?"
+    },
+    {
+      "role": "ai",
+      "text": "קנדה — אוטווה."
+    },
+    {
+      "role": "me",
+      "text": "תעצרי בבקשה"
+    },
+    {
+      "role": "me",
+      "text": "כמה זה שבע כפו שמונה"
+    },
+    {
+      "role": "ai",
+      "text": "חמישים ושש."
+    }
+  ],
+  "finished": true,
+  "worst": 98.99829599999794,
+  "events": [
+    {
+      "ms": 400,
+      "wall": 400,
+      "type": "input",
+      "value": "מה העיר בירה של יפן?"
+    },
+    {
+      "ms": 1820,
+      "wall": 1820,
+      "type": "inputEnd",
+      "value": 10
+    },
+    {
+      "ms": 2360,
+      "wall": 2356,
+      "type": "activity",
+      "value": "listen"
+    },
+    {
+      "ms": 2360,
+      "wall": 2357,
+      "type": "me",
+      "value": "מה היו בירה של יפן"
+    },
+    {
+      "ms": 2360,
+      "wall": 2357,
+      "type": "route",
+      "value": "capital"
+    },
+    {
+      "ms": 2360,
+      "wall": 2357,
+      "type": "activity",
+      "value": "think"
+    },
+    {
+      "ms": 2700,
+      "wall": 2694,
+      "type": "activity",
+      "value": "speak"
+    },
+    {
+      "ms": 2700,
+      "wall": 2694,
+      "type": "start"
+    },
+    {
+      "ms": 2700,
+      "wall": 2694,
+      "type": "ai",
+      "value": "טוקיו."
+    },
+    {
+      "ms": 2720,
+      "wall": 2720,
+      "type": "audible"
+    },
+    {
+      "ms": 3340,
+      "wall": 3363,
+      "type": "ended"
+    },
+    {
+      "ms": 3380,
+      "wall": 3371,
+      "type": "activity",
+      "value": "listen"
+    },
+    {
+      "ms": 3800,
+      "wall": 3800,
+      "type": "input",
+      "value": "ושל צרפת?"
+    },
+    {
+      "ms": 4760,
+      "wall": 4760,
+      "type": "inputEnd",
+      "value": 10
+    },
+    {
+      "ms": 5720,
+      "wall": 5701,
+      "type": "activity",
+      "value": "listen"
+    },
+    {
+      "ms": 5720,
+      "wall": 5701,
+      "type": "me",
+      "value": "ושל צרפת"
+    },
+    {
+      "ms": 5720,
+      "wall": 5701,
+      "type": "route",
+      "value": "capital"
+    },
+    {
+      "ms": 5720,
+      "wall": 5701,
+      "type": "activity",
+      "value": "think"
+    },
+    {
+      "ms": 5800,
+      "wall": 5784,
+      "type": "activity",
+      "value": "speak"
+    },
+    {
+      "ms": 5800,
+      "wall": 5785,
+      "type": "start"
+    },
+    {
+      "ms": 5800,
+      "wall": 5785,
+      "type": "ai",
+      "value": "פריז."
+    },
+    {
+      "ms": 5840,
+      "wall": 5840,
+      "type": "audible"
+    },
+    {
+      "ms": 6560,
+      "wall": 6560,
+      "type": "ended"
+    },
+    {
+      "ms": 6580,
+      "wall": 6560,
+      "type": "activity",
+      "value": "listen"
+    },
+    {
+      "ms": 7000,
+      "wall": 6999,
+      "type": "input",
+      "value": "לא, התכוונתי לספרד."
+    },
+    {
+      "ms": 8940,
+      "wall": 8940,
+      "type": "inputEnd",
+      "value": 5
+    },
+    {
+      "ms": 9780,
+      "wall": 9766,
+      "type": "activity",
+      "value": "listen"
+    },
+    {
+      "ms": 9780,
+      "wall": 9772,
+      "type": "me",
+      "value": "לא, התכוונתי לספרד"
+    },
+    {
+      "ms": 9780,
+      "wall": 9772,
+      "type": "route",
+      "value": "capital"
+    },
+    {
+      "ms": 9780,
+      "wall": 9772,
+      "type": "activity",
+      "value": "think"
+    },
+    {
+      "ms": 9940,
+      "wall": 9938,
+      "type": "activity",
+      "value": "speak"
+    },
+    {
+      "ms": 9940,
+      "wall": 9938,
+      "type": "start"
+    },
+    {
+      "ms": 9940,
+      "wall": 9938,
+      "type": "ai",
+      "value": "מדריד."
+    },
+    {
+      "ms": 9960,
+      "wall": 9962,
+      "type": "audible"
+    },
+    {
+      "ms": 10680,
+      "wall": 10679,
+      "type": "ended"
+    },
+    {
+      "ms": 10700,
+      "wall": 10680,
+      "type": "activity",
+      "value": "listen"
+    },
+    {
+      "ms": 11120,
+      "wall": 11120,
+      "type": "input",
+      "value": "מה עיר הבירה של קנדה, של יפן ושל צרפת?"
+    },
+    {
+      "ms": 14140,
+      "wall": 14140,
+      "type": "inputEnd",
+      "value": 14
+    },
+    {
+      "ms": 14700,
+      "wall": 14683,
+      "type": "activity",
+      "value": "listen"
+    },
+    {
+      "ms": 14700,
+      "wall": 14683,
+      "type": "me",
+      "value": "מה עיר הבירה של קנדה, של יפן ושל צרפת?"
+    },
+    {
+      "ms": 14700,
+      "wall": 14683,
+      "type": "route",
+      "value": "capital"
+    },
+    {
+      "ms": 14700,
+      "wall": 14683,
+      "type": "activity",
+      "value": "think"
+    },
+    {
+      "ms": 15100,
+      "wall": 15091,
+      "type": "activity",
+      "value": "speak"
+    },
+    {
+      "ms": 15100,
+      "wall": 15091,
+      "type": "start"
+    },
+    {
+      "ms": 15100,
+      "wall": 15091,
+      "type": "ai",
+      "value": "קנדה — אוטווה."
+    },
+    {
+      "ms": 15120,
+      "wall": 15120,
+      "type": "audible"
+    },
+    {
+      "ms": 15540,
+      "wall": 15539,
+      "type": "input",
+      "value": "תעצרי בבקשה."
+    },
+    {
+      "ms": 15640,
+      "wall": 15641,
+      "type": "gain",
+      "value": 0.22
+    },
+    {
+      "ms": 16200,
+      "wall": 16187,
+      "type": "gain",
+      "value": 1
+    },
+    {
+      "ms": 16200,
+      "wall": 16187,
+      "type": "cut"
+    },
+    {
+      "ms": 16200,
+      "wall": 16187,
+      "type": "activity",
+      "value": "listen"
+    },
+    {
+      "ms": 16720,
+      "wall": 16720,
+      "type": "inputEnd",
+      "value": 16
+    },
+    {
+      "ms": 17320,
+      "wall": 17301,
+      "type": "activity",
+      "value": "listen"
+    },
+    {
+      "ms": 17320,
+      "wall": 17301,
+      "type": "me",
+      "value": "תעצרי בבקשה"
+    },
+    {
+      "ms": 17320,
+      "wall": 17301,
+      "type": "note",
+      "value": "עצרתי. אפשר להמשיך."
+    },
+    {
+      "ms": 18520,
+      "wall": 18520,
+      "type": "input",
+      "value": "כמה זה שבע כפול שמונה?"
+    },
+    {
+      "ms": 20100,
+      "wall": 20100,
+      "type": "inputEnd",
+      "value": 8
+    },
+    {
+      "ms": 20880,
+      "wall": 20861,
+      "type": "activity",
+      "value": "listen"
+    },
+    {
+      "ms": 20880,
+      "wall": 20861,
+      "type": "me",
+      "value": "כמה זה שבע כפו שמונה"
+    },
+    {
+      "ms": 20880,
+      "wall": 20861,
+      "type": "route",
+      "value": "math"
+    },
+    {
+      "ms": 20880,
+      "wall": 20861,
+      "type": "activity",
+      "value": "think"
+    },
+    {
+      "ms": 21140,
+      "wall": 21136,
+      "type": "activity",
+      "value": "speak"
+    },
+    {
+      "ms": 21140,
+      "wall": 21136,
+      "type": "start"
+    },
+    {
+      "ms": 21140,
+      "wall": 21136,
+      "type": "ai",
+      "value": "חמישים ושש."
+    },
+    {
+      "ms": 21200,
+      "wall": 21199,
+      "type": "audible"
+    },
+    {
+      "ms": 22460,
+      "wall": 22478,
+      "type": "ended"
+    },
+    {
+      "ms": 22500,
+      "wall": 22506,
+      "type": "activity",
+      "value": "listen"
+    }
+  ],
+  "gaps": [
+    890,
+    1070,
+    1005,
+    974,
+    1088
+  ]
+}

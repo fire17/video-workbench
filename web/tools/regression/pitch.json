@@ -1,0 +1,483 @@
+{
+ "knowledgeSHA256": "9209d546d63965accbf644af5a35424f0c38d81e0a9a80ef97593c16f6a6d6d5",
+ "total": {
+  "n": 672,
+  "exact": 416,
+  "capitalQuestions": 300,
+  "capitalTerm": 274,
+  "correctCapital": 281,
+  "wrongCapital": 0,
+  "controlQuestions": 372,
+  "spuriousCapital": 0
+ },
+ "byPitch": {
+  "1": {
+   "n": 224,
+   "exact": 138,
+   "capitalQuestions": 100,
+   "capitalTerm": 91,
+   "correctCapital": 93,
+   "wrongCapital": 0,
+   "controlQuestions": 124,
+   "spuriousCapital": 0
+  },
+  "0.92": {
+   "n": 224,
+   "exact": 141,
+   "capitalQuestions": 100,
+   "capitalTerm": 91,
+   "correctCapital": 92,
+   "wrongCapital": 0,
+   "controlQuestions": 124,
+   "spuriousCapital": 0
+  },
+  "1.08": {
+   "n": 224,
+   "exact": 137,
+   "capitalQuestions": 100,
+   "capitalTerm": 92,
+   "correctCapital": 96,
+   "wrongCapital": 0,
+   "controlQuestions": 124,
+   "spuriousCapital": 0
+  }
+ },
+ "byPadding": {
+  "0": {
+   "n": 168,
+   "exact": 107,
+   "capitalQuestions": 75,
+   "capitalTerm": 68,
+   "correctCapital": 70,
+   "wrongCapital": 0,
+   "controlQuestions": 93,
+   "spuriousCapital": 0
+  },
+  "200": {
+   "n": 168,
+   "exact": 106,
+   "capitalQuestions": 75,
+   "capitalTerm": 66,
+   "correctCapital": 69,
+   "wrongCapital": 0,
+   "controlQuestions": 93,
+   "spuriousCapital": 0
+  },
+  "400": {
+   "n": 168,
+   "exact": 108,
+   "capitalQuestions": 75,
+   "capitalTerm": 71,
+   "correctCapital": 72,
+   "wrongCapital": 0,
+   "controlQuestions": 93,
+   "spuriousCapital": 0
+  },
+  "600": {
+   "n": 168,
+   "exact": 95,
+   "capitalQuestions": 75,
+   "capitalTerm": 69,
+   "correctCapital": 70,
+   "wrongCapital": 0,
+   "controlQuestions": 93,
+   "spuriousCapital": 0
+  }
+ },
+ "bySet": {
+  "0": {
+   "n": 216,
+   "exact": 134,
+   "capitalQuestions": 132,
+   "capitalTerm": 121,
+   "correctCapital": 127,
+   "wrongCapital": 0,
+   "controlQuestions": 84,
+   "spuriousCapital": 0
+  },
+  "1": {
+   "n": 144,
+   "exact": 101,
+   "capitalQuestions": 96,
+   "capitalTerm": 96,
+   "correctCapital": 96,
+   "wrongCapital": 0,
+   "controlQuestions": 48,
+   "spuriousCapital": 0
+  },
+  "2": {
+   "n": 144,
+   "exact": 93,
+   "capitalQuestions": 72,
+   "capitalTerm": 57,
+   "correctCapital": 58,
+   "wrongCapital": 0,
+   "controlQuestions": 72,
+   "spuriousCapital": 0
+  },
+  "3": {
+   "n": 168,
+   "exact": 88,
+   "capitalQuestions": 0,
+   "capitalTerm": 0,
+   "correctCapital": 0,
+   "wrongCapital": 0,
+   "controlQuestions": 168,
+   "spuriousCapital": 0
+  }
+ },
+ "delta": [
+  {
+   "delta": 200,
+   "n": 504,
+   "transcriptChanged": 102,
+   "NounGainedUnfiltered": 6,
+   "NounLostUnfiltered": 5,
+   "capitalGainUnfiltered": 4,
+   "capitalLossUnfiltered": 4,
+   "gateAttempts": 30,
+   "gateAccepted": 1,
+   "initial": {
+    "n": 504,
+    "exact": 321,
+    "capitalQuestions": 225,
+    "capitalTerm": 205,
+    "correctCapital": 211,
+    "wrongCapital": 0,
+    "controlQuestions": 279,
+    "spuriousCapital": 0
+   },
+   "filtered": {
+    "n": 504,
+    "exact": 321,
+    "capitalQuestions": 225,
+    "capitalTerm": 206,
+    "correctCapital": 212,
+    "wrongCapital": 0,
+    "controlQuestions": 279,
+    "spuriousCapital": 0
+   },
+   "replacements": [
+    [
+     "fact0",
+     1.08,
+     200,
+     "מהי רבייה של ספרד",
+     "מה עם הבירה של ספרד"
+    ]
+   ]
+  },
+  {
+   "delta": 400,
+   "n": 336,
+   "transcriptChanged": 81,
+   "NounGainedUnfiltered": 7,
+   "NounLostUnfiltered": 1,
+   "capitalGainUnfiltered": 4,
+   "capitalLossUnfiltered": 1,
+   "gateAttempts": 20,
+   "gateAccepted": 1,
+   "initial": {
+    "n": 336,
+    "exact": 213,
+    "capitalQuestions": 150,
+    "capitalTerm": 134,
+    "correctCapital": 139,
+    "wrongCapital": 0,
+    "controlQuestions": 186,
+    "spuriousCapital": 0
+   },
+   "filtered": {
+    "n": 336,
+    "exact": 213,
+    "capitalQuestions": 150,
+    "capitalTerm": 135,
+    "correctCapital": 140,
+    "wrongCapital": 0,
+    "controlQuestions": 186,
+    "spuriousCapital": 0
+   },
+   "replacements": [
+    [
+     "fact0",
+     1.08,
+     200,
+     "מהי רבייה של ספרד",
+     "מהי הבירה של ספרד"
+    ]
+   ]
+  },
+  {
+   "delta": 600,
+   "n": 168,
+   "transcriptChanged": 43,
+   "NounGainedUnfiltered": 1,
+   "NounLostUnfiltered": 0,
+   "capitalGainUnfiltered": 0,
+   "capitalLossUnfiltered": 0,
+   "gateAttempts": 9,
+   "gateAccepted": 0,
+   "initial": {
+    "n": 168,
+    "exact": 107,
+    "capitalQuestions": 75,
+    "capitalTerm": 68,
+    "correctCapital": 70,
+    "wrongCapital": 0,
+    "controlQuestions": 93,
+    "spuriousCapital": 0
+   },
+   "filtered": {
+    "n": 168,
+    "exact": 107,
+    "capitalQuestions": 75,
+    "capitalTerm": 68,
+    "correctCapital": 70,
+    "wrongCapital": 0,
+    "controlQuestions": 93,
+    "spuriousCapital": 0
+   },
+   "replacements": []
+  },
+  {
+   "delta": -200,
+   "n": 504,
+   "transcriptChanged": 102,
+   "NounGainedUnfiltered": 5,
+   "NounLostUnfiltered": 6,
+   "capitalGainUnfiltered": 4,
+   "capitalLossUnfiltered": 4,
+   "gateAttempts": 30,
+   "gateAccepted": 1,
+   "initial": {
+    "n": 504,
+    "exact": 309,
+    "capitalQuestions": 225,
+    "capitalTerm": 206,
+    "correctCapital": 211,
+    "wrongCapital": 0,
+    "controlQuestions": 279,
+    "spuriousCapital": 0
+   },
+   "filtered": {
+    "n": 504,
+    "exact": 309,
+    "capitalQuestions": 225,
+    "capitalTerm": 207,
+    "correctCapital": 212,
+    "wrongCapital": 0,
+    "controlQuestions": 279,
+    "spuriousCapital": 0
+   },
+   "replacements": [
+    [
+     "fact0",
+     1.08,
+     200,
+     "מהי רבייה של ספרד",
+     "מה עם הבירה של ספרד"
+    ]
+   ]
+  },
+  {
+   "delta": -400,
+   "n": 336,
+   "transcriptChanged": 81,
+   "NounGainedUnfiltered": 1,
+   "NounLostUnfiltered": 7,
+   "capitalGainUnfiltered": 1,
+   "capitalLossUnfiltered": 4,
+   "gateAttempts": 19,
+   "gateAccepted": 0,
+   "initial": {
+    "n": 336,
+    "exact": 203,
+    "capitalQuestions": 150,
+    "capitalTerm": 140,
+    "correctCapital": 142,
+    "wrongCapital": 0,
+    "controlQuestions": 186,
+    "spuriousCapital": 0
+   },
+   "filtered": {
+    "n": 336,
+    "exact": 203,
+    "capitalQuestions": 150,
+    "capitalTerm": 140,
+    "correctCapital": 142,
+    "wrongCapital": 0,
+    "controlQuestions": 186,
+    "spuriousCapital": 0
+   },
+   "replacements": []
+  },
+  {
+   "delta": -600,
+   "n": 168,
+   "transcriptChanged": 43,
+   "NounGainedUnfiltered": 0,
+   "NounLostUnfiltered": 1,
+   "capitalGainUnfiltered": 0,
+   "capitalLossUnfiltered": 0,
+   "gateAttempts": 9,
+   "gateAccepted": 0,
+   "initial": {
+    "n": 168,
+    "exact": 95,
+    "capitalQuestions": 75,
+    "capitalTerm": 69,
+    "correctCapital": 70,
+    "wrongCapital": 0,
+    "controlQuestions": 93,
+    "spuriousCapital": 0
+   },
+   "filtered": {
+    "n": 168,
+    "exact": 95,
+    "capitalQuestions": 75,
+    "capitalTerm": 69,
+    "correctCapital": 70,
+    "wrongCapital": 0,
+    "controlQuestions": 93,
+    "spuriousCapital": 0
+   },
+   "replacements": []
+  }
+ ],
+ "falsePositives": [],
+ "failures": [
+  [
+   "jp9",
+   0.92,
+   0,
+   "אמרו לי שאי בביבה שלי, יפן היא הקיאו אותו, זה נכון",
+   null
+  ],
+  [
+   "jp9",
+   0.92,
+   200,
+   "אמרו לי שאם הביבה שלי יפן היא הכיו אותו, זה נכון",
+   null
+  ],
+  [
+   "jp9",
+   0.92,
+   400,
+   "אמרו לי שאם הביבה שלי יפן היא הכיו אותו, זה נכון",
+   null
+  ],
+  [
+   "jp9",
+   0.92,
+   600,
+   "אמרו לי שאם הביבה שלי יפן היא הכיו אותו, זה נכון",
+   null
+  ],
+  [
+   "fact0",
+   1.08,
+   200,
+   "מהי רבייה של ספרד",
+   null
+  ],
+  [
+   "b05",
+   1,
+   0,
+   "מה ברטורוגוואי",
+   null
+  ],
+  [
+   "b05",
+   1,
+   200,
+   "מה ביראת אורוגוואי",
+   null
+  ],
+  [
+   "b05",
+   1,
+   600,
+   "מה ברטורוגוואי",
+   null
+  ],
+  [
+   "b05",
+   0.92,
+   0,
+   "מה ברטורוגוואי",
+   null
+  ],
+  [
+   "b05",
+   0.92,
+   200,
+   "מה ברטורוגוואי",
+   null
+  ],
+  [
+   "b05",
+   0.92,
+   400,
+   "מה ברטורוגוואי",
+   null
+  ],
+  [
+   "b05",
+   0.92,
+   600,
+   "מה ברטורוגוואי",
+   null
+  ],
+  [
+   "b05",
+   1.08,
+   0,
+   "מה ברטורוגוואי",
+   null
+  ],
+  [
+   "b05",
+   1.08,
+   600,
+   "מה ברטורוגוואי",
+   null
+  ],
+  [
+   "b07",
+   1,
+   0,
+   "אם כבר, מהי רבה של וייטנאם",
+   null
+  ],
+  [
+   "b07",
+   1,
+   200,
+   "אם כבר, מהי רבי אלה של וייטנאם",
+   null
+  ],
+  [
+   "b07",
+   1,
+   400,
+   "אם כבר, מהי רבי אלה של וייטנאם",
+   null
+  ],
+  [
+   "b07",
+   1,
+   600,
+   "אם כבר, מהי רבה של ויטנאם",
+   null
+  ],
+  [
+   "b07",
+   1.08,
+   200,
+   "אם כבר, מהי הבהירה של וייטנאם",
+   null
+  ]
+ ]
+}

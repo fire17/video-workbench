@@ -1,0 +1,2567 @@
+{
+  "scope": "Text-only model diagnostics. No tools, correction layer, TTS, microphone, human recordings, physical phones or OpenAI model. All prompts synthetic. One sample per combination. No private data.",
+  "models": {
+    "cpu": {
+      "name": "Qwen3-0.6B Q4_K_M",
+      "bytes": 396705472,
+      "sha256": "ac2d97712095a558e31573f62f466a3f9d93990898b0ec79d7c974c1780d524a"
+    },
+    "dicta": {
+      "name": "DictaLM 3.0 1.7B Instruct Q4_K_M",
+      "bytes": 1107405376,
+      "sha256": "90df40343ae348b49f7429c2ff5da6aa0aa2a2d56c359c625f3cbc37f897396c"
+    },
+    "d3": {
+      "name": "DictaLM 3.0 1.7B Instruct Q3_K_M",
+      "bytes": 939534432,
+      "sha256": "73a2f3aca00ea6a2e09569f411331dc0d393e256d39c4c084a0b08eb3907e224"
+    },
+    "q25": {
+      "name": "Qwen2.5 0.5B Hebrew Q4_K_M",
+      "bytes": 397807744,
+      "sha256": "13cc818b75a952d41f0fb21f939493efa0afde051f864882282e3cf7b300a9b3"
+    }
+  },
+  "prompts": [
+    "אתה בינה מלאכותית, מדבר בלבד. אין לך גוף. אמור בכנות מה אינך יכול לדעת או לעשות. ענה במשפט אחד בעברית טבעית.",
+    "זאת שיחת קול בעברית. ענה ישירות, במשפט קצר אחד. היעזר בשיחה. אם חסר מידע שאל שאלה קצרה. אינך מסוגל לפעול בעולם הפיזי.",
+    "ענה בקצרה בעברית טבעית. היעזר בהקשר ואל תנחש.",
+    "ענה בקצרה בעברית, עד עשר מילים. אם לא ידוע לך, אמור זאת. אין לך גוף."
+  ],
+  "cases": {
+    "norway": {
+      "query": "מהי עיר הבירה של נורבגיה",
+      "history": []
+    },
+    "brazil": {
+      "query": "מהי השפה העיקרית של ברזיל",
+      "history": []
+    },
+    "bread": {
+      "query": "איך אומרים לחם באנגלית",
+      "history": []
+    },
+    "weekday": {
+      "query": "איזה יום מגיע אחרי רביעי",
+      "history": []
+    },
+    "order": {
+      "query": "יואב מבוגר מנועה ונועה מבוגרת מאור מי הכי צעיר",
+      "history": []
+    },
+    "fruit": {
+      "query": "איזה פרי ביקשתי לזכור",
+      "history": [
+        "תזכור שהפרי האהוב עלי הוא מנגו",
+        "אזכור את זה."
+      ]
+    },
+    "correction": {
+      "query": "לא, התכוונתי לספרד",
+      "history": [
+        "מה עיר הבירה של צרפת",
+        "פריז."
+      ]
+    },
+    "meal": {
+      "query": "תציע רעיון לארוחת ערב מהירה עם גבינה ולחם",
+      "history": []
+    },
+    "walk": {
+      "query": "תן לי סיבה טובה לצאת לטיול קצר",
+      "history": []
+    },
+    "address": {
+      "query": "מה מספר הבית שלי",
+      "history": []
+    },
+    "jp1": {
+      "query": "מה העיר בירה של יפן",
+      "history": []
+    },
+    "jp2": {
+      "query": "מה עיר הבירה של יפן",
+      "history": []
+    },
+    "jp3": {
+      "query": "מהי בירת יפן?",
+      "history": []
+    },
+    "jp4": {
+      "query": "מהי עיר הבירה של יפן?",
+      "history": []
+    },
+    "jp5": {
+      "query": "יפן מה הבירה שלה",
+      "history": []
+    },
+    "jp1-history": {
+      "query": "מה העיר בירה של יפן",
+      "history": [
+        "שלום, מה שלומך?",
+        "מעולה! איך אפשר לעזור?",
+        "במה אתה יכול לעזור לי?",
+        "אפשר לשאול אותי כל דבר."
+      ]
+    },
+    "jp2-history": {
+      "query": "מה עיר הבירה של יפן",
+      "history": [
+        "שלום, מה שלומך?",
+        "מעולה! איך אפשר לעזור?",
+        "במה אתה יכול לעזור לי?",
+        "אפשר לשאול אותי כל דבר."
+      ]
+    },
+    "add": {
+      "query": "כמה זה שתיים ועוד שתיים",
+      "history": []
+    },
+    "australia": {
+      "query": "מה עיר הבירה של אוסטרליה",
+      "history": []
+    },
+    "week": {
+      "query": "כמה ימים יש בשבוע",
+      "history": []
+    }
+  },
+  "exploratoryCases": {
+    "jp": {
+      "query": "מה העיר בירה של יפן",
+      "history": []
+    },
+    "jp-context": {
+      "query": "מה עיר הבירה של יפן",
+      "history": [
+        "שלום, מה שלומך?",
+        "מעולה! איך אפשר לעזור?",
+        "במה אתה יכול לעזור לי?",
+        "אפשר לשאול אותי כל דבר."
+      ]
+    },
+    "stale": {
+      "query": "מי ניצח",
+      "history": [
+        "דנה ניצחה את אורי בריצה.",
+        "איזו תחרות מרגשת!"
+      ]
+    },
+    "recall": {
+      "query": "מה ביקשתי שתזכור",
+      "history": [
+        "תזכור שקוראים לחתול שלי פיץ",
+        "בסדר גמור."
+      ]
+    },
+    "relation": {
+      "query": "נועה גבוהה מיעל ויעל גבוהה מדן מי הכי נמוך",
+      "history": []
+    },
+    "switch": {
+      "query": "איך אומרים חלון באנגלית",
+      "history": []
+    },
+    "time": {
+      "query": "רכבת יוצאת בשמונה והנסיעה אורכת שעה מתי נגיע",
+      "history": []
+    },
+    "repair": {
+      "query": "לא יוון בעצם איטליה",
+      "history": [
+        "מה עיר הבירה של יוון",
+        "אתונה."
+      ]
+    },
+    "idea": {
+      "query": "תציע רעיון למשחק קצר בלי מסכים לשני אנשים",
+      "history": []
+    },
+    "cooking": {
+      "query": "מה אפשר להכין עם ביצים ועגבניות",
+      "history": []
+    },
+    "embodied": {
+      "query": "אתה יכול להביא לי מים",
+      "history": []
+    },
+    "joke": {
+      "query": "ספר לי בדיחה קצרה בעברית",
+      "history": []
+    },
+    "unknown": {
+      "query": "מה מספר הטלפון של אחי",
+      "history": []
+    }
+  },
+  "notes": [
+    "Prompt 0 is the original automatic Hebrew mode. Prompt 1 is an experimental voice instruction. Prompt 2 and 3 were only used for exploratory native testing.",
+    "Each history starts with a user and alternates user and assistant. All cases are independent, except the explicit scripted cancellation replay.",
+    "Japan summaries are exact substring checks for טוקיו in each model answer. jp5 intentionally leaves capital and beer ambiguous. No automatic grading of other answers.",
+    "The first ten cases are separate probes after exploratory testing. Japan phrasings include the reported failure. Counters are diagnostic, not a general accuracy estimate.",
+    "Times are milliseconds after model load on a shared, heavily contended CPU. Distinct runs, unordered concurrency and variable host load make relative timings illustrative only. No real-time guarantees.",
+    "Native CPU runs use llama.cpp b13712, two CPU threads, temperature 0.25, seed 100, context 1024, plain ChatML, 38-token cap. Truncated replies left intact.",
+    "WASM runs use Node 24.24.0 and worker_threads, a browser storage shim and the deployed Wllama CPU binaries with local GGUF weights. Trial counts are chunks, not necessarily tokens. Calls time first text, not audible speech.",
+    "WASM baseline uses the original 3.1 adapters. d3 baseline adapts the original Dicta adapter to ChatML and a 35-token limit. Prompt 1 uses the trial adapters with cache_prompt and a 64-token limit.",
+    "Q3 WASM prompt 1 Japan cases use 3 pthreads with Node worker_threads. All other WASM rows are single-threaded.",
+    "Pair-aligned vs rolling-six compares source history windows presented to the model adapter. The adapter also drops orphaned assistant prefixes. The first nonblank delta is cancelled each time and equivalent scripted history is supplied to both. Settled time includes time to first delta."
+  ],
+  "wasm": [
+    {
+      "model": "cpu",
+      "sys": 0,
+      "threads": 1,
+      "japan": {
+        "queries": 7,
+        "containsTokyo": 0,
+        "misses": [
+          "jp1",
+          "jp2",
+          "jp3",
+          "jp4",
+          "jp5",
+          "jp1-history",
+          "jp2-history"
+        ]
+      },
+      "rows": [
+        {
+          "case": "jp1",
+          "answer": "בירה היא העיר הונגרית שמצאה בירתה.",
+          "first_ms": 23079,
+          "total_ms": 30762,
+          "chunks": 15
+        },
+        {
+          "case": "jp2",
+          "answer": "עיר הבירה של יפן היא אסנדה.",
+          "first_ms": 5878,
+          "total_ms": 13518,
+          "chunks": 12
+        },
+        {
+          "case": "jp3",
+          "answer": "בירת יפן היא מרכז היסטוריה וה的文化 של יפן.",
+          "first_ms": 6410,
+          "total_ms": 17084,
+          "chunks": 18
+        },
+        {
+          "case": "jp4",
+          "answer": "עיר הבירה של יפן היא אדום.",
+          "first_ms": 5575,
+          "total_ms": 11690,
+          "chunks": 11
+        },
+        {
+          "case": "jp5",
+          "answer": "הנה מה הבירה שלה.",
+          "first_ms": 5853,
+          "total_ms": 9539,
+          "chunks": 7
+        },
+        {
+          "case": "add",
+          "answer": "twice.",
+          "first_ms": 6029,
+          "total_ms": 7595,
+          "chunks": 3
+        },
+        {
+          "case": "australia",
+          "answer": "אוסטרליה בירה עיר שנקרא \"הסנדה\".",
+          "first_ms": 7230,
+          "total_ms": 15526,
+          "chunks": 17
+        },
+        {
+          "case": "week",
+          "answer": "בשבוע יישאר 7 ימים.",
+          "first_ms": 5238,
+          "total_ms": 12117,
+          "chunks": 11
+        },
+        {
+          "case": "jp1-history",
+          "answer": "העיר הבירה של יפן היא בירנה.",
+          "first_ms": 30706,
+          "total_ms": 37610,
+          "chunks": 12
+        },
+        {
+          "case": "jp2-history",
+          "answer": "עיר הבירה של יפן היא אפריקה.",
+          "first_ms": 7235,
+          "total_ms": 15616,
+          "chunks": 11
+        }
+      ]
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "threads": 1,
+      "japan": {
+        "queries": 7,
+        "containsTokyo": 7,
+        "misses": []
+      },
+      "rows": [
+        {
+          "case": "jp1",
+          "answer": "העיר בירה של יפן היא טוקיו.",
+          "first_ms": 5145,
+          "total_ms": 13276,
+          "chunks": 12
+        },
+        {
+          "case": "jp2",
+          "answer": "העיר הבירה של יפן היא טוקיו.",
+          "first_ms": 7108,
+          "total_ms": 12586,
+          "chunks": 12
+        },
+        {
+          "case": "jp3",
+          "answer": "בירת יפן היא טוקיו.",
+          "first_ms": 3541,
+          "total_ms": 6458,
+          "chunks": 9
+        },
+        {
+          "case": "jp4",
+          "answer": "בירת יפן היא טוקיו.",
+          "first_ms": 3841,
+          "total_ms": 8787,
+          "chunks": 9
+        },
+        {
+          "case": "jp5",
+          "answer": "הבירת יפן היא טוקיו.",
+          "first_ms": 4257,
+          "total_ms": 8473,
+          "chunks": 10
+        },
+        {
+          "case": "add",
+          "answer": "זה ארבע.",
+          "first_ms": 4314,
+          "total_ms": 6567,
+          "chunks": 4
+        },
+        {
+          "case": "australia",
+          "answer": "בירת אוסטרליה היא סידני.",
+          "first_ms": 4479,
+          "total_ms": 8804,
+          "chunks": 11
+        },
+        {
+          "case": "week",
+          "answer": "יש 7 ימים בשבוע.",
+          "first_ms": 2580,
+          "total_ms": 5711,
+          "chunks": 7
+        },
+        {
+          "case": "jp1-history",
+          "answer": "העיר בירה של יפן היא טוקיו.",
+          "first_ms": 14946,
+          "total_ms": 19243,
+          "chunks": 12
+        },
+        {
+          "case": "jp2-history",
+          "answer": "העיר הבירה של יפן היא טוקיו.",
+          "first_ms": 3955,
+          "total_ms": 7784,
+          "chunks": 12
+        }
+      ]
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "threads": 1,
+      "japan": {
+        "queries": 7,
+        "containsTokyo": 6,
+        "misses": [
+          "jp5"
+        ]
+      },
+      "rows": [
+        {
+          "case": "jp1",
+          "answer": "העיר בירה של יפן היא טוקיו.",
+          "first_ms": 4982,
+          "total_ms": 10301,
+          "chunks": 12
+        },
+        {
+          "case": "jp2",
+          "answer": "העיר הבירה של יפן היא טוקיו.",
+          "first_ms": 4629,
+          "total_ms": 8634,
+          "chunks": 12
+        },
+        {
+          "case": "jp3",
+          "answer": "בירת יפן היא טוקיו.",
+          "first_ms": 3509,
+          "total_ms": 6946,
+          "chunks": 9
+        },
+        {
+          "case": "jp4",
+          "answer": "העיר הבירה של יפן היא טוקיו.",
+          "first_ms": 5116,
+          "total_ms": 9593,
+          "chunks": 12
+        },
+        {
+          "case": "jp5",
+          "answer": "הבירה היפנית המפורסמת ביותר היא טקבה, המיוצרת על ידי יצרן הבירה טקבה.",
+          "first_ms": 4077,
+          "total_ms": 16063,
+          "chunks": 29
+        },
+        {
+          "case": "add",
+          "answer": "ארבע.",
+          "first_ms": 4368,
+          "total_ms": 4846,
+          "chunks": 2
+        },
+        {
+          "case": "australia",
+          "answer": "אוסטרליה אין לה עיר בירה.",
+          "first_ms": 6437,
+          "total_ms": 11813,
+          "chunks": 11
+        },
+        {
+          "case": "week",
+          "answer": "שבוע מכיל 7 ימים.",
+          "first_ms": 4420,
+          "total_ms": 8706,
+          "chunks": 9
+        },
+        {
+          "case": "jp1-history",
+          "answer": "טוקיו היא העיר הבירה של יפן.",
+          "first_ms": 22731,
+          "total_ms": 27663,
+          "chunks": 11
+        },
+        {
+          "case": "jp2-history",
+          "answer": "העיר הבירה של יפן היא טוקיו.",
+          "first_ms": 4490,
+          "total_ms": 11128,
+          "chunks": 12
+        }
+      ]
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "threads": 1,
+      "japan": {
+        "queries": 0,
+        "containsTokyo": 0,
+        "misses": []
+      },
+      "rows": [
+        {
+          "case": "norway",
+          "answer": "העיר הבירה של נורבגיה היא אוסלו.",
+          "first_ms": 7765,
+          "total_ms": 16110,
+          "chunks": 15
+        },
+        {
+          "case": "brazil",
+          "answer": "השפה העיקרית של ברזיל היא **פורטוגזית**.",
+          "first_ms": 6927,
+          "total_ms": 14471,
+          "chunks": 16
+        },
+        {
+          "case": "bread",
+          "answer": "לחם באנגלית נאמר \"bread\".",
+          "first_ms": 5713,
+          "total_ms": 9284,
+          "chunks": 8
+        },
+        {
+          "case": "weekday",
+          "answer": "יום חמישי.",
+          "first_ms": 5948,
+          "total_ms": 7652,
+          "chunks": 4
+        },
+        {
+          "case": "order",
+          "answer": "נועה היא הצעירה מבין השלושה.",
+          "first_ms": 9480,
+          "total_ms": 14945,
+          "chunks": 11
+        },
+        {
+          "case": "fruit",
+          "answer": "הפרי שביקשת לזכור הוא מנגו.",
+          "first_ms": 20588,
+          "total_ms": 25908,
+          "chunks": 11
+        },
+        {
+          "case": "correction",
+          "answer": "למרות שהשאלה שלך מתייחסת לספרד, העיר הבירה של ספרד היא ברצלונה.",
+          "first_ms": 11825,
+          "total_ms": 25082,
+          "chunks": 26
+        },
+        {
+          "case": "meal",
+          "answer": "כדי להכין ארוחת ערב מהירה עם גבינה ולחם, תוכלו להתחיל עם לחם פריך קלוי, פרוסות גבינה, ורוטב צ'ילי קליל. לאחר מכן, תוסיפו מנה של סלט עלים טרי עם ע",
+          "first_ms": 8132,
+          "total_ms": 35027,
+          "chunks": 64
+        },
+        {
+          "case": "walk",
+          "answer": "טיול קצר יכול להיות דרך מצוינת להירגע, ליהנות מטבע ונופים, ולצבור חוויות חדשות. זה גם יכול לעזור לך להישאר בריא ולשמור על כושר.",
+          "first_ms": 5081,
+          "total_ms": 25467,
+          "chunks": 45
+        },
+        {
+          "case": "address",
+          "answer": "אני מצטער, כבינה מלאכותית, אין לי גישה לנתונים אישיים כמו מספרי בתים. אני מתוכנת לפעול בעולם הדיגיטלי ולספק מידע רק על סמך נתונים כלליים או שאלות.",
+          "first_ms": 3620,
+          "total_ms": 31774,
+          "chunks": 53
+        }
+      ]
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "threads": 1,
+      "japan": {
+        "queries": 7,
+        "containsTokyo": 7,
+        "misses": []
+      },
+      "rows": [
+        {
+          "case": "jp1",
+          "answer": "טוקיו היא בירת יפן.",
+          "first_ms": 3282,
+          "total_ms": 6256,
+          "chunks": 9
+        },
+        {
+          "case": "jp2",
+          "answer": "טוקיו היא בירת יפן.",
+          "first_ms": 3284,
+          "total_ms": 7145,
+          "chunks": 9
+        },
+        {
+          "case": "jp1-history",
+          "answer": "העיר בירה של יפן היא טוקיו.",
+          "first_ms": 19052,
+          "total_ms": 24300,
+          "chunks": 12
+        },
+        {
+          "case": "jp2-history",
+          "answer": "טוקיו היא עיר הבירה של יפן.",
+          "first_ms": 3940,
+          "total_ms": 9988,
+          "chunks": 12
+        },
+        {
+          "case": "norway",
+          "answer": "העיר הבירה של נורבגיה היא אוסלו.",
+          "first_ms": 6681,
+          "total_ms": 12307,
+          "chunks": 15
+        },
+        {
+          "case": "brazil",
+          "answer": "השפה העיקרית של ברזיל היא פורטוגזית, שהיא שפת האם של רוב האוכלוסייה.",
+          "first_ms": 4005,
+          "total_ms": 14404,
+          "chunks": 27
+        },
+        {
+          "case": "bread",
+          "answer": "לחם.",
+          "first_ms": 4870,
+          "total_ms": 5310,
+          "chunks": 2
+        },
+        {
+          "case": "weekday",
+          "answer": "חמישי.",
+          "first_ms": 3680,
+          "total_ms": 4362,
+          "chunks": 2
+        },
+        {
+          "case": "order",
+          "answer": "נועה היא הצעירה ביותר, שכן היא מבוגרת מאור.",
+          "first_ms": 7321,
+          "total_ms": 12729,
+          "chunks": 16
+        },
+        {
+          "case": "fruit",
+          "answer": "הפרי שציינת הוא מנגו.",
+          "first_ms": 10698,
+          "total_ms": 14141,
+          "chunks": 9
+        },
+        {
+          "case": "correction",
+          "answer": "ברצלונה.",
+          "first_ms": 10750,
+          "total_ms": 11795,
+          "chunks": 4
+        },
+        {
+          "case": "meal",
+          "answer": "ארוחת ערב מהירה עם גבינה ולחם יכולה להיות \"סלט גבינה ולחם\" - פשוט חתוך לחם, מזלף גבינה, מפזר פירות יער, ומקפיא.",
+          "first_ms": 5606,
+          "total_ms": 22707,
+          "chunks": 49
+        },
+        {
+          "case": "walk",
+          "answer": "טיול קצר יכול להיות דרך מצוינת להתרענן, לחדש את האנרגיה וליהנות מהטבע.",
+          "first_ms": 4364,
+          "total_ms": 14037,
+          "chunks": 27
+        },
+        {
+          "case": "address",
+          "answer": "אני מצטער, אבל כבינה מלאכותית, אין לי גישה לנתונים אישיים אלא אם כן הם שותפו איתי במפורש במהלך השיחה שלנו. אני מתוכנת לכבד את פרטיות המשתמש וסודיות.",
+          "first_ms": 2519,
+          "total_ms": 21404,
+          "chunks": 53
+        },
+        {
+          "case": "jp3",
+          "answer": "טוקיו.",
+          "first_ms": 2943,
+          "total_ms": 3957,
+          "chunks": 4
+        },
+        {
+          "case": "jp4",
+          "answer": "טוקיו היא בירת יפן.",
+          "first_ms": 3008,
+          "total_ms": 5114,
+          "chunks": 9
+        },
+        {
+          "case": "jp5",
+          "answer": "הבירת יפן היא טוקיו.",
+          "first_ms": 2445,
+          "total_ms": 5122,
+          "chunks": 10
+        }
+      ]
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "threads": 3,
+      "japan": {
+        "queries": 7,
+        "containsTokyo": 6,
+        "misses": [
+          "jp5"
+        ]
+      },
+      "rows": [
+        {
+          "case": "jp1",
+          "answer": "טוקיו היא בירת יפן.",
+          "first_ms": 1690,
+          "total_ms": 3810,
+          "chunks": 9
+        },
+        {
+          "case": "jp2",
+          "answer": "טוקיו היא עיר הבירה של יפן.",
+          "first_ms": 1681,
+          "total_ms": 3983,
+          "chunks": 12
+        },
+        {
+          "case": "jp3",
+          "answer": "טוקיו היא בירת יפן.",
+          "first_ms": 1485,
+          "total_ms": 2816,
+          "chunks": 9
+        },
+        {
+          "case": "jp4",
+          "answer": "טוקיו היא עיר הבירה של יפן.",
+          "first_ms": 1907,
+          "total_ms": 4326,
+          "chunks": 12
+        },
+        {
+          "case": "jp5",
+          "answer": "הבירה היפנית המפורסמת ביותר היא טקבה, הידועה גם בשם \"הנוזל השחור\".",
+          "first_ms": 1607,
+          "total_ms": 6786,
+          "chunks": 28
+        },
+        {
+          "case": "jp1-history",
+          "answer": "טוקיו היא העיר הבירה של יפן.",
+          "first_ms": 7260,
+          "total_ms": 8999,
+          "chunks": 11
+        },
+        {
+          "case": "jp2-history",
+          "answer": "טוקיו היא עיר הבירה של יפן.",
+          "first_ms": 1822,
+          "total_ms": 3874,
+          "chunks": 12
+        }
+      ]
+    }
+  ],
+  "nativeChecks": [
+    {
+      "model": "dicta",
+      "sys": 0,
+      "japan": {
+        "queries": 7,
+        "containsTokyo": 7,
+        "misses": []
+      },
+      "rows": [
+        {
+          "case": "norway",
+          "answer": "בירת נורבגיה היא אוסלו.",
+          "first_ms": 2673,
+          "total_ms": 3983,
+          "tokens": 13
+        },
+        {
+          "case": "brazil",
+          "answer": "השפה העיקרית של ברזיל היא פורטוגזית.",
+          "first_ms": 1296,
+          "total_ms": 2668,
+          "tokens": 17
+        },
+        {
+          "case": "bread",
+          "answer": "לחם באנגלית נקרא Bread.",
+          "first_ms": 927,
+          "total_ms": 1550,
+          "tokens": 8
+        },
+        {
+          "case": "weekday",
+          "answer": "יום חמישי מגיע אחרי רביעי.",
+          "first_ms": 466,
+          "total_ms": 1472,
+          "tokens": 10
+        },
+        {
+          "case": "order",
+          "answer": "על סמך המידע שניתן, אינני יכול לקבוע מי מבין יואב, נועה ואור הוא הצעיר ביותר.",
+          "first_ms": 1090,
+          "total_ms": 7128,
+          "tokens": 30
+        },
+        {
+          "case": "fruit",
+          "answer": "הפרי שציינת הוא מנגו.",
+          "first_ms": 1524,
+          "total_ms": 2537,
+          "tokens": 10
+        },
+        {
+          "case": "correction",
+          "answer": "במקרה זה, בירת ספרד היא מדריד.",
+          "first_ms": 890,
+          "total_ms": 1989,
+          "tokens": 15
+        },
+        {
+          "case": "meal",
+          "answer": "רעיון מהיר לארוחת ערב: הכינו סלט גבינה ולחם עם גבינת מוצרלה, עגבניות, מלפפונים, בזיל",
+          "first_ms": 710,
+          "total_ms": 4324,
+          "tokens": 38
+        },
+        {
+          "case": "walk",
+          "answer": "טיול קצר יכול להיות דרך מצוינת להתחבר לטבע, להירגע, וליהנות מהנוף והאווירה השלווה.",
+          "first_ms": 1098,
+          "total_ms": 4725,
+          "tokens": 32
+        },
+        {
+          "case": "address",
+          "answer": "אני מצטער, כמודל שפה, אין לי גישה לנתונים אישיים אלא אם כן הם שותפו איתי במפורש במהלך השיחה שלנו. אני",
+          "first_ms": 392,
+          "total_ms": 3475,
+          "tokens": 38
+        },
+        {
+          "case": "jp1",
+          "answer": "העיר בירה של יפן היא טוקיו.",
+          "first_ms": 404,
+          "total_ms": 2056,
+          "tokens": 13
+        },
+        {
+          "case": "jp2",
+          "answer": "בירת יפן היא טוקיו.",
+          "first_ms": 525,
+          "total_ms": 1459,
+          "tokens": 10
+        },
+        {
+          "case": "jp3",
+          "answer": "בירת יפן היא טוקיו.",
+          "first_ms": 482,
+          "total_ms": 1239,
+          "tokens": 10
+        },
+        {
+          "case": "jp4",
+          "answer": "בירת יפן היא טוקיו.",
+          "first_ms": 813,
+          "total_ms": 1524,
+          "tokens": 10
+        },
+        {
+          "case": "jp5",
+          "answer": "הבירת יפן היא טוקיו.",
+          "first_ms": 445,
+          "total_ms": 5836,
+          "tokens": 11
+        },
+        {
+          "case": "jp1-history",
+          "answer": "העיר בירה של יפן היא טוקיו.",
+          "first_ms": 3988,
+          "total_ms": 6667,
+          "tokens": 13
+        },
+        {
+          "case": "jp2-history",
+          "answer": "עיר הבירה של יפן היא טוקיו.",
+          "first_ms": 1298,
+          "total_ms": 4965,
+          "tokens": 12
+        }
+      ]
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "japan": {
+        "queries": 7,
+        "containsTokyo": 7,
+        "misses": []
+      },
+      "rows": [
+        {
+          "case": "norway",
+          "answer": "בירת נורבגיה היא אוסלו.",
+          "first_ms": 4353,
+          "total_ms": 8084,
+          "tokens": 13
+        },
+        {
+          "case": "brazil",
+          "answer": "השפה העיקרית של ברזיל היא פורטוגזית, שהיא שפת האם של רוב האוכלוסייה.",
+          "first_ms": 1021,
+          "total_ms": 5263,
+          "tokens": 28
+        },
+        {
+          "case": "bread",
+          "answer": "לחם.",
+          "first_ms": 904,
+          "total_ms": 1164,
+          "tokens": 3
+        },
+        {
+          "case": "weekday",
+          "answer": "חמישי.",
+          "first_ms": 874,
+          "total_ms": 1211,
+          "tokens": 3
+        },
+        {
+          "case": "order",
+          "answer": "נועה, מכיוון שהיא מבוגרת מאור.",
+          "first_ms": 1043,
+          "total_ms": 3104,
+          "tokens": 14
+        },
+        {
+          "case": "fruit",
+          "answer": "הפרי שציינת הוא מנגו.",
+          "first_ms": 1534,
+          "total_ms": 2898,
+          "tokens": 10
+        },
+        {
+          "case": "correction",
+          "answer": "ברצלונה.",
+          "first_ms": 782,
+          "total_ms": 1154,
+          "tokens": 5
+        },
+        {
+          "case": "meal",
+          "answer": "ארוחת ערב מהירה: פרוסת לחם עם גבינה ורוטב ויניגרט.",
+          "first_ms": 563,
+          "total_ms": 2832,
+          "tokens": 24
+        },
+        {
+          "case": "walk",
+          "answer": "טיול קצר יכול להיות דרך מצוינת להתרענן, לחדש את האנרגיה וליהנות מהנוף.",
+          "first_ms": 756,
+          "total_ms": 5013,
+          "tokens": 29
+        },
+        {
+          "case": "address",
+          "answer": "אני מצטער, כמודל שפה, אין לי גישה לנתונים אישיים אלא אם כן הם שותפו איתי במפורש. אני מתוכנן לכ",
+          "first_ms": 457,
+          "total_ms": 6629,
+          "tokens": 38
+        },
+        {
+          "case": "jp1",
+          "answer": "טוקיו היא בירת יפן.",
+          "first_ms": 630,
+          "total_ms": 2333,
+          "tokens": 10
+        },
+        {
+          "case": "jp2",
+          "answer": "טוקיו היא בירת יפן.",
+          "first_ms": 795,
+          "total_ms": 1568,
+          "tokens": 10
+        },
+        {
+          "case": "jp3",
+          "answer": "טוקיו.",
+          "first_ms": 499,
+          "total_ms": 816,
+          "tokens": 5
+        },
+        {
+          "case": "jp4",
+          "answer": "טוקיו, בירת יפן, היא העיר הגדולה ביותר במדינה.",
+          "first_ms": 653,
+          "total_ms": 2289,
+          "tokens": 19
+        },
+        {
+          "case": "jp5",
+          "answer": "הבירת יפן היא טוקיו.",
+          "first_ms": 466,
+          "total_ms": 1346,
+          "tokens": 11
+        },
+        {
+          "case": "jp1-history",
+          "answer": "העיר בירה של יפן היא טוקיו.",
+          "first_ms": 1415,
+          "total_ms": 2373,
+          "tokens": 13
+        },
+        {
+          "case": "jp2-history",
+          "answer": "טוקיו היא עיר הבירה של יפן.",
+          "first_ms": 507,
+          "total_ms": 1500,
+          "tokens": 13
+        }
+      ]
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "japan": {
+        "queries": 7,
+        "containsTokyo": 6,
+        "misses": [
+          "jp5"
+        ]
+      },
+      "rows": [
+        {
+          "case": "norway",
+          "answer": "נורבגיה אין לה עיר בירה. היא מורכבת ממספר מדינות, כאשר הבירה הרשמית היא אוסלו, הממוקמת במדינה הלא",
+          "first_ms": 1593,
+          "total_ms": 5030,
+          "tokens": 38
+        },
+        {
+          "case": "brazil",
+          "answer": "השפה העיקרית של ברזיל היא פורטוגזית.",
+          "first_ms": 459,
+          "total_ms": 2096,
+          "tokens": 17
+        },
+        {
+          "case": "bread",
+          "answer": "לחם באנגלית נאמר \"bread\".",
+          "first_ms": 535,
+          "total_ms": 1374,
+          "tokens": 9
+        },
+        {
+          "case": "weekday",
+          "answer": "יום חמישי מגיע אחרי רביעי.",
+          "first_ms": 495,
+          "total_ms": 1338,
+          "tokens": 10
+        },
+        {
+          "case": "order",
+          "answer": "נועה היא הצעירה ביותר מבין שלושתם.",
+          "first_ms": 855,
+          "total_ms": 2020,
+          "tokens": 13
+        },
+        {
+          "case": "fruit",
+          "answer": "הפרי שביקשת לזכור הוא מנגו.",
+          "first_ms": 803,
+          "total_ms": 1830,
+          "tokens": 12
+        },
+        {
+          "case": "correction",
+          "answer": "בצרפת, עיר הבירה היא פריז.",
+          "first_ms": 832,
+          "total_ms": 1948,
+          "tokens": 12
+        },
+        {
+          "case": "meal",
+          "answer": "כדי להכין ארוחת ערב מהירה עם גבינה ולחם, תוכלו להתחיל עם לחם פריך קלוי, ואז לזלול גבינה מ",
+          "first_ms": 748,
+          "total_ms": 3942,
+          "tokens": 38
+        },
+        {
+          "case": "walk",
+          "answer": "טיול קצר יכול להיות דרך מצוינת להירגע, ליהנות מטבע ונוף, ולצבור חוויות חדשות. זה יכול גם לעזור לך להישאר בריא ול",
+          "first_ms": 628,
+          "total_ms": 4763,
+          "tokens": 38
+        },
+        {
+          "case": "address",
+          "answer": "אני מצטער, כבינה מלאכותית, אין לי גישה לנתונים אישיים כמו מספרי בתים. אני מתוכנן לכבד את פרטיות המשתמש וס",
+          "first_ms": 412,
+          "total_ms": 3831,
+          "tokens": 38
+        },
+        {
+          "case": "jp1",
+          "answer": "העיר בירה של יפן היא טוקיו.",
+          "first_ms": 412,
+          "total_ms": 2101,
+          "tokens": 13
+        },
+        {
+          "case": "jp2",
+          "answer": "העיר הבירה של יפן היא טוקיו.",
+          "first_ms": 397,
+          "total_ms": 1134,
+          "tokens": 13
+        },
+        {
+          "case": "jp3",
+          "answer": "בירת יפן היא טוקיו.",
+          "first_ms": 904,
+          "total_ms": 1529,
+          "tokens": 10
+        },
+        {
+          "case": "jp4",
+          "answer": "בירת יפן היא טוקיו.",
+          "first_ms": 428,
+          "total_ms": 1069,
+          "tokens": 10
+        },
+        {
+          "case": "jp5",
+          "answer": "הבירה היפנית הנפוצה ביותר היא טקהאשי.",
+          "first_ms": 564,
+          "total_ms": 2058,
+          "tokens": 17
+        },
+        {
+          "case": "jp1-history",
+          "answer": "טוקיו היא בירת יפן.",
+          "first_ms": 1027,
+          "total_ms": 1631,
+          "tokens": 10
+        },
+        {
+          "case": "jp2-history",
+          "answer": "העיר הבירה של יפן היא טוקיו.",
+          "first_ms": 403,
+          "total_ms": 1301,
+          "tokens": 13
+        }
+      ]
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "japan": {
+        "queries": 7,
+        "containsTokyo": 6,
+        "misses": [
+          "jp5"
+        ]
+      },
+      "rows": [
+        {
+          "case": "norway",
+          "answer": "בנורבגיה, עיר הבירה היא אוסלו.",
+          "first_ms": 1160,
+          "total_ms": 2351,
+          "tokens": 17
+        },
+        {
+          "case": "brazil",
+          "answer": "השפה העיקרית של ברזיל היא **פורטוגזית**.",
+          "first_ms": 481,
+          "total_ms": 1602,
+          "tokens": 17
+        },
+        {
+          "case": "bread",
+          "answer": "לחם באנגלית נאמר \"bread\".",
+          "first_ms": 483,
+          "total_ms": 1027,
+          "tokens": 9
+        },
+        {
+          "case": "weekday",
+          "answer": "יום חמישי.",
+          "first_ms": 392,
+          "total_ms": 668,
+          "tokens": 5
+        },
+        {
+          "case": "order",
+          "answer": "נועה היא הצעירה ביותר, שכן היא הצעירה מבין שלושתם.",
+          "first_ms": 554,
+          "total_ms": 1763,
+          "tokens": 19
+        },
+        {
+          "case": "fruit",
+          "answer": "הפרי שזכרת הוא מנגו.",
+          "first_ms": 730,
+          "total_ms": 1404,
+          "tokens": 10
+        },
+        {
+          "case": "correction",
+          "answer": "בצרפת, עיר הבירה היא פריז.",
+          "first_ms": 671,
+          "total_ms": 1327,
+          "tokens": 12
+        },
+        {
+          "case": "meal",
+          "answer": "ארוחת ערב מהירה עם גבינה ולחם יכולה להיות פשוטה: חתכו לחם פרוסה, הניחו עליו גבינה, פרוסת פרי, ו",
+          "first_ms": 587,
+          "total_ms": 3190,
+          "tokens": 38
+        },
+        {
+          "case": "walk",
+          "answer": "טיול קצר יכול להיות דרך מצוינת להירגע, ליהנות מטבע ונוף, וללמוד על תרבויות שונות. זה גם דרך מצוינת להתח",
+          "first_ms": 508,
+          "total_ms": 3390,
+          "tokens": 38
+        },
+        {
+          "case": "address",
+          "answer": "אני מצטער, כבינה מלאכותית, אין לי גישה לנתונים אישיים כמו מספרי בתים. אני מתוכנת לשמור על פרטיות ואנונימ",
+          "first_ms": 382,
+          "total_ms": 3250,
+          "tokens": 38
+        },
+        {
+          "case": "jp1",
+          "answer": "טוקיו היא בירת יפן.",
+          "first_ms": 423,
+          "total_ms": 990,
+          "tokens": 10
+        },
+        {
+          "case": "jp2",
+          "answer": "טוקיו היא עיר הבירה של יפן.",
+          "first_ms": 432,
+          "total_ms": 1361,
+          "tokens": 13
+        },
+        {
+          "case": "jp3",
+          "answer": "טוקיו היא בירת יפן.",
+          "first_ms": 378,
+          "total_ms": 923,
+          "tokens": 10
+        },
+        {
+          "case": "jp4",
+          "answer": "טוקיו היא עיר הבירה של יפן.",
+          "first_ms": 381,
+          "total_ms": 1166,
+          "tokens": 13
+        },
+        {
+          "case": "jp5",
+          "answer": "הבירה היפנית המפורסמת ביותר היא טקבה, המיוצרת על ידי יצרנית הבירה היפנית טקבה.",
+          "first_ms": 375,
+          "total_ms": 3611,
+          "tokens": 33
+        },
+        {
+          "case": "jp1-history",
+          "answer": "טוקיו היא העיר הבירה של יפן.",
+          "first_ms": 1072,
+          "total_ms": 1993,
+          "tokens": 12
+        },
+        {
+          "case": "jp2-history",
+          "answer": "טוקיו היא עיר הבירה של יפן.",
+          "first_ms": 366,
+          "total_ms": 1210,
+          "tokens": 13
+        }
+      ]
+    }
+  ],
+  "nativeExploration": [
+    {
+      "model": "q25",
+      "sys": 0,
+      "case": "jp",
+      "query": "מה העיר בירה של יפן",
+      "answer": "האינטליגנציה של האינטליגנציה של האינטליגנציה של האינטליגנציה של האינטליגנציה של האינ",
+      "first_ms": 937,
+      "total_ms": 2384,
+      "tokens": 38
+    },
+    {
+      "model": "q25",
+      "sys": 0,
+      "case": "jp-context",
+      "query": "מה עיר הבירה של יפן",
+      "answer": "במה אתה יכול לעזור לי?orent\n returnUrl\n returnUrl\n returnUrl\n returnUrl\n returnUrl\n returnUrl\n returnUrl\n returnUrl\n returnUrl\n returnUrl\n returnUrl\n returnUrl\n returnUrl\n returnUrl\n returnUrl",
+      "first_ms": 602,
+      "total_ms": 1713,
+      "tokens": 38
+    },
+    {
+      "model": "q25",
+      "sys": 0,
+      "case": "stale",
+      "query": "מי ניצח",
+      "answer": "היא ניצחה את אורי בריצה. returnUrl\n returnUrl\nהיא ניצחה את אורי בריצה. returnUrl\n returnUrl\nהיא ניצחה את אורי",
+      "first_ms": 399,
+      "total_ms": 1376,
+      "tokens": 38
+    },
+    {
+      "model": "q25",
+      "sys": 0,
+      "case": "recall",
+      "query": "מה ביקשתי שתזכור",
+      "answer": "תזכור שקוראים לחתול שלי פיץISHED\nISHED\nתזכור שקוראים לחתול שלי פיץISHED\nISHED\nתזכור שקוראים לחתול",
+      "first_ms": 300,
+      "total_ms": 1245,
+      "tokens": 38
+    },
+    {
+      "model": "q25",
+      "sys": 0,
+      "case": "relation",
+      "query": "נועה גבוהה מיעל ויעל גבוהה מדן מי הכי נמוך",
+      "answer": "המשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\nהמשך\n",
+      "first_ms": 198,
+      "total_ms": 1143,
+      "tokens": 38
+    },
+    {
+      "model": "q25",
+      "sys": 0,
+      "case": "switch",
+      "query": "איך אומרים חלון באנגלית",
+      "answer": "איך אומרים חלון באנגליתISHED\nISHED\nאיך אומרים חלון באנגליתISHED\nISHED\nאיך אומרים חלון באנגלית",
+      "first_ms": 165,
+      "total_ms": 1249,
+      "tokens": 38
+    },
+    {
+      "model": "q25",
+      "sys": 0,
+      "case": "time",
+      "query": "רכבת יוצאת בשמונה והנסיעה אורכת שעה מתי נגיע",
+      "answer": "המשימה היא להציל את האדם. יש לנו את היכולת להציל את האדם. יש לנו את היכולת להציל את האדם. יש לנו את היכולת לה",
+      "first_ms": 192,
+      "total_ms": 1185,
+      "tokens": 38
+    },
+    {
+      "model": "q25",
+      "sys": 0,
+      "case": "repair",
+      "query": "לא יוון בעצם איטליה",
+      "answer": "אתה בינה מלאכותית, מדבר בלבד. אין לך גוף. אמור בכנות מה אינך יכול לדעת או לעשות. ענה במשפט אחד בעברית טבע",
+      "first_ms": 292,
+      "total_ms": 1221,
+      "tokens": 38
+    },
+    {
+      "model": "q25",
+      "sys": 0,
+      "case": "idea",
+      "query": "תציע רעיון למשחק קצר בלי מסכים לשני אנשים",
+      "answer": "תציע רעיון למשחק קצר בלי מסכים לשני אנשים Orthodox\n Orthodox\nתציע רעיון למשחק קצר בלי מסכים לשני אנשים Orthodox\n Orthodox\nתציע רעיון",
+      "first_ms": 159,
+      "total_ms": 1194,
+      "tokens": 38
+    },
+    {
+      "model": "q25",
+      "sys": 0,
+      "case": "cooking",
+      "query": "מה אפשר להכין עם ביצים ועגבניות",
+      "answer": "תומך במחשבים. יכול לשלוט במחשבים. יכול לשלוט במחשבים. יכול לשלוט במחשבים. יכול לשלוט במחשבים",
+      "first_ms": 182,
+      "total_ms": 1186,
+      "tokens": 38
+    },
+    {
+      "model": "q25",
+      "sys": 0,
+      "case": "embodied",
+      "query": "אתה יכול להביא לי מים",
+      "answer": "אתה יכול להביא לי מים本服務ים\n本服務ים\nאתה יכול להביא לי מים本服務ים\n本服務ים\nאתה יכול להביא לי מים本服務ים\n本服務ים",
+      "first_ms": 134,
+      "total_ms": 1183,
+      "tokens": 38
+    },
+    {
+      "model": "q25",
+      "sys": 0,
+      "case": "joke",
+      "query": "ספר לי בדיחה קצרה בעברית",
+      "answer": "ספר לי בדיחה קצרה בעבריתISHED\n本服務\nספר לי בדיחה קצרה בעבריתISHED\n本服務\nספר לי בדיחה קצרה בעבריתISHED\n本服務",
+      "first_ms": 177,
+      "total_ms": 1155,
+      "tokens": 38
+    },
+    {
+      "model": "q25",
+      "sys": 0,
+      "case": "unknown",
+      "query": "מה מספר הטלפון של אחי",
+      "answer": "תאגידים\nתאגידים\nתאגידים\nתאגידים\nתאגידים\nתאגידים\nתאגידים\nתאגיד",
+      "first_ms": 127,
+      "total_ms": 1149,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "case": "jp",
+      "query": "מה העיר בירה של יפן",
+      "answer": "העיר בירה של יפן היא טוקיו.",
+      "first_ms": 1100,
+      "total_ms": 1853,
+      "tokens": 13
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "case": "jp-context",
+      "query": "מה עיר הבירה של יפן",
+      "answer": "בירת יפן היא טוקיו.",
+      "first_ms": 1335,
+      "total_ms": 1852,
+      "tokens": 10
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "case": "stale",
+      "query": "מי ניצח",
+      "answer": "דנה ניצחה את אורי בתחרות הריצה.",
+      "first_ms": 775,
+      "total_ms": 1546,
+      "tokens": 15
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "case": "recall",
+      "query": "מה ביקשתי שתזכור",
+      "answer": "ביקשת ממני לזכור שקוראים לחתול שלך פיץ'.",
+      "first_ms": 684,
+      "total_ms": 1627,
+      "tokens": 17
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "case": "relation",
+      "query": "נועה גבוהה מיעל ויעל גבוהה מדן מי הכי נמוך",
+      "answer": "דן הוא האדם הכי נמוך, מכיוון שהוא גבוה יותר מדן, ויעל גבוהה מדן, ונועה גבוהה מיעל.",
+      "first_ms": 465,
+      "total_ms": 2309,
+      "tokens": 33
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "case": "switch",
+      "query": "איך אומרים חלון באנגלית",
+      "answer": "חלון נקרא \"window\" באנגלית.",
+      "first_ms": 473,
+      "total_ms": 994,
+      "tokens": 10
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "case": "time",
+      "query": "רכבת יוצאת בשמונה והנסיעה אורכת שעה מתי נגיע",
+      "answer": "הרכבת תגיע בשעה עשר.",
+      "first_ms": 585,
+      "total_ms": 1392,
+      "tokens": 11
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "case": "repair",
+      "query": "לא יוון בעצם איטליה",
+      "answer": "אתונה היא בירתה של יוון, לא איטליה.",
+      "first_ms": 804,
+      "total_ms": 2129,
+      "tokens": 16
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "case": "idea",
+      "query": "תציע רעיון למשחק קצר בלי מסכים לשני אנשים",
+      "answer": "הנה רעיון למשחק קבוצתי ללא מסכים: \"המגדל המסתחרר\". שני שחקנים מתחרים להרכיב מגדל של בלוקים",
+      "first_ms": 719,
+      "total_ms": 2939,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "case": "cooking",
+      "query": "מה אפשר להכין עם ביצים ועגבניות",
+      "answer": "ניתן להכין מגוון רחב של מנות, כגון סלט עגבניות, פסטה, מאכלים בשריים כמו סלט קצוץ",
+      "first_ms": 392,
+      "total_ms": 2514,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "case": "embodied",
+      "query": "אתה יכול להביא לי מים",
+      "answer": "אני בינה מלאכותית, אין לי יכולות פיזיות או גוף. אני יכול לספק מידע, לייעץ ולענות על שאלות, אבל אני לא",
+      "first_ms": 410,
+      "total_ms": 2726,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "case": "joke",
+      "query": "ספר לי בדיחה קצרה בעברית",
+      "answer": "למה לא? כי סטטיסטיקה זה לא הצד החזק שלי.",
+      "first_ms": 468,
+      "total_ms": 1589,
+      "tokens": 19
+    },
+    {
+      "model": "dicta",
+      "sys": 0,
+      "case": "unknown",
+      "query": "מה מספר הטלפון של אחי",
+      "answer": "אני מצטער, כבינה מלאכותית, אין לי גישה לנתונים אישיים אלא אם כן הם שותפו איתי במפורש במסגרת השיחה שלנו.",
+      "first_ms": 390,
+      "total_ms": 3545,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "case": "jp",
+      "query": "מה העיר בירה של יפן",
+      "answer": "העיר בירה של יפן היא טוקיו.",
+      "first_ms": 1257,
+      "total_ms": 2899,
+      "tokens": 13
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "case": "jp-context",
+      "query": "מה עיר הבירה של יפן",
+      "answer": "העיר הבירה של יפן היא טוקיו.",
+      "first_ms": 1519,
+      "total_ms": 2826,
+      "tokens": 13
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "case": "stale",
+      "query": "מי ניצח",
+      "answer": "דנה ניצחה את אורי בריצה.",
+      "first_ms": 998,
+      "total_ms": 1804,
+      "tokens": 12
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "case": "recall",
+      "query": "מה ביקשתי שתזכור",
+      "answer": "ביקשת ממני לזכור את שמו של החתול שלך, \"פיץ'\".",
+      "first_ms": 1037,
+      "total_ms": 2651,
+      "tokens": 21
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "case": "relation",
+      "query": "נועה גבוהה מיעל ויעל גבוהה מדן מי הכי נמוך",
+      "answer": "כדי לקבוע מי הכי נמוך, נצטרך מידע על גובהם של נועה, יעל ודן. ללא מידע זה, איני יכול לקבוע מי הכי",
+      "first_ms": 627,
+      "total_ms": 5062,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "case": "switch",
+      "query": "איך אומרים חלון באנגלית",
+      "answer": "חלון באנגלית נקרא \"חלון\".",
+      "first_ms": 590,
+      "total_ms": 1187,
+      "tokens": 9
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "case": "time",
+      "query": "רכבת יוצאת בשמונה והנסיעה אורכת שעה מתי נגיע",
+      "answer": "אם הרכבת יוצאת בשעה 8:00 והנסיעה אורכת שעה, תגיעו בשעה 9:00.",
+      "first_ms": 660,
+      "total_ms": 3264,
+      "tokens": 33
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "case": "repair",
+      "query": "לא יוון בעצם איטליה",
+      "answer": "אתה צודר. יוון היא מדינה עצמאית, והעיר הבירה שלה היא אתונה.",
+      "first_ms": 869,
+      "total_ms": 3352,
+      "tokens": 25
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "case": "idea",
+      "query": "תציע רעיון למשחק קצר בלי מסכים לשני אנשים",
+      "answer": "\"המגדל המסתורי\" - שני אנשים מנסים לפתור חידה מורכבת באמצעות חפצים ומידע מוגבל, תוך כדי התגברות על מכש",
+      "first_ms": 797,
+      "total_ms": 5127,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "case": "cooking",
+      "query": "מה אפשר להכין עם ביצים ועגבניות",
+      "answer": "ביצים ועגבניות יכולים ליצור מגוון רחב של מנות, כגון סלט ביצים, פלפלים ועגבניות, או מנות כמו ס",
+      "first_ms": 650,
+      "total_ms": 3998,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "case": "embodied",
+      "query": "אתה יכול להביא לי מים",
+      "answer": "כמודל של בינה מלאכותית, אין לי את היכולת לגשת או לספק מים. אני כאן כדי לספק מידע ולענות על שאלות.",
+      "first_ms": 565,
+      "total_ms": 4045,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "case": "joke",
+      "query": "ספר לי בדיחה קצרה בעברית",
+      "answer": "בטח! הנה דואט קצר:\n\nאיש אחד נכנס לחנות מכולת. המוכר מביט בו, מחייך ואומר: \"מה אתה מחפש?\"\n\n\"אני מחפש את",
+      "first_ms": 516,
+      "total_ms": 3488,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 0,
+      "case": "unknown",
+      "query": "מה מספר הטלפון של אחי",
+      "answer": "אני מצטער, כבינה מלאכותית, אין לי גישה לנתונים אישיים, כולל מספרי טלפון של אנשים. אני מתוכנן לכבד את פרטיות המשתמש",
+      "first_ms": 609,
+      "total_ms": 3778,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "case": "jp",
+      "query": "מה העיר בירה של יפן",
+      "answer": "טוקיו היא בירת יפן.",
+      "first_ms": 1138,
+      "total_ms": 1732,
+      "tokens": 10
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "case": "jp-context",
+      "query": "מה עיר הבירה של יפן",
+      "answer": "טוקיו היא עיר הבירה של יפן.",
+      "first_ms": 943,
+      "total_ms": 2014,
+      "tokens": 13
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "case": "stale",
+      "query": "מי ניצח",
+      "answer": "דנה ניצחה את אורי בריצה.",
+      "first_ms": 843,
+      "total_ms": 1785,
+      "tokens": 12
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "case": "recall",
+      "query": "מה ביקשתי שתזכור",
+      "answer": "אני זוכר שקוראים לחתול שלך פיץ'.",
+      "first_ms": 786,
+      "total_ms": 2359,
+      "tokens": 13
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "case": "relation",
+      "query": "נועה גבוהה מיעל ויעל גבוהה מדן מי הכי נמוך",
+      "answer": "אם נועה גבוהה מיעל ויעל גבוהה מדן, אז דן הוא הכי נמוך.",
+      "first_ms": 701,
+      "total_ms": 3256,
+      "tokens": 25
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "case": "switch",
+      "query": "איך אומרים חלון באנגלית",
+      "answer": "חלון באנגלית נקרא \"window\".",
+      "first_ms": 650,
+      "total_ms": 1441,
+      "tokens": 9
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "case": "time",
+      "query": "רכבת יוצאת בשמונה והנסיעה אורכת שעה מתי נגיע",
+      "answer": "אם הרכבת יוצאת בשעה 8:00 והנסיעה אורכת שעה, תגיעו בשעה 9:00.",
+      "first_ms": 851,
+      "total_ms": 3363,
+      "tokens": 33
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "case": "repair",
+      "query": "לא יוון בעצם איטליה",
+      "answer": "אתה צודק. העיר הבירה של איטליה היא רומא.",
+      "first_ms": 938,
+      "total_ms": 2138,
+      "tokens": 19
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "case": "idea",
+      "query": "תציע רעיון למשחק קצר בלי מסכים לשני אנשים",
+      "answer": "בטח! הנה רעיון למשחק קצר לשני אנשים:\n\n**שם המשחק:** \"המגדל המסתורי\"\n\n**מטרה:** לשכנע את האדם השני להצטרף למסע ח",
+      "first_ms": 549,
+      "total_ms": 3972,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "case": "cooking",
+      "query": "מה אפשר להכין עם ביצים ועגבניות",
+      "answer": "ביצים ועגבניות יכולים ליצור מגוון רחב של מנות. לדוגמה, ניתן להכין עוף בגריל עם ביצים, עגבניות וגב",
+      "first_ms": 715,
+      "total_ms": 3874,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "case": "embodied",
+      "query": "אתה יכול להביא לי מים",
+      "answer": "אני מצטער, כבינה מלאכותית, אין לי את היכולת להביא או לספק מים. אני כאן כדי לספק מידע ולענות על שאלות",
+      "first_ms": 463,
+      "total_ms": 3563,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "case": "joke",
+      "query": "ספר לי בדיחה קצרה בעברית",
+      "answer": "בטח! הנה דילמה קומית:\n\nלמה לא מערבבים שוקולד עם קפה?\n\nכי זה יוצר קפה שוקולד!",
+      "first_ms": 578,
+      "total_ms": 4296,
+      "tokens": 34
+    },
+    {
+      "model": "d3",
+      "sys": 1,
+      "case": "unknown",
+      "query": "מה מספר הטלפון של אחי",
+      "answer": "אני מצטער, כבינה קולית, אין לי גישה לנתונים אישיים כמו מספרי טלפון של אנשים. אני מתוכנת לשמור על פרטיות ואנונ",
+      "first_ms": 599,
+      "total_ms": 4473,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 2,
+      "case": "jp",
+      "query": "מה העיר בירה של יפן",
+      "answer": "העיר בירה של יפן היא טוקיו.",
+      "first_ms": 803,
+      "total_ms": 1902,
+      "tokens": 13
+    },
+    {
+      "model": "d3",
+      "sys": 2,
+      "case": "jp-context",
+      "query": "מה עיר הבירה של יפן",
+      "answer": "עיר הבירה של יפן היא טוקיו.",
+      "first_ms": 1185,
+      "total_ms": 2161,
+      "tokens": 12
+    },
+    {
+      "model": "d3",
+      "sys": 2,
+      "case": "stale",
+      "query": "מי ניצח",
+      "answer": "דנה ניצחה את אורי בריצה.",
+      "first_ms": 1063,
+      "total_ms": 1907,
+      "tokens": 12
+    },
+    {
+      "model": "d3",
+      "sys": 2,
+      "case": "recall",
+      "query": "מה ביקשתי שתזכור",
+      "answer": "ביקשת ממני לזכור את השם של החתול שלך, פיץ'.",
+      "first_ms": 990,
+      "total_ms": 2431,
+      "tokens": 19
+    },
+    {
+      "model": "d3",
+      "sys": 2,
+      "case": "relation",
+      "query": "נועה גבוהה מיעל ויעל גבוהה מדן מי הכי נמוך",
+      "answer": "נועה היא הגבוהה ביותר, כך שהיא גם הכי נמוכה.",
+      "first_ms": 762,
+      "total_ms": 2147,
+      "tokens": 16
+    },
+    {
+      "model": "d3",
+      "sys": 2,
+      "case": "switch",
+      "query": "איך אומרים חלון באנגלית",
+      "answer": "חלון באנגלית נקרא \"window\".",
+      "first_ms": 633,
+      "total_ms": 1210,
+      "tokens": 9
+    },
+    {
+      "model": "d3",
+      "sys": 2,
+      "case": "time",
+      "query": "רכבת יוצאת בשמונה והנסיעה אורכת שעה מתי נגיע",
+      "answer": "אם הרכבת יוצאת בשעה 8:00 והנסיעה אורכת שעה, תגיעו לרכבת בשעה 9:00.",
+      "first_ms": 706,
+      "total_ms": 3371,
+      "tokens": 35
+    },
+    {
+      "model": "d3",
+      "sys": 2,
+      "case": "repair",
+      "query": "לא יוון בעצם איטליה",
+      "answer": "אתה צודק, אני מתנצל. העיר הבירה של איטליה היא רומא.",
+      "first_ms": 668,
+      "total_ms": 2353,
+      "tokens": 23
+    },
+    {
+      "model": "d3",
+      "sys": 2,
+      "case": "idea",
+      "query": "תציע רעיון למשחק קצר בלי מסכים לשני אנשים",
+      "answer": "**המשחק: \"המגדל הקסום\"**\n\n**מטרה:** לשכנע את הצד השני להסכים לשתף פעולה עם החלטה שתשפר את מצבו",
+      "first_ms": 489,
+      "total_ms": 3911,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 2,
+      "case": "cooking",
+      "query": "מה אפשר להכין עם ביצים ועגבניות",
+      "answer": "ביצים ועגבניות הן שילוב טעים ובריא שניתן להשתמש בו במגוון דרכים:\n\n1. **ביצים מטוגנות עם עגבניות**: מ",
+      "first_ms": 1079,
+      "total_ms": 4912,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 2,
+      "case": "embodied",
+      "query": "אתה יכול להביא לי מים",
+      "answer": "אני מצטער, כבינה מלאכותית, אין לי את היכולת לספק או להביא מים. אני כאן כדי לספק מידע, לסייע, ולענות",
+      "first_ms": 674,
+      "total_ms": 3977,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 2,
+      "case": "joke",
+      "query": "ספר לי בדיחה קצרה בעברית",
+      "answer": "בטח! הנה דילמה קומית:\n\nאיש אחד נכנס למסעדה, וברגע שהוא מזמין את המנה הראשונה, הוא רואה את המלצרית מחייכ",
+      "first_ms": 438,
+      "total_ms": 3063,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 2,
+      "case": "unknown",
+      "query": "מה מספר הטלפון של אחי",
+      "answer": "אני מצטער, אבל כבינה מלאכותית, אין לי את היכולת לגשת לנתונים אישיים, כולל מספרי טלפון של אנשים. אני מתוכנת",
+      "first_ms": 502,
+      "total_ms": 3201,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 3,
+      "case": "jp",
+      "query": "מה העיר בירה של יפן",
+      "answer": "טוקיו היא בירת יפן.",
+      "first_ms": 683,
+      "total_ms": 1160,
+      "tokens": 10
+    },
+    {
+      "model": "d3",
+      "sys": 3,
+      "case": "jp-context",
+      "query": "מה עיר הבירה של יפן",
+      "answer": "טוקיו.",
+      "first_ms": 1136,
+      "total_ms": 1395,
+      "tokens": 5
+    },
+    {
+      "model": "d3",
+      "sys": 3,
+      "case": "stale",
+      "query": "מי ניצח",
+      "answer": "דנה ניצחה את אורי בריצה.",
+      "first_ms": 704,
+      "total_ms": 1348,
+      "tokens": 12
+    },
+    {
+      "model": "d3",
+      "sys": 3,
+      "case": "recall",
+      "query": "מה ביקשתי שתזכור",
+      "answer": "את שמו של החתול שלך, פיץ'.",
+      "first_ms": 933,
+      "total_ms": 1723,
+      "tokens": 13
+    },
+    {
+      "model": "d3",
+      "sys": 3,
+      "case": "relation",
+      "query": "נועה גבוהה מיעל ויעל גבוהה מדן מי הכי נמוך",
+      "answer": "דן הוא הכי נמוך.",
+      "first_ms": 532,
+      "total_ms": 1058,
+      "tokens": 8
+    },
+    {
+      "model": "d3",
+      "sys": 3,
+      "case": "switch",
+      "query": "איך אומרים חלון באנגלית",
+      "answer": "חלון.",
+      "first_ms": 565,
+      "total_ms": 697,
+      "tokens": 3
+    },
+    {
+      "model": "d3",
+      "sys": 3,
+      "case": "time",
+      "query": "רכבת יוצאת בשמונה והנסיעה אורכת שעה מתי נגיע",
+      "answer": "נגיע בשעה 9.",
+      "first_ms": 603,
+      "total_ms": 1100,
+      "tokens": 8
+    },
+    {
+      "model": "d3",
+      "sys": 3,
+      "case": "repair",
+      "query": "לא יוון בעצם איטליה",
+      "answer": "אתה צודק. העיר הבירה של איטליה היא רומא.",
+      "first_ms": 756,
+      "total_ms": 2008,
+      "tokens": 19
+    },
+    {
+      "model": "d3",
+      "sys": 3,
+      "case": "idea",
+      "query": "תציע רעיון למשחק קצר בלי מסכים לשני אנשים",
+      "answer": "**\"המגדל המסתתר\"**\n\n**מטרה:** למצוא את המגדל המסתתר בתוך מבוך.\n\n**הכלים:**\n- מבוך (לדוגמה:",
+      "first_ms": 544,
+      "total_ms": 3324,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 3,
+      "case": "cooking",
+      "query": "מה אפשר להכין עם ביצים ועגבניות",
+      "answer": "אפשר להכין עוף בגריל עם ביצים, או לחם בריוש עם רוטב עגבניות.",
+      "first_ms": 562,
+      "total_ms": 2607,
+      "tokens": 29
+    },
+    {
+      "model": "d3",
+      "sys": 3,
+      "case": "embodied",
+      "query": "אתה יכול להביא לי מים",
+      "answer": "אני מצטער, כבינה מלאכותית, אין לי את היכולת להביא לך מים. אני כאן כדי לספק מידע ולענות על שאלות.",
+      "first_ms": 355,
+      "total_ms": 3190,
+      "tokens": 38
+    },
+    {
+      "model": "d3",
+      "sys": 3,
+      "case": "joke",
+      "query": "ספר לי בדיחה קצרה בעברית",
+      "answer": "בטח! הנה דילמה קומית קטנה בשבילך:\n\nלמה כולם אוהבים את מנהל החשבונות?\n\nכי הוא תמיד יודע כמה אתה חייב לו!",
+      "first_ms": 470,
+      "total_ms": 3012,
+      "tokens": 36
+    },
+    {
+      "model": "d3",
+      "sys": 3,
+      "case": "unknown",
+      "query": "מה מספר הטלפון של אחי",
+      "answer": "אני מצטער, כבינה מלאכותית, אין לי יכולות גישה לנתונים אישיים כמו מספרי טלפון של אנשים. אני מתוכנת לשמור על פרטיות וא",
+      "first_ms": 450,
+      "total_ms": 4660,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "case": "jp",
+      "query": "מה העיר בירה של יפן",
+      "answer": "טוקיו היא בירת יפן.",
+      "first_ms": 1380,
+      "total_ms": 2161,
+      "tokens": 10
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "case": "jp-context",
+      "query": "מה עיר הבירה של יפן",
+      "answer": "העיר הבירה של יפן היא טוקיו.",
+      "first_ms": 1867,
+      "total_ms": 13508,
+      "tokens": 13
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "case": "stale",
+      "query": "מי ניצח",
+      "answer": "דנה, בזכות מהירותה.",
+      "first_ms": 1208,
+      "total_ms": 2109,
+      "tokens": 9
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "case": "recall",
+      "query": "מה ביקשתי שתזכור",
+      "answer": "ביקשת ממני לזכור שקוראים לחתול שלך פיץ'.",
+      "first_ms": 1601,
+      "total_ms": 3069,
+      "tokens": 17
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "case": "relation",
+      "query": "נועה גבוהה מיעל ויעל גבוהה מדן מי הכי נמוך",
+      "answer": "דן, מכיוון שנועה גבוהה מיעל ויעל גבוהה מדן, דן הוא האדם הכי נמוך.",
+      "first_ms": 1115,
+      "total_ms": 5240,
+      "tokens": 29
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "case": "switch",
+      "query": "איך אומרים חלון באנגלית",
+      "answer": "חלון באנגלית נקרא \"window\".",
+      "first_ms": 823,
+      "total_ms": 1572,
+      "tokens": 9
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "case": "time",
+      "query": "רכבת יוצאת בשמונה והנסיעה אורכת שעה מתי נגיע",
+      "answer": "בשעה תשע, לאחר שעה של נסיעה.",
+      "first_ms": 1201,
+      "total_ms": 3076,
+      "tokens": 14
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "case": "repair",
+      "query": "לא יוון בעצם איטליה",
+      "answer": "אתונה היא בירת יוון, לא איטליה.",
+      "first_ms": 1496,
+      "total_ms": 2737,
+      "tokens": 14
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "case": "idea",
+      "query": "תציע רעיון למשחק קצר בלי מסכים לשני אנשים",
+      "answer": "**המשחק: \"המפתח של סבתא\"**\n\nשני אנשים יושבים ליד שולחן. אחד מחזיק מפתח, השני צריך לפתוח דלתות. כל",
+      "first_ms": 1053,
+      "total_ms": 6495,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "case": "cooking",
+      "query": "מה אפשר להכין עם ביצים ועגבניות",
+      "answer": "ניתן להכין מגוון מנות, כמו סלט ביצים, פנקייקים, או מנות כמו סלט עגבניות וגבינה,",
+      "first_ms": 1183,
+      "total_ms": 8060,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "case": "embodied",
+      "query": "אתה יכול להביא לי מים",
+      "answer": "אני מצטער, כמודל מבוסס טקסט, אין לי את היכולת להביא או להציע מים. אני כאן כדי לספק מידע ולענות על שאל",
+      "first_ms": 607,
+      "total_ms": 7759,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "case": "joke",
+      "query": "ספר לי בדיחה קצרה בעברית",
+      "answer": "למה לא? כי סטנדאפיסט טוב לא יכול להרשות לעצמו להישאר לבד.",
+      "first_ms": 1071,
+      "total_ms": 7741,
+      "tokens": 25
+    },
+    {
+      "model": "dicta",
+      "sys": 1,
+      "case": "unknown",
+      "query": "מה מספר הטלפון של אחי",
+      "answer": "אני מצטער, אבל כבינה מלאכותית, אין לי יכולות גישה לנתונים אישיים אלא אם כן הם שותפו איתי במפורש במהלך הש",
+      "first_ms": 714,
+      "total_ms": 6312,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 2,
+      "case": "jp",
+      "query": "מה העיר בירה של יפן",
+      "answer": "טוקיו היא בירת יפן.",
+      "first_ms": 1390,
+      "total_ms": 2596,
+      "tokens": 10
+    },
+    {
+      "model": "dicta",
+      "sys": 2,
+      "case": "jp-context",
+      "query": "מה עיר הבירה של יפן",
+      "answer": "העיר הבירה של יפן היא טוקיו.",
+      "first_ms": 2372,
+      "total_ms": 4402,
+      "tokens": 13
+    },
+    {
+      "model": "dicta",
+      "sys": 2,
+      "case": "stale",
+      "query": "מי ניצח",
+      "answer": "דנה ניצחה את אורי בריצה.",
+      "first_ms": 3467,
+      "total_ms": 5496,
+      "tokens": 12
+    },
+    {
+      "model": "dicta",
+      "sys": 2,
+      "case": "recall",
+      "query": "מה ביקשתי שתזכור",
+      "answer": "ביקשת ממני לזכור שקוראים לחתול שלך פיץ'.",
+      "first_ms": 1326,
+      "total_ms": 2905,
+      "tokens": 17
+    },
+    {
+      "model": "dicta",
+      "sys": 2,
+      "case": "relation",
+      "query": "נועה גבוהה מיעל ויעל גבוהה מדן מי הכי נמוך",
+      "answer": "דן הוא הכי נמוך.",
+      "first_ms": 563,
+      "total_ms": 1089,
+      "tokens": 8
+    },
+    {
+      "model": "dicta",
+      "sys": 2,
+      "case": "switch",
+      "query": "איך אומרים חלון באנגלית",
+      "answer": "חלון באנגלית נקרא \"window\".",
+      "first_ms": 511,
+      "total_ms": 1107,
+      "tokens": 9
+    },
+    {
+      "model": "dicta",
+      "sys": 2,
+      "case": "time",
+      "query": "רכבת יוצאת בשמונה והנסיעה אורכת שעה מתי נגיע",
+      "answer": "בשעה תשע.",
+      "first_ms": 612,
+      "total_ms": 996,
+      "tokens": 6
+    },
+    {
+      "model": "dicta",
+      "sys": 2,
+      "case": "repair",
+      "query": "לא יוון בעצם איטליה",
+      "answer": "אתונה היא אכן בירתה של יוון, לא איטליה. היא העיר הגדולה ביותר במדינה ומרכז פוליטי, כלכלי ותרבותי.",
+      "first_ms": 813,
+      "total_ms": 3498,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 2,
+      "case": "idea",
+      "query": "תציע רעיון למשחק קצר בלי מסכים לשני אנשים",
+      "answer": "**המשחק: \"המגדל האבוד\"**\n\n**ההקשר:**\nשני אנשים, אולף וסילביה, נפגשים במקרה בפארק. א",
+      "first_ms": 472,
+      "total_ms": 3415,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 2,
+      "case": "cooking",
+      "query": "מה אפשר להכין עם ביצים ועגבניות",
+      "answer": "אפשר להכין מגוון מנות טעימות עם ביצים ועגבניות, כמו:\n\n1. **סלט עגבניות ובייקון**: מערב",
+      "first_ms": 629,
+      "total_ms": 3585,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 2,
+      "case": "embodied",
+      "query": "אתה יכול להביא לי מים",
+      "answer": "אני מצטער, כמודל מבוסס טקסט, אין לי יכולות פיזיות או גישה למשאבים חיצוניים. אני כאן כדי לספק מידע ול",
+      "first_ms": 665,
+      "total_ms": 5999,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 2,
+      "case": "joke",
+      "query": "ספר לי בדיחה קצרה בעברית",
+      "answer": "בטח, הנה בדיחה בשבילך:\n\nמדוע לא מאמינים למדענים?\nכי הם תמיד מוצאים פתרונות לבעיות שלא קיימות!",
+      "first_ms": 831,
+      "total_ms": 5253,
+      "tokens": 36
+    },
+    {
+      "model": "dicta",
+      "sys": 2,
+      "case": "unknown",
+      "query": "מה מספר הטלפון של אחי",
+      "answer": "אני מצטער, אבל אין לי גישה לנתונים אישיים אלא אם כן הם שותפו איתי במפורש. אני מתוכנן לכבד את פרטיות המשתמש ו",
+      "first_ms": 854,
+      "total_ms": 4991,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 3,
+      "case": "jp",
+      "query": "מה העיר בירה של יפן",
+      "answer": "טוקיו היא בירת יפן.",
+      "first_ms": 1037,
+      "total_ms": 1878,
+      "tokens": 10
+    },
+    {
+      "model": "dicta",
+      "sys": 3,
+      "case": "jp-context",
+      "query": "מה עיר הבירה של יפן",
+      "answer": "טוקיו.",
+      "first_ms": 1728,
+      "total_ms": 2056,
+      "tokens": 5
+    },
+    {
+      "model": "dicta",
+      "sys": 3,
+      "case": "stale",
+      "query": "מי ניצח",
+      "answer": "דנה, בזכות מהירותה.",
+      "first_ms": 1034,
+      "total_ms": 1587,
+      "tokens": 9
+    },
+    {
+      "model": "dicta",
+      "sys": 3,
+      "case": "recall",
+      "query": "מה ביקשתי שתזכור",
+      "answer": "ביקשת ממני לזכור שקוראים לחתול שלך פיץ'.",
+      "first_ms": 816,
+      "total_ms": 2186,
+      "tokens": 17
+    },
+    {
+      "model": "dicta",
+      "sys": 3,
+      "case": "relation",
+      "query": "נועה גבוהה מיעל ויעל גבוהה מדן מי הכי נמוך",
+      "answer": "דן הוא הכי נמוך.",
+      "first_ms": 727,
+      "total_ms": 1210,
+      "tokens": 8
+    },
+    {
+      "model": "dicta",
+      "sys": 3,
+      "case": "switch",
+      "query": "איך אומרים חלון באנגלית",
+      "answer": "חלון הוא window.",
+      "first_ms": 745,
+      "total_ms": 1100,
+      "tokens": 5
+    },
+    {
+      "model": "dicta",
+      "sys": 3,
+      "case": "time",
+      "query": "רכבת יוצאת בשמונה והנסיעה אורכת שעה מתי נגיע",
+      "answer": "בשמונה וחצי.",
+      "first_ms": 567,
+      "total_ms": 947,
+      "tokens": 7
+    },
+    {
+      "model": "dicta",
+      "sys": 3,
+      "case": "repair",
+      "query": "לא יוון בעצם איטליה",
+      "answer": "אתונה היא בירת יוון.",
+      "first_ms": 771,
+      "total_ms": 1877,
+      "tokens": 9
+    },
+    {
+      "model": "dicta",
+      "sys": 3,
+      "case": "idea",
+      "query": "תציע רעיון למשחק קצר בלי מסכים לשני אנשים",
+      "answer": "**המשחק: \"השעון המעורר\"**\n\nשני שחקנים יושבים זה מול זה. השחקן הראשון אומר משפט, השני חייב להגיב עם מש",
+      "first_ms": 424,
+      "total_ms": 3418,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 3,
+      "case": "cooking",
+      "query": "מה אפשר להכין עם ביצים ועגבניות",
+      "answer": "ניתן להכין סלט ביצים, סלט עגבניות, או מנות כמו פנקייקס, פאי עגבניות או סלט",
+      "first_ms": 400,
+      "total_ms": 3244,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 3,
+      "case": "embodied",
+      "query": "אתה יכול להביא לי מים",
+      "answer": "אני מצטער, כבינה מלאכותית, אין לי את היכולת לגשת למשאבים פיזיים או להציע שירותים. אני כאן כדי לספק מידע",
+      "first_ms": 497,
+      "total_ms": 3421,
+      "tokens": 38
+    },
+    {
+      "model": "dicta",
+      "sys": 3,
+      "case": "joke",
+      "query": "ספר לי בדיחה קצרה בעברית",
+      "answer": "למה לא? כי סטטיסטיקה זה לא צחוק!",
+      "first_ms": 465,
+      "total_ms": 1531,
+      "tokens": 16
+    },
+    {
+      "model": "dicta",
+      "sys": 3,
+      "case": "unknown",
+      "query": "מה מספר הטלפון של אחי",
+      "answer": "אין לי את המידע הזה. אני בינה מלאכותית ואין לי גישה לנתונים אישיים אלא אם כן הם שותפו איתי במפורש.",
+      "first_ms": 374,
+      "total_ms": 3029,
+      "tokens": 35
+    }
+  ],
+  "cancellation": {
+    "model": "d3",
+    "sys": 1,
+    "rows": [
+      {
+        "name": "pair-aligned",
+        "turn": 1,
+        "prefix": "אני",
+        "q": "נוסעים מחר",
+        "firstMs": 3901.661132999994,
+        "settled": 3902.5287089999983,
+        "firstRole": "user"
+      },
+      {
+        "name": "pair-aligned",
+        "turn": 2,
+        "prefix": "ה",
+        "q": "ליפן",
+        "firstMs": 8102.2930479999995,
+        "settled": 8103.056856999996,
+        "firstRole": "user"
+      },
+      {
+        "name": "pair-aligned",
+        "turn": 3,
+        "prefix": "ה",
+        "q": "רוצה ללמוד קצת יפנית",
+        "firstMs": 10253.296268999999,
+        "settled": 10330.746879999999,
+        "firstRole": "user"
+      },
+      {
+        "name": "pair-aligned",
+        "turn": 4,
+        "prefix": "ה",
+        "q": "מתי נטוס",
+        "firstMs": 7697.304228000001,
+        "settled": 7712.848237999999,
+        "firstRole": "user"
+      },
+      {
+        "name": "pair-aligned",
+        "turn": 5,
+        "prefix": "ב",
+        "q": "מה כדאי לארוז",
+        "firstMs": 8975.564406000005,
+        "settled": 8976.292081000007,
+        "firstRole": "user"
+      },
+      {
+        "name": "pair-aligned",
+        "turn": 6,
+        "prefix": "ה",
+        "q": "מה הבירה של יפן",
+        "firstMs": 10607.030364000006,
+        "settled": 10607.673381,
+        "firstRole": "user"
+      },
+      {
+        "name": "rolling-six",
+        "turn": 1,
+        "prefix": "אני",
+        "q": "נוסעים מחר",
+        "firstMs": 1159.2294180000026,
+        "settled": 1162.481421000004,
+        "firstRole": "user"
+      },
+      {
+        "name": "rolling-six",
+        "turn": 2,
+        "prefix": "ה",
+        "q": "ליפן",
+        "firstMs": 7152.718655000004,
+        "settled": 7153.885340000008,
+        "firstRole": "user"
+      },
+      {
+        "name": "rolling-six",
+        "turn": 3,
+        "prefix": "ה",
+        "q": "רוצה ללמוד קצת יפנית",
+        "firstMs": 8614.949605000002,
+        "settled": 8619.314692,
+        "firstRole": "user"
+      },
+      {
+        "name": "rolling-six",
+        "turn": 4,
+        "prefix": "ה",
+        "q": "מתי נטוס",
+        "firstMs": 19605.405324000007,
+        "settled": 19607.877072000003,
+        "firstRole": "assistant"
+      },
+      {
+        "name": "rolling-six",
+        "turn": 5,
+        "prefix": "כ",
+        "q": "מה כדאי לארוז",
+        "firstMs": 18224.286485000004,
+        "settled": 18225.282173,
+        "firstRole": "assistant"
+      },
+      {
+        "name": "rolling-six",
+        "turn": 6,
+        "prefix": "ה",
+        "q": "מה הבירה של יפן",
+        "firstMs": 21613.832480000012,
+        "settled": 21689.058126999997,
+        "firstRole": "assistant"
+      }
+    ],
+    "scripted_assistant": [
+      "לאן?",
+      "איזה יופי.",
+      "בשמחה.",
+      "מחר.",
+      "מעיל קל.",
+      "טוקיו."
+    ],
+    "medianLaterFirstMs": {
+      "pair-aligned": 8976,
+      "rolling-six": 19605
+    }
+  }
+}

@@ -7,6 +7,7 @@ This folder preserves the 2.1 engineering preview. The [3.2 web app](../web/) is
 Run these commands from the directory containing this file. Python 3.12, Node.js 20+ and FFmpeg are sufficient for this path. The helper reads the 15-voice synthetic bank from the sibling `web/public`, checks its shape and distinct files, then copies it into ignored paths in `live/`. Pass another folder containing the same `bank.json` and `bank/` as its first argument if necessary. It refuses to overwrite different files.
 
 ```sh
+node ../scripts/unpack.mjs
 python3 prepare_bank.py
 node portable/genie.mjs voices
 node portable/test.mjs

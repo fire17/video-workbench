@@ -1,0 +1,154 @@
+{
+  "clock-baseline": {
+    "paced": true,
+    "duet": false,
+    "examples": 15,
+    "turns": 9,
+    "ack": 3,
+    "playbackOnly": 3,
+    "falseCutsAck": 3,
+    "falseCutsPlayback": 1,
+    "falseCutsBeforeUser": 0,
+    "playbackDucks": 0,
+    "correctActions": 6,
+    "wordEdits": 5,
+    "words": 33,
+    "cancelledDuringSpeech": 0,
+    "gainCommandMs": {
+      "count": 0,
+      "median": null,
+      "p95": null
+    },
+    "modelledHalfGainMs": {
+      "count": 0,
+      "median": null,
+      "p95": null
+    },
+    "cancelMs": {
+      "count": 9,
+      "median": 2254.1,
+      "p95": 3507.2
+    },
+    "utteranceEndToFinalMs": {
+      "count": 9,
+      "median": 960.1,
+      "p95": 1727.2
+    }
+  },
+  "clock-candidate": {
+    "paced": true,
+    "duet": false,
+    "examples": 15,
+    "turns": 9,
+    "ack": 3,
+    "playbackOnly": 3,
+    "falseCutsAck": 0,
+    "falseCutsPlayback": 0,
+    "falseCutsBeforeUser": 0,
+    "playbackDucks": 0,
+    "correctActions": 9,
+    "wordEdits": 0,
+    "words": 33,
+    "cancelledDuringSpeech": 7,
+    "gainCommandMs": {
+      "count": 9,
+      "median": 118.6,
+      "p95": 577.2
+    },
+    "modelledHalfGainMs": {
+      "count": 9,
+      "median": 138.1,
+      "p95": 596.7
+    },
+    "cancelMs": {
+      "count": 9,
+      "median": 1076,
+      "p95": 2146.9
+    },
+    "utteranceEndToFinalMs": {
+      "count": 9,
+      "median": 741,
+      "p95": 1049.1
+    }
+  },
+  "human-baseline": {
+    "paced": false,
+    "duet": false,
+    "examples": 24,
+    "turns": 24,
+    "ack": 0,
+    "playbackOnly": 0,
+    "falseCutsAck": 0,
+    "falseCutsPlayback": 0,
+    "falseCutsBeforeUser": 0,
+    "playbackDucks": 0,
+    "correctActions": 18,
+    "wordEdits": 284,
+    "words": 398,
+    "cancelledDuringSpeech": 4
+  },
+  "human-candidate": {
+    "paced": false,
+    "duet": false,
+    "examples": 24,
+    "turns": 24,
+    "ack": 0,
+    "playbackOnly": 0,
+    "falseCutsAck": 0,
+    "falseCutsPlayback": 0,
+    "falseCutsBeforeUser": 0,
+    "playbackDucks": 0,
+    "correctActions": 21,
+    "wordEdits": 145,
+    "words": 398,
+    "cancelledDuringSpeech": 24
+  },
+  "audit-baseline": {
+    "paced": false,
+    "duet": false,
+    "examples": 40,
+    "turns": 32,
+    "ack": 0,
+    "playbackOnly": 8,
+    "falseCutsAck": 0,
+    "falseCutsPlayback": 1,
+    "falseCutsBeforeUser": 0,
+    "playbackDucks": 0,
+    "correctActions": 27,
+    "wordEdits": 48,
+    "words": 136,
+    "cancelledDuringSpeech": 0
+  },
+  "audit-candidate": {
+    "paced": false,
+    "duet": false,
+    "examples": 40,
+    "turns": 32,
+    "ack": 0,
+    "playbackOnly": 8,
+    "falseCutsAck": 0,
+    "falseCutsPlayback": 0,
+    "falseCutsBeforeUser": 0,
+    "playbackDucks": 1,
+    "correctActions": 32,
+    "wordEdits": 7,
+    "words": 136,
+    "cancelledDuringSpeech": 21
+  },
+  "duet-candidate": {
+    "paced": false,
+    "duet": true,
+    "examples": 18,
+    "turns": 18,
+    "ack": 0,
+    "playbackOnly": 0,
+    "falseCutsAck": 0,
+    "falseCutsPlayback": 0,
+    "falseCutsBeforeUser": 0,
+    "playbackDucks": 0,
+    "correctActions": 18,
+    "wordEdits": 3,
+    "words": 66,
+    "cancelledDuringSpeech": 18
+  }
+}

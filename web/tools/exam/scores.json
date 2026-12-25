@@ -1,0 +1,2150 @@
+{
+ "knowledgeSHA256": "6134f480d49e970ec7355ffe38ca38bdc945ec1f6f0082661ccf0075b9e974d6",
+ "asrSHA256": "4f36a95c7318844fb1a64d552126ad7592737f5c9d24cd76ed38f8bd6bd2e912",
+ "summary": {
+  "text": {
+   "turns": 28,
+   "queries": 20,
+   "hits": 10,
+   "different": 0,
+   "unresolved": 10,
+   "missed": 0,
+   "medianLookupMs": 0.191,
+   "p95LookupMs": 0.312
+  },
+  "clean": {
+   "turns": 28,
+   "queries": 20,
+   "hits": 7,
+   "different": 0,
+   "unresolved": 13,
+   "missed": 0,
+   "medianLookupMs": 0.043,
+   "p95LookupMs": 0.164,
+   "exactAsr": 19,
+   "split": 0,
+   "withPartials": 28,
+   "endpointMedianMs": 502
+  },
+  "phone": {
+   "turns": 28,
+   "queries": 20,
+   "hits": 7,
+   "different": 0,
+   "unresolved": 13,
+   "missed": 0,
+   "medianLookupMs": 0.063,
+   "p95LookupMs": 0.124,
+   "exactAsr": 21,
+   "split": 0,
+   "withPartials": 28,
+   "endpointMedianMs": 535
+  }
+ },
+ "results": [
+  {
+   "id": "c01",
+   "group": "intro",
+   "mode": "text",
+   "grade": "context",
+   "source": "נעים מאוד, אני תמר.",
+   "target": null,
+   "parts": [
+    {
+     "input": "נעים מאוד, אני תמר.",
+     "kind": null,
+     "text": null,
+     "resolveMs": 4.563
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "group": "intro",
+   "mode": "text",
+   "grade": "context",
+   "source": "אני גרה בחולון.",
+   "target": null,
+   "parts": [
+    {
+     "input": "אני גרה בחולון.",
+     "kind": "memory",
+     "text": "אזכור את זה בשיחה שלנו.",
+     "resolveMs": 0.385
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "group": "intro",
+   "mode": "text",
+   "grade": "fallback",
+   "source": "איזו עיר הזכרתי קודם?",
+   "target": "חולון|בחולון",
+   "parts": [
+    {
+     "input": "איזו עיר הזכרתי קודם?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 1.61
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "group": "intro",
+   "mode": "text",
+   "grade": "fallback",
+   "source": "ותזכיר לי איך קוראים לי?",
+   "target": "תמר",
+   "parts": [
+    {
+     "input": "ותזכיר לי איך קוראים לי?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.108
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "group": "intro",
+   "mode": "text",
+   "grade": "context",
+   "source": "לא, בעצם קוראים לי יעל.",
+   "target": null,
+   "parts": [
+    {
+     "input": "לא, בעצם קוראים לי יעל.",
+     "kind": "memory",
+     "text": "נעים מאוד, יעל.",
+     "resolveMs": 0.141
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "group": "intro",
+   "mode": "text",
+   "grade": "fallback",
+   "source": "אז מה השם הפרטי שלי?",
+   "target": "יעל",
+   "parts": [
+    {
+     "input": "אז מה השם הפרטי שלי?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.259
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "group": "oceania",
+   "mode": "text",
+   "grade": "hit",
+   "source": "שאלה על אוסטרליה. סידני היא עיר הבירה שלה?",
+   "target": "קנברה|קאנברה|קנבירה",
+   "parts": [
+    {
+     "input": "שאלה על אוסטרליה. סידני היא עיר הבירה שלה?",
+     "kind": "capital",
+     "text": "בירת אוסטרליה היא קנברה.",
+     "resolveMs": 0.286
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "group": "oceania",
+   "mode": "text",
+   "grade": "hit",
+   "source": "ומה עם ניו זילנד?",
+   "target": "ולינגטון|וולינגטון",
+   "parts": [
+    {
+     "input": "ומה עם ניו זילנד?",
+     "kind": "capital",
+     "text": "ולינגטון.",
+     "resolveMs": 0.311
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "group": "oceania",
+   "mode": "text",
+   "grade": "hit",
+   "source": "באיזה מטבע משלמים שם?",
+   "target": "דולר ניו זילנדי|דולר ניו זילנדי חדש|בדולר ניו זילנדי|דולר של ניו זילנד|דולר ניו זילנד|NZD",
+   "parts": [
+    {
+     "input": "באיזה מטבע משלמים שם?",
+     "kind": "currency",
+     "text": "המטבע של ניו זילנד הוא דולר ניו זילנדי.",
+     "resolveMs": 0.191
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "group": "oceania",
+   "mode": "text",
+   "grade": "context",
+   "source": "איך אומרים בירה באנגלית בשתי המשמעויות?",
+   "target": null,
+   "parts": [
+    {
+     "input": "איך אומרים בירה באנגלית בשתי המשמעויות?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.173
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "group": "world",
+   "mode": "text",
+   "grade": "hit",
+   "source": "באיזו מדינה נמצאת ליסבון?",
+   "target": "פורטוגל|בפורטוגל",
+   "parts": [
+    {
+     "input": "באיזו מדינה נמצאת ליסבון?",
+     "kind": "location",
+     "text": "ליסבון נמצאת בפורטוגל.",
+     "resolveMs": 0.072
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "group": "world",
+   "mode": "text",
+   "grade": "hit",
+   "source": "איזו שפה מדברים במקסיקו?",
+   "target": "ספרדית",
+   "parts": [
+    {
+     "input": "איזו שפה מדברים במקסיקו?",
+     "kind": "language",
+     "text": "השפה הנפוצה במקסיקו היא ספרדית.",
+     "resolveMs": 0.114
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "group": "world",
+   "mode": "text",
+   "grade": "hit",
+   "source": "מהי עיר הבירה של תאילנד?",
+   "target": "בנגקוק|באנגקוק",
+   "parts": [
+    {
+     "input": "מהי עיר הבירה של תאילנד?",
+     "kind": "capital",
+     "text": "בנגקוק.",
+     "resolveMs": 0.107
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "group": "world",
+   "mode": "text",
+   "grade": "hit",
+   "source": "ומה הבירה של פינלנד?",
+   "target": "הלסינקי",
+   "parts": [
+    {
+     "input": "ומה הבירה של פינלנד?",
+     "kind": "capital",
+     "text": "הלסינקי.",
+     "resolveMs": 0.1
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "group": "quickmath",
+   "mode": "text",
+   "grade": "hit",
+   "source": "כמה זה שש כפול תשע?",
+   "target": "54|חמישים וארבע|חמישים וארבעה",
+   "parts": [
+    {
+     "input": "כמה זה שש כפול תשע?",
+     "kind": "math",
+     "text": "חמישים וארבע.",
+     "resolveMs": 0.312
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "group": "quickmath",
+   "mode": "text",
+   "grade": "fallback",
+   "source": "תוריד מזה ארבע. כמה נשאר?",
+   "target": "50|חמישים",
+   "parts": [
+    {
+     "input": "תוריד מזה ארבע. כמה נשאר?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.079
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "group": "quickmath",
+   "mode": "text",
+   "grade": "fallback",
+   "source": "וכמה זה חצי מהתוצאה?",
+   "target": "25|עשרים וחמש|עשרים וחמישה",
+   "parts": [
+    {
+     "input": "וכמה זה חצי מהתוצאה?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.079
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "group": "quickmath",
+   "mode": "text",
+   "grade": "fallback",
+   "source": "מה יותר גדול, שליש או רבע?",
+   "target": "שליש|השליש|שליש גדול יותר",
+   "parts": [
+    {
+     "input": "מה יותר גדול, שליש או רבע?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.079
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "group": "quickmath",
+   "mode": "text",
+   "grade": "fallback",
+   "source": "יש לי עשרה שקלים. שילמתי שלושה. כמה נשאר לי?",
+   "target": "7|שבע|שבעה",
+   "parts": [
+    {
+     "input": "יש לי עשרה שקלים. שילמתי שלושה. כמה נשאר לי?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.097
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "group": "time",
+   "mode": "text",
+   "grade": "hit",
+   "source": "אם היום יום ראשון, מתי יהיה מחרתיים?",
+   "target": "שלישי|בשלישי",
+   "parts": [
+    {
+     "input": "אם היום יום ראשון, מתי יהיה מחרתיים?",
+     "kind": "calendar",
+     "text": "יום שלישי.",
+     "resolveMs": 0.259
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "group": "time",
+   "mode": "text",
+   "grade": "hit",
+   "source": "כמה שעות יש ביומיים?",
+   "target": "48|ארבעים ושמונה",
+   "parts": [
+    {
+     "input": "כמה שעות יש ביומיים?",
+     "kind": "units",
+     "text": "ארבעים ושמונה.",
+     "resolveMs": 0.301
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "group": "time",
+   "mode": "text",
+   "grade": "fallback",
+   "source": "כמה דקות זה רבע שעה?",
+   "target": "15|חמש עשרה|חמישה עשר",
+   "parts": [
+    {
+     "input": "כמה דקות זה רבע שעה?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.073
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "group": "time",
+   "mode": "text",
+   "grade": "fallback",
+   "source": "עכשיו השעה שמונה בבוקר. מה תהיה השעה בעוד שעתיים?",
+   "target": "10|עשר|עשרה|בעשר",
+   "parts": [
+    {
+     "input": "עכשיו השעה שמונה בבוקר. מה תהיה השעה בעוד שעתיים?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 1.008
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "group": "curious",
+   "mode": "text",
+   "grade": "fallback",
+   "source": "כמה צלעות יש למשולש?",
+   "target": "3|שלוש|שלושה",
+   "parts": [
+    {
+     "input": "כמה צלעות יש למשולש?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.06
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "group": "curious",
+   "mode": "text",
+   "grade": "context",
+   "source": "תסביר לילדה בת שש למה הירח לפעמים נראה כמו בננה.",
+   "target": null,
+   "parts": [
+    {
+     "input": "תסביר לילדה בת שש למה הירח לפעמים נראה כמו בננה.",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.099
+    }
+   ]
+  },
+  {
+   "id": "c26",
+   "group": "curious",
+   "mode": "text",
+   "grade": "context",
+   "source": "תציע לי שם מצחיק לרובוט שתמיד מאחר.",
+   "target": null,
+   "parts": [
+    {
+     "input": "תציע לי שם מצחיק לרובוט שתמיד מאחר.",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.084
+    }
+   ]
+  },
+  {
+   "id": "c27",
+   "group": "curious",
+   "mode": "text",
+   "grade": "context",
+   "source": "איחרתי לפגישה עם חבר. איך אפשר להתנצל בקצרה?",
+   "target": null,
+   "parts": [
+    {
+     "input": "איחרתי לפגישה עם חבר. איך אפשר להתנצל בקצרה?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.057
+    }
+   ]
+  },
+  {
+   "id": "c28",
+   "group": "curious",
+   "mode": "text",
+   "grade": "context",
+   "source": "מה ההבדל בין עובדה לדעה? תן דוגמה.",
+   "target": null,
+   "parts": [
+    {
+     "input": "מה ההבדל בין עובדה לדעה? תן דוגמה.",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.043
+    }
+   ]
+  },
+  {
+   "id": "c01",
+   "group": "intro",
+   "mode": "clean",
+   "grade": "context",
+   "source": "נעים מאוד, אני תמר.",
+   "target": null,
+   "parts": [
+    {
+     "input": "נעים מאוד, אני תמר",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.047
+    }
+   ],
+   "exact": true,
+   "audioMs": 1788,
+   "endpointMs": 874,
+   "partial": [
+    {
+     "t": 960,
+     "text": "נעים"
+    },
+    {
+     "t": 2080,
+     "text": "נעים מאוד, אני תמר"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "group": "intro",
+   "mode": "clean",
+   "grade": "context",
+   "source": "אני גרה בחולון.",
+   "target": null,
+   "parts": [
+    {
+     "input": "אני גרה בחולון",
+     "kind": "memory",
+     "text": "אזכור את זה בשיחה שלנו.",
+     "resolveMs": 0.083
+    }
+   ],
+   "exact": true,
+   "audioMs": 1335,
+   "endpointMs": 856,
+   "partial": [
+    {
+     "t": 762,
+     "text": "אני"
+    },
+    {
+     "t": 1662,
+     "text": "אני גרה בחולון"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "group": "intro",
+   "mode": "clean",
+   "grade": "fallback",
+   "source": "איזו עיר הזכרתי קודם?",
+   "target": "חולון|בחולון",
+   "parts": [
+    {
+     "input": "איזה הזכרתי קודם",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.04
+    }
+   ],
+   "exact": false,
+   "audioMs": 1695,
+   "endpointMs": 437,
+   "partial": [
+    {
+     "t": 797,
+     "text": "איזה"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "group": "intro",
+   "mode": "clean",
+   "grade": "fallback",
+   "source": "ותזכיר לי איך קוראים לי?",
+   "target": "תמר",
+   "parts": [
+    {
+     "input": "ותזכיר לי איך קוראים לי",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.041
+    }
+   ],
+   "exact": true,
+   "audioMs": 1823,
+   "endpointMs": 855,
+   "partial": [
+    {
+     "t": 812,
+     "text": "ות"
+    },
+    {
+     "t": 2092,
+     "text": "ותזכיר לי איך קוראים לי"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "group": "intro",
+   "mode": "clean",
+   "grade": "context",
+   "source": "לא, בעצם קוראים לי יעל.",
+   "target": null,
+   "parts": [
+    {
+     "input": "לא, בעצם קוראים לי יעל",
+     "kind": "memory",
+     "text": "נעים מאוד, יעל.",
+     "resolveMs": 0.092
+    }
+   ],
+   "exact": true,
+   "audioMs": 2345,
+   "endpointMs": 889,
+   "partial": [
+    {
+     "t": 779,
+     "text": "לא"
+    },
+    {
+     "t": 2059,
+     "text": "לא, בעצם קוראים"
+    },
+    {
+     "t": 2699,
+     "text": "לא, בעצם קוראים לי יעל"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "group": "intro",
+   "mode": "clean",
+   "grade": "fallback",
+   "source": "אז מה השם הפרטי שלי?",
+   "target": "יעל",
+   "parts": [
+    {
+     "input": "אז מה השם הפרטי שלי",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.04
+    }
+   ],
+   "exact": true,
+   "audioMs": 1625,
+   "endpointMs": 500,
+   "partial": [
+    {
+     "t": 764,
+     "text": "אז"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "group": "oceania",
+   "mode": "clean",
+   "grade": "fallback",
+   "source": "שאלה על אוסטרליה. סידני היא עיר הבירה שלה?",
+   "target": "קנברה|קאנברה|קנבירה",
+   "parts": [
+    {
+     "input": "שאלה על אוסטרליה, סידני עיר הביבה שלה",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.093
+    }
+   ],
+   "exact": false,
+   "audioMs": 3170,
+   "endpointMs": 941,
+   "partial": [
+    {
+     "t": 2048,
+     "text": "שאלה על אוסטרליה, סי"
+    },
+    {
+     "t": 3328,
+     "text": "שאלה על אוסטרליה, סידני עיר הביבה שלה"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "group": "oceania",
+   "mode": "clean",
+   "grade": "fallback",
+   "source": "ומה עם ניו זילנד?",
+   "target": "ולינגטון|וולינגטון",
+   "parts": [
+    {
+     "input": "ומה עם ניו זילנד",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.038
+    }
+   ],
+   "exact": true,
+   "audioMs": 1370,
+   "endpointMs": 364,
+   "partial": [
+    {
+     "t": 829,
+     "text": "ומה"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "group": "oceania",
+   "mode": "clean",
+   "grade": "fallback",
+   "source": "באיזה מטבע משלמים שם?",
+   "target": "דולר ניו זילנדי|דולר ניו זילנדי חדש|בדולר ניו זילנדי|דולר של ניו זילנד|דולר ניו זילנד|NZD",
+   "parts": [
+    {
+     "input": "באיזה מטבע משלמים שם?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.03
+    }
+   ],
+   "exact": true,
+   "audioMs": 1951,
+   "endpointMs": 440,
+   "partial": [
+    {
+     "t": 2089,
+     "text": "באיזה מטבע משלמים שם?"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "group": "oceania",
+   "mode": "clean",
+   "grade": "context",
+   "source": "איך אומרים בירה באנגלית בשתי המשמעויות?",
+   "target": null,
+   "parts": [
+    {
+     "input": "איך אומרים בירה באנגלית בשתי המשמעויות",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.072
+    }
+   ],
+   "exact": true,
+   "audioMs": 2728,
+   "endpointMs": 268,
+   "partial": [
+    {
+     "t": 808,
+     "text": "איך"
+    },
+    {
+     "t": 2088,
+     "text": "איך אומרים בירה באנגלית"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "group": "world",
+   "mode": "clean",
+   "grade": "hit",
+   "source": "באיזו מדינה נמצאת ליסבון?",
+   "target": "פורטוגל|בפורטוגל",
+   "parts": [
+    {
+     "input": "באיזה מדינה נמצאת ליסבון",
+     "kind": "location",
+     "text": "ליסבון נמצאת בפורטוגל.",
+     "resolveMs": 0.04
+    }
+   ],
+   "exact": false,
+   "audioMs": 2043,
+   "endpointMs": 444,
+   "partial": [
+    {
+     "t": 810,
+     "text": "באי"
+    },
+    {
+     "t": 2090,
+     "text": "באיזה מדינה נמצאת ליסב"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "group": "world",
+   "mode": "clean",
+   "grade": "hit",
+   "source": "איזו שפה מדברים במקסיקו?",
+   "target": "ספרדית",
+   "parts": [
+    {
+     "input": "איזה שפה מדברים במקסיקו",
+     "kind": "language",
+     "text": "השפה הנפוצה במקסיקו היא ספרדית.",
+     "resolveMs": 0.041
+    }
+   ],
+   "exact": false,
+   "audioMs": 2009,
+   "endpointMs": 507,
+   "partial": [
+    {
+     "t": 757,
+     "text": "איזה"
+    },
+    {
+     "t": 2037,
+     "text": "איזה שפה מדברים במקס"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "group": "world",
+   "mode": "clean",
+   "grade": "hit",
+   "source": "מהי עיר הבירה של תאילנד?",
+   "target": "בנגקוק|באנגקוק",
+   "parts": [
+    {
+     "input": "מהי עיר הבירה של תאילנד",
+     "kind": "capital",
+     "text": "בנגקוק.",
+     "resolveMs": 0.043
+    }
+   ],
+   "exact": true,
+   "audioMs": 1858,
+   "endpointMs": 355,
+   "partial": [
+    {
+     "t": 798,
+     "text": "מה"
+    },
+    {
+     "t": 2078,
+     "text": "מהי עיר הבירה של תאילנד"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "group": "world",
+   "mode": "clean",
+   "grade": "hit",
+   "source": "ומה הבירה של פינלנד?",
+   "target": "הלסינקי",
+   "parts": [
+    {
+     "input": "ומה הבירה של פינלנד",
+     "kind": "capital",
+     "text": "הלסינקי.",
+     "resolveMs": 0.03
+    }
+   ],
+   "exact": true,
+   "audioMs": 1649,
+   "endpointMs": 405,
+   "partial": [
+    {
+     "t": 810,
+     "text": "ומ"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "group": "quickmath",
+   "mode": "clean",
+   "grade": "hit",
+   "source": "כמה זה שש כפול תשע?",
+   "target": "54|חמישים וארבע|חמישים וארבעה",
+   "parts": [
+    {
+     "input": "כמה זה 6 כפול תשע",
+     "kind": "math",
+     "text": "חמישים וארבע.",
+     "resolveMs": 0.054
+    }
+   ],
+   "exact": false,
+   "audioMs": 1683,
+   "endpointMs": 490,
+   "partial": [
+    {
+     "t": 792,
+     "text": "כמה"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "group": "quickmath",
+   "mode": "clean",
+   "grade": "fallback",
+   "source": "תוריד מזה ארבע. כמה נשאר?",
+   "target": "50|חמישים",
+   "parts": [
+    {
+     "input": "פריד מזה ארבע, כמה נשאר",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.044
+    }
+   ],
+   "exact": false,
+   "audioMs": 2392,
+   "endpointMs": 897,
+   "partial": [
+    {
+     "t": 798,
+     "text": "פריד"
+    },
+    {
+     "t": 2078,
+     "text": "פריד מזה ארבע, כמה"
+    },
+    {
+     "t": 2738,
+     "text": "פריד מזה ארבע, כמה נשאר"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "group": "quickmath",
+   "mode": "clean",
+   "grade": "fallback",
+   "source": "וכמה זה חצי מהתוצאה?",
+   "target": "25|עשרים וחמש|עשרים וחמישה",
+   "parts": [
+    {
+     "input": "וכמה זה חצי מהתוצאה",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.095
+    }
+   ],
+   "exact": true,
+   "audioMs": 1800,
+   "endpointMs": 472,
+   "partial": [
+    {
+     "t": 797,
+     "text": "וכמה"
+    },
+    {
+     "t": 2077,
+     "text": "וכמה זה חצי מהתוצאה"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "group": "quickmath",
+   "mode": "clean",
+   "grade": "fallback",
+   "source": "מה יותר גדול, שליש או רבע?",
+   "target": "שליש|השליש|שליש גדול יותר",
+   "parts": [
+    {
+     "input": "מה יותר גדול, שליש או רבע",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.068
+    }
+   ],
+   "exact": true,
+   "audioMs": 2125,
+   "endpointMs": 441,
+   "partial": [
+    {
+     "t": 787,
+     "text": "מה"
+    },
+    {
+     "t": 2067,
+     "text": "מה יותר גדול, שליש או"
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "group": "quickmath",
+   "mode": "clean",
+   "grade": "fallback",
+   "source": "יש לי עשרה שקלים. שילמתי שלושה. כמה נשאר לי?",
+   "target": "7|שבע|שבעה",
+   "parts": [
+    {
+     "input": "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.065
+    }
+   ],
+   "exact": true,
+   "audioMs": 4029,
+   "endpointMs": 923,
+   "partial": [
+    {
+     "t": 812,
+     "text": "יש"
+    },
+    {
+     "t": 2092,
+     "text": "יש לי עשרה שקלים,"
+    },
+    {
+     "t": 3372,
+     "text": "יש לי עשרה שקלים, שילמתי שלושה,"
+    },
+    {
+     "t": 4352,
+     "text": "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי"
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "group": "time",
+   "mode": "clean",
+   "grade": "hit",
+   "source": "אם היום יום ראשון, מתי יהיה מחרתיים?",
+   "target": "שלישי|בשלישי",
+   "parts": [
+    {
+     "input": "אם היום יום ראשון, מתי יהיה מחרתיים",
+     "kind": "calendar",
+     "text": "יום שלישי.",
+     "resolveMs": 0.164
+    }
+   ],
+   "exact": true,
+   "audioMs": 2961,
+   "endpointMs": 850,
+   "partial": [
+    {
+     "t": 774,
+     "text": "אם"
+    },
+    {
+     "t": 2054,
+     "text": "אם היום יום ראשון,"
+    },
+    {
+     "t": 3254,
+     "text": "אם היום יום ראשון, מתי יהיה מחרתיים"
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "group": "time",
+   "mode": "clean",
+   "grade": "hit",
+   "source": "כמה שעות יש ביומיים?",
+   "target": "48|ארבעים ושמונה",
+   "parts": [
+    {
+     "input": "כמה שעות יש ביומיים",
+     "kind": "units",
+     "text": "ארבעים ושמונה.",
+     "resolveMs": 0.111
+    }
+   ],
+   "exact": true,
+   "audioMs": 1753,
+   "endpointMs": 430,
+   "partial": [
+    {
+     "t": 763,
+     "text": "כמה"
+    },
+    {
+     "t": 2043,
+     "text": "כמה שעות יש ביומיים"
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "group": "time",
+   "mode": "clean",
+   "grade": "fallback",
+   "source": "כמה דקות זה רבע שעה?",
+   "target": "15|חמש עשרה|חמישה עשר",
+   "parts": [
+    {
+     "input": "כמה דקות זה לבע שעה",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.056
+    }
+   ],
+   "exact": false,
+   "audioMs": 1695,
+   "endpointMs": 502,
+   "partial": [
+    {
+     "t": 800,
+     "text": "כמה"
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "group": "time",
+   "mode": "clean",
+   "grade": "fallback",
+   "source": "עכשיו השעה שמונה בבוקר. מה תהיה השעה בעוד שעתיים?",
+   "target": "10|עשר|עשרה|בעשר",
+   "parts": [
+    {
+     "input": "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.091
+    }
+   ],
+   "exact": true,
+   "audioMs": 4029,
+   "endpointMs": 863,
+   "partial": [
+    {
+     "t": 815,
+     "text": "עכשיו"
+    },
+    {
+     "t": 2095,
+     "text": "עכשיו השעה שמונה בבו"
+    },
+    {
+     "t": 3375,
+     "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה"
+    },
+    {
+     "t": 4375,
+     "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים"
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "group": "curious",
+   "mode": "clean",
+   "grade": "fallback",
+   "source": "כמה צלעות יש למשולש?",
+   "target": "3|שלוש|שלושה",
+   "parts": [
+    {
+     "input": "כמה צלעות יש למשולש.",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.04
+    }
+   ],
+   "exact": true,
+   "audioMs": 1974,
+   "endpointMs": 531,
+   "partial": [
+    {
+     "t": 776,
+     "text": "כמה"
+    },
+    {
+     "t": 2056,
+     "text": "כמה צלעות יש למשולש."
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "group": "curious",
+   "mode": "clean",
+   "grade": "context",
+   "source": "תסביר לילדה בת שש למה הירח לפעמים נראה כמו בננה.",
+   "target": null,
+   "parts": [
+    {
+     "input": "תסביר לילדה, בת שש, למה הירח לפעמים נראה כמו בננה",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.088
+    }
+   ],
+   "exact": true,
+   "audioMs": 3913,
+   "endpointMs": 843,
+   "partial": [
+    {
+     "t": 793,
+     "text": "תס"
+    },
+    {
+     "t": 2073,
+     "text": "תסביר לילדה, בת שש,"
+    },
+    {
+     "t": 3353,
+     "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה"
+    },
+    {
+     "t": 4173,
+     "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה כמו בננה"
+    }
+   ]
+  },
+  {
+   "id": "c26",
+   "group": "curious",
+   "mode": "clean",
+   "grade": "context",
+   "source": "תציע לי שם מצחיק לרובוט שתמיד מאחר.",
+   "target": null,
+   "parts": [
+    {
+     "input": "תציע לי שמצחיק לרובוט שתמיד מאחר",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.051
+    }
+   ],
+   "exact": false,
+   "audioMs": 2728,
+   "endpointMs": 864,
+   "partial": [
+    {
+     "t": 790,
+     "text": "תציע"
+    },
+    {
+     "t": 2070,
+     "text": "תציע לי שמצחיק לרובוט"
+    },
+    {
+     "t": 3010,
+     "text": "תציע לי שמצחיק לרובוט שתמיד מאחר"
+    }
+   ]
+  },
+  {
+   "id": "c27",
+   "group": "curious",
+   "mode": "clean",
+   "grade": "context",
+   "source": "איחרתי לפגישה עם חבר. איך אפשר להתנצל בקצרה?",
+   "target": null,
+   "parts": [
+    {
+     "input": "איחרתי לפגישה עם חבר, איך אפשר להתנצל בקצבה",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.059
+    }
+   ],
+   "exact": false,
+   "audioMs": 3808,
+   "endpointMs": 903,
+   "partial": [
+    {
+     "t": 772,
+     "text": "איחר"
+    },
+    {
+     "t": 2052,
+     "text": "איחרתי לפגישה עם חבר"
+    },
+    {
+     "t": 3332,
+     "text": "איחרתי לפגישה עם חבר, איך אפשר להתנ"
+    },
+    {
+     "t": 4112,
+     "text": "איחרתי לפגישה עם חבר, איך אפשר להתנצל בקצבה"
+    }
+   ]
+  },
+  {
+   "id": "c28",
+   "group": "curious",
+   "mode": "clean",
+   "grade": "context",
+   "source": "מה ההבדל בין עובדה לדעה? תן דוגמה.",
+   "target": null,
+   "parts": [
+    {
+     "input": "מה ההבדל בין עובדה לדעה? תן דוגמה",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.05
+    }
+   ],
+   "exact": true,
+   "audioMs": 2670,
+   "endpointMs": 424,
+   "partial": [
+    {
+     "t": 794,
+     "text": "מה"
+    },
+    {
+     "t": 2074,
+     "text": "מה ההבדל בין עובדה לדעה"
+    }
+   ]
+  },
+  {
+   "id": "c01",
+   "group": "intro",
+   "mode": "phone",
+   "grade": "context",
+   "source": "נעים מאוד, אני תמר.",
+   "target": null,
+   "parts": [
+    {
+     "input": "נעים מאוד, אני תמר",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.059
+    }
+   ],
+   "exact": true,
+   "audioMs": 1788,
+   "endpointMs": 960,
+   "partial": [
+    {
+     "t": 980,
+     "text": "נעים"
+    },
+    {
+     "t": 2140,
+     "text": "נעים מאוד, אני תמר"
+    }
+   ]
+  },
+  {
+   "id": "c02",
+   "group": "intro",
+   "mode": "phone",
+   "grade": "context",
+   "source": "אני גרה בחולון.",
+   "target": null,
+   "parts": [
+    {
+     "input": "אני גרה בחולון",
+     "kind": "memory",
+     "text": "אזכור את זה בשיחה שלנו.",
+     "resolveMs": 0.01
+    }
+   ],
+   "exact": true,
+   "audioMs": 1335,
+   "endpointMs": 921,
+   "partial": [
+    {
+     "t": 762,
+     "text": "אני"
+    },
+    {
+     "t": 1682,
+     "text": "אני גרה בחולון"
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "group": "intro",
+   "mode": "phone",
+   "grade": "fallback",
+   "source": "איזו עיר הזכרתי קודם?",
+   "target": "חולון|בחולון",
+   "parts": [
+    {
+     "input": "איזה הזכרתי קודם",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.023
+    }
+   ],
+   "exact": false,
+   "audioMs": 1695,
+   "endpointMs": 526,
+   "partial": [
+    {
+     "t": 797,
+     "text": "איזה"
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "group": "intro",
+   "mode": "phone",
+   "grade": "fallback",
+   "source": "ותזכיר לי איך קוראים לי?",
+   "target": "תמר",
+   "parts": [
+    {
+     "input": "ותזכיר לי איך קוראים לי",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.039
+    }
+   ],
+   "exact": true,
+   "audioMs": 1823,
+   "endpointMs": 941,
+   "partial": [
+    {
+     "t": 812,
+     "text": "ות"
+    },
+    {
+     "t": 2092,
+     "text": "ותזכיר לי איך קוראים לי"
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "group": "intro",
+   "mode": "phone",
+   "grade": "context",
+   "source": "לא, בעצם קוראים לי יעל.",
+   "target": null,
+   "parts": [
+    {
+     "input": "לא, בעצם קוראים לי יעל",
+     "kind": "memory",
+     "text": "נעים מאוד, יעל.",
+     "resolveMs": 0.014
+    }
+   ],
+   "exact": true,
+   "audioMs": 2345,
+   "endpointMs": 965,
+   "partial": [
+    {
+     "t": 779,
+     "text": "לא"
+    },
+    {
+     "t": 2059,
+     "text": "לא, בעצם קוראים"
+    },
+    {
+     "t": 2739,
+     "text": "לא, בעצם קוראים לי יעל"
+    }
+   ]
+  },
+  {
+   "id": "c06",
+   "group": "intro",
+   "mode": "phone",
+   "grade": "fallback",
+   "source": "אז מה השם הפרטי שלי?",
+   "target": "יעל",
+   "parts": [
+    {
+     "input": "אז מה השם הפרטי שלי",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.025
+    }
+   ],
+   "exact": true,
+   "audioMs": 1625,
+   "endpointMs": 526,
+   "partial": [
+    {
+     "t": 764,
+     "text": "אז"
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "group": "oceania",
+   "mode": "phone",
+   "grade": "fallback",
+   "source": "שאלה על אוסטרליה. סידני היא עיר הבירה שלה?",
+   "target": "קנברה|קאנברה|קנבירה",
+   "parts": [
+    {
+     "input": "שאלה על אוסטרליה, סידני עיר הביבה שלה",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.047
+    }
+   ],
+   "exact": false,
+   "audioMs": 3170,
+   "endpointMs": 954,
+   "partial": [
+    {
+     "t": 2088,
+     "text": "שאלה על אוסטרליה, סי"
+    },
+    {
+     "t": 3368,
+     "text": "שאלה על אוסטרליה, סידני עיר הביבה שלה"
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "group": "oceania",
+   "mode": "phone",
+   "grade": "fallback",
+   "source": "ומה עם ניו זילנד?",
+   "target": "ולינגטון|וולינגטון",
+   "parts": [
+    {
+     "input": "ומה עם ניו זילנד",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.023
+    }
+   ],
+   "exact": true,
+   "audioMs": 1370,
+   "endpointMs": 421,
+   "partial": [
+    {
+     "t": 789,
+     "text": "ומ"
+    }
+   ]
+  },
+  {
+   "id": "c09",
+   "group": "oceania",
+   "mode": "phone",
+   "grade": "fallback",
+   "source": "באיזה מטבע משלמים שם?",
+   "target": "דולר ניו זילנדי|דולר ניו זילנדי חדש|בדולר ניו זילנדי|דולר של ניו זילנד|דולר ניו זילנד|NZD",
+   "parts": [
+    {
+     "input": "באיזה מטבע משלמים שם?",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.025
+    }
+   ],
+   "exact": true,
+   "audioMs": 1951,
+   "endpointMs": 499,
+   "partial": [
+    {
+     "t": 2089,
+     "text": "באיזה מטבע משלמים שם?"
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "group": "oceania",
+   "mode": "phone",
+   "grade": "context",
+   "source": "איך אומרים בירה באנגלית בשתי המשמעויות?",
+   "target": null,
+   "parts": [
+    {
+     "input": "איך אומרים בירה באנגלית? בשתי המשמעויות",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.039
+    }
+   ],
+   "exact": true,
+   "audioMs": 2728,
+   "endpointMs": 401,
+   "partial": [
+    {
+     "t": 808,
+     "text": "איך"
+    },
+    {
+     "t": 2088,
+     "text": "איך אומרים בירה באנגלית?"
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "group": "world",
+   "mode": "phone",
+   "grade": "hit",
+   "source": "באיזו מדינה נמצאת ליסבון?",
+   "target": "פורטוגל|בפורטוגל",
+   "parts": [
+    {
+     "input": "באיזה מדינה נמצאת ליסבון",
+     "kind": "location",
+     "text": "ליסבון נמצאת בפורטוגל.",
+     "resolveMs": 0.028
+    }
+   ],
+   "exact": false,
+   "audioMs": 2043,
+   "endpointMs": 496,
+   "partial": [
+    {
+     "t": 2050,
+     "text": "באיזה מדינה נמצאת ליס"
+    }
+   ]
+  },
+  {
+   "id": "c12",
+   "group": "world",
+   "mode": "phone",
+   "grade": "hit",
+   "source": "איזו שפה מדברים במקסיקו?",
+   "target": "ספרדית",
+   "parts": [
+    {
+     "input": "איזה שפה מדברים במקסיקו",
+     "kind": "language",
+     "text": "השפה הנפוצה במקסיקו היא ספרדית.",
+     "resolveMs": 0.063
+    }
+   ],
+   "exact": false,
+   "audioMs": 2009,
+   "endpointMs": 535,
+   "partial": [
+    {
+     "t": 777,
+     "text": "איזה"
+    },
+    {
+     "t": 2057,
+     "text": "איזה שפה מדברים במקסיק"
+    }
+   ]
+  },
+  {
+   "id": "c13",
+   "group": "world",
+   "mode": "phone",
+   "grade": "hit",
+   "source": "מהי עיר הבירה של תאילנד?",
+   "target": "בנגקוק|באנגקוק",
+   "parts": [
+    {
+     "input": "מהי עיר הבירה של תאילנד",
+     "kind": "capital",
+     "text": "בנגקוק.",
+     "resolveMs": 0.045
+    }
+   ],
+   "exact": true,
+   "audioMs": 1858,
+   "endpointMs": 392,
+   "partial": [
+    {
+     "t": 758,
+     "text": "מה"
+    },
+    {
+     "t": 2038,
+     "text": "מהי עיר הבירה של תאילנד"
+    }
+   ]
+  },
+  {
+   "id": "c14",
+   "group": "world",
+   "mode": "phone",
+   "grade": "hit",
+   "source": "ומה הבירה של פינלנד?",
+   "target": "הלסינקי",
+   "parts": [
+    {
+     "input": "ומה בירה של פינלנד",
+     "kind": "capital",
+     "text": "הלסינקי.",
+     "resolveMs": 0.034
+    }
+   ],
+   "exact": false,
+   "audioMs": 1649,
+   "endpointMs": 489,
+   "partial": [
+    {
+     "t": 810,
+     "text": "ומ"
+    }
+   ]
+  },
+  {
+   "id": "c15",
+   "group": "quickmath",
+   "mode": "phone",
+   "grade": "hit",
+   "source": "כמה זה שש כפול תשע?",
+   "target": "54|חמישים וארבע|חמישים וארבעה",
+   "parts": [
+    {
+     "input": "כמה זה 6 כפול 9",
+     "kind": "math",
+     "text": "חמישים וארבע.",
+     "resolveMs": 0.124
+    }
+   ],
+   "exact": false,
+   "audioMs": 1683,
+   "endpointMs": 550,
+   "partial": [
+    {
+     "t": 812,
+     "text": "כמה"
+    }
+   ]
+  },
+  {
+   "id": "c16",
+   "group": "quickmath",
+   "mode": "phone",
+   "grade": "fallback",
+   "source": "תוריד מזה ארבע. כמה נשאר?",
+   "target": "50|חמישים",
+   "parts": [
+    {
+     "input": "תוריד מזה ארבע, כמה נשאר",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.043
+    }
+   ],
+   "exact": true,
+   "audioMs": 2392,
+   "endpointMs": 942,
+   "partial": [
+    {
+     "t": 758,
+     "text": "תוריד"
+    },
+    {
+     "t": 2038,
+     "text": "תוריד מזה ארבע,"
+    },
+    {
+     "t": 2778,
+     "text": "תוריד מזה ארבע, כמה נשאר"
+    }
+   ]
+  },
+  {
+   "id": "c17",
+   "group": "quickmath",
+   "mode": "phone",
+   "grade": "fallback",
+   "source": "וכמה זה חצי מהתוצאה?",
+   "target": "25|עשרים וחמש|עשרים וחמישה",
+   "parts": [
+    {
+     "input": "וכמה זה חצי מהתוצאה",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.032
+    }
+   ],
+   "exact": true,
+   "audioMs": 1800,
+   "endpointMs": 523,
+   "partial": [
+    {
+     "t": 797,
+     "text": "וכ"
+    },
+    {
+     "t": 2077,
+     "text": "וכמה זה חצי מהתוצאה"
+    }
+   ]
+  },
+  {
+   "id": "c18",
+   "group": "quickmath",
+   "mode": "phone",
+   "grade": "fallback",
+   "source": "מה יותר גדול, שליש או רבע?",
+   "target": "שליש|השליש|שליש גדול יותר",
+   "parts": [
+    {
+     "input": "מה יותר גדול, שליש או רבע",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.035
+    }
+   ],
+   "exact": true,
+   "audioMs": 2125,
+   "endpointMs": 543,
+   "partial": [
+    {
+     "t": 767,
+     "text": "מה"
+    },
+    {
+     "t": 2047,
+     "text": "מה יותר גדול, שליש"
+    }
+   ]
+  },
+  {
+   "id": "c19",
+   "group": "quickmath",
+   "mode": "phone",
+   "grade": "fallback",
+   "source": "יש לי עשרה שקלים. שילמתי שלושה. כמה נשאר לי?",
+   "target": "7|שבע|שבעה",
+   "parts": [
+    {
+     "input": "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.055
+    }
+   ],
+   "exact": true,
+   "audioMs": 4029,
+   "endpointMs": 945,
+   "partial": [
+    {
+     "t": 772,
+     "text": "יש"
+    },
+    {
+     "t": 2052,
+     "text": "יש לי עשרה שקלים,"
+    },
+    {
+     "t": 3332,
+     "text": "יש לי עשרה שקלים, שילמתי שלושה,"
+    },
+    {
+     "t": 4352,
+     "text": "יש לי עשרה שקלים, שילמתי שלושה, כמה נשאר לי"
+    }
+   ]
+  },
+  {
+   "id": "c20",
+   "group": "time",
+   "mode": "phone",
+   "grade": "hit",
+   "source": "אם היום יום ראשון, מתי יהיה מחרתיים?",
+   "target": "שלישי|בשלישי",
+   "parts": [
+    {
+     "input": "אם היום יום ראשון, מתי יהיה מחרתיים",
+     "kind": "calendar",
+     "text": "יום שלישי.",
+     "resolveMs": 0.064
+    }
+   ],
+   "exact": true,
+   "audioMs": 2961,
+   "endpointMs": 898,
+   "partial": [
+    {
+     "t": 774,
+     "text": "אם"
+    },
+    {
+     "t": 2054,
+     "text": "אם היום יום ראשון,"
+    },
+    {
+     "t": 3294,
+     "text": "אם היום יום ראשון, מתי יהיה מחרתיים"
+    }
+   ]
+  },
+  {
+   "id": "c21",
+   "group": "time",
+   "mode": "phone",
+   "grade": "hit",
+   "source": "כמה שעות יש ביומיים?",
+   "target": "48|ארבעים ושמונה",
+   "parts": [
+    {
+     "input": "כמה שעות יש ביומיים",
+     "kind": "units",
+     "text": "ארבעים ושמונה.",
+     "resolveMs": 0.064
+    }
+   ],
+   "exact": true,
+   "audioMs": 1753,
+   "endpointMs": 482,
+   "partial": [
+    {
+     "t": 803,
+     "text": "כמה"
+    },
+    {
+     "t": 2083,
+     "text": "כמה שעות יש ביומיים"
+    }
+   ]
+  },
+  {
+   "id": "c22",
+   "group": "time",
+   "mode": "phone",
+   "grade": "fallback",
+   "source": "כמה דקות זה רבע שעה?",
+   "target": "15|חמש עשרה|חמישה עשר",
+   "parts": [
+    {
+     "input": "כמה דקות זה רבע שעה",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.054
+    }
+   ],
+   "exact": true,
+   "audioMs": 1695,
+   "endpointMs": 532,
+   "partial": [
+    {
+     "t": 820,
+     "text": "כמה"
+    }
+   ]
+  },
+  {
+   "id": "c23",
+   "group": "time",
+   "mode": "phone",
+   "grade": "fallback",
+   "source": "עכשיו השעה שמונה בבוקר. מה תהיה השעה בעוד שעתיים?",
+   "target": "10|עשר|עשרה|בעשר",
+   "parts": [
+    {
+     "input": "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.077
+    }
+   ],
+   "exact": true,
+   "audioMs": 4029,
+   "endpointMs": 920,
+   "partial": [
+    {
+     "t": 2035,
+     "text": "עכשיו השעה שמונה בבו"
+    },
+    {
+     "t": 3315,
+     "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה"
+    },
+    {
+     "t": 4415,
+     "text": "עכשיו השעה שמונה בבוקר, מה תהיה השעה בעוד שעתיים"
+    }
+   ]
+  },
+  {
+   "id": "c24",
+   "group": "curious",
+   "mode": "phone",
+   "grade": "fallback",
+   "source": "כמה צלעות יש למשולש?",
+   "target": "3|שלוש|שלושה",
+   "parts": [
+    {
+     "input": "כמה צלעות יש למשולש",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.04
+    }
+   ],
+   "exact": true,
+   "audioMs": 1974,
+   "endpointMs": 523,
+   "partial": [
+    {
+     "t": 896,
+     "text": "כמה"
+    },
+    {
+     "t": 2176,
+     "text": "כמה צלעות יש למשולש"
+    }
+   ]
+  },
+  {
+   "id": "c25",
+   "group": "curious",
+   "mode": "phone",
+   "grade": "context",
+   "source": "תסביר לילדה בת שש למה הירח לפעמים נראה כמו בננה.",
+   "target": null,
+   "parts": [
+    {
+     "input": "תסביר לילדה, בת שש, למה הירח לפעמים נראה כמו בננה",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.09
+    }
+   ],
+   "exact": true,
+   "audioMs": 3913,
+   "endpointMs": 963,
+   "partial": [
+    {
+     "t": 793,
+     "text": "תס"
+    },
+    {
+     "t": 2073,
+     "text": "תסביר לילדה, בת שש,"
+    },
+    {
+     "t": 3353,
+     "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה"
+    },
+    {
+     "t": 4253,
+     "text": "תסביר לילדה, בת שש, למה הירח לפעמים נראה כמו בננה"
+    }
+   ]
+  },
+  {
+   "id": "c26",
+   "group": "curious",
+   "mode": "phone",
+   "grade": "context",
+   "source": "תציע לי שם מצחיק לרובוט שתמיד מאחר.",
+   "target": null,
+   "parts": [
+    {
+     "input": "תציע לי שמצחיק לרובוט שתמיד מאחר",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.043
+    }
+   ],
+   "exact": false,
+   "audioMs": 2728,
+   "endpointMs": 939,
+   "partial": [
+    {
+     "t": 770,
+     "text": "תצי"
+    },
+    {
+     "t": 2050,
+     "text": "תציע לי שמצחיק לרובוט"
+    },
+    {
+     "t": 3030,
+     "text": "תציע לי שמצחיק לרובוט שתמיד מאחר"
+    }
+   ]
+  },
+  {
+   "id": "c27",
+   "group": "curious",
+   "mode": "phone",
+   "grade": "context",
+   "source": "איחרתי לפגישה עם חבר. איך אפשר להתנצל בקצרה?",
+   "target": null,
+   "parts": [
+    {
+     "input": "איחרתי לפגישה עם חבר, איך אפשר להתנצל בקצרה",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.05
+    }
+   ],
+   "exact": true,
+   "audioMs": 3808,
+   "endpointMs": 946,
+   "partial": [
+    {
+     "t": 772,
+     "text": "איחר"
+    },
+    {
+     "t": 2052,
+     "text": "איחרתי לפגישה עם חבר"
+    },
+    {
+     "t": 3332,
+     "text": "איחרתי לפגישה עם חבר, איך אפשר להתנ"
+    },
+    {
+     "t": 4152,
+     "text": "איחרתי לפגישה עם חבר, איך אפשר להתנצל בקצרה"
+    }
+   ]
+  },
+  {
+   "id": "c28",
+   "group": "curious",
+   "mode": "phone",
+   "grade": "context",
+   "source": "מה ההבדל בין עובדה לדעה? תן דוגמה.",
+   "target": null,
+   "parts": [
+    {
+     "input": "מה ההבדל בין עובדה לדעה? תן דוגמה",
+     "kind": null,
+     "text": null,
+     "resolveMs": 0.038
+    }
+   ],
+   "exact": true,
+   "audioMs": 2670,
+   "endpointMs": 526,
+   "partial": [
+    {
+     "t": 794,
+     "text": "מה"
+    },
+    {
+     "t": 2074,
+     "text": "מה ההבדל בין עובדה לדעה"
+    }
+   ]
+  }
+ ]
+}

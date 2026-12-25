@@ -1,0 +1,37 @@
+Genie on-device CPU conversation, experimental edition
+
+Inference runtime
+@wllama/wllama 4.1.0 by Xuan Son NGUYEN, MIT, see LICENSE.wllama.txt.
+https://www.npmjs.com/package/@wllama/wllama/v/4.1.0
+Included without source changes as esm/index.js (renamed wllama.mjs) and
+esm/wasm/wllama.wasm. Includes @wllama/wllama-compat 4.1.0
+wasm/wllama.wasm renamed compat.wasm for browsers without JSPI. Includes llama.cpp and ggml.
+https://github.com/ggml-org/llama.cpp  https://github.com/ggml-org/ggml
+See LICENSE.llama.cpp.txt and LICENSE.ggml.txt.
+
+Integrity verification
+@noble/hashes 2.0.1 by Paul Miller, MIT, see LICENSE.noble.txt.
+https://www.npmjs.com/package/@noble/hashes/v/2.0.1
+sha256.mjs bundles the SHA-256 export from sha2.js via esbuild.
+
+Optional model
+dicta-il/DictaLM-3.0-1.7B-Instruct quantized by Aminadaven.
+https://huggingface.co/Aminadaven/DictaLM-3.0-1.7B-Instruct-GGUF/tree/4ca7bec6f23931e1eb739d972ececb73439182b6
+See LICENSE.model.txt. The weights are downloaded on demand.
+Filename dictalm-1.7b-q4km.gguf. Size 1107405376 bytes.
+SHA-256 90df40343ae348b49f7429c2ff5da6aa0aa2a2d56c359c625f3cbc37f897396c
+
+User text stays inside this browser for CPU inference. The browser's
+optional speech recognition and synthesis providers may use the network.
+This is a small experimental model. It may respond slowly or inaccurately
+and switch languages. Always verify critical claims independently.
+
+Shaltiel Shmidman, Avi Shmidman, Amir DN Cohen and Moshe Koppel.
+Dicta-LM 3.0: Advancing The Frontier of Hebrew Sovereign LLMs.
+DICTA, Jerusalem, 2025.
+https://www.dicta.org.il/publications/DictaLM_3_0___Techincal_Report.pdf
+
+Optional mobile profile: DictaLM 3.0 1.7B Instruct Q3_K_M, Apache-2.0.
+Original by Dicta, quantization by ADVEU. Weights are fetched on demand.
+https://huggingface.co/ADVEU/DictaLM-3.0-1.7B-Instruct-Q3_K_M-GGUF/tree/0f94e62de50235e27b7bf8a9e15cd63ae267c7d7
+The application uses ChatML formatting. The weights are unchanged.
